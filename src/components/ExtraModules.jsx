@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react'
 import { Icon, DEPARTMENTS, WORKFLOW_STEPS, FALLBACK_IMG, classifyMedicine } from './Icons'
 
-/* ==================== 1. INTERACTIVE 3D OPENING DOORS ==================== */
+/* ==================== 1. LUXURY 3D DOUBLE-LEAF ARCHITECTURAL PORTAL DOORS ==================== */
 export function OpeningDoorsSection({ darkMode, onNavigate }) {
   const [openDoor, setOpenDoor] = useState(null)
 
@@ -10,45 +10,66 @@ export function OpeningDoorsSection({ darkMode, onNavigate }) {
       num: '01',
       id: 'catalog',
       title: 'Medicine Store',
-      subtitle: 'Browse batch-verified tablets, syrups, skincare & daily supplements.',
+      tag: 'DISPENSARY',
+      subtitle: 'Batch-verified tablets, syrups, skincare & daily supplements.',
       cta: 'Enter Pharmacy',
       icon: 'store',
-      accent: '#0f766e',
-      bgChamber: 'linear-gradient(160deg, #042f2e 0%, #0f766e 100%)'
+      accent: '#14b8a6',
+      glow: 'rgba(20, 184, 166, 0.55)',
+      chamberBg: 'radial-gradient(circle at 50% 35%, #115e59 0%, #042f2e 55%, #020617 100%)',
+      leafBg: darkMode
+        ? 'linear-gradient(165deg, #1e293b 0%, #0f172a 100%)'
+        : 'linear-gradient(165deg, #ffffff 0%, #e2e8f0 100%)'
     },
     {
       num: '02',
       id: 'track',
       title: 'Track Your Order',
-      subtitle: 'Live 4-stage order progress pulled directly from pharmacy records.',
+      tag: 'LIVE DISPATCH',
+      subtitle: 'Real-time 4-stage delivery timeline synced with MongoDB.',
       cta: 'Open Tracker',
       icon: 'truck',
-      accent: '#0369a1',
-      bgChamber: 'linear-gradient(160deg, #082f49 0%, #0369a1 100%)'
+      accent: '#0ea5e9',
+      glow: 'rgba(14, 165, 233, 0.55)',
+      chamberBg: 'radial-gradient(circle at 50% 35%, #075985 0%, #082f49 55%, #020617 100%)',
+      leafBg: darkMode
+        ? 'linear-gradient(165deg, #1e293b 0%, #0f172a 100%)'
+        : 'linear-gradient(165deg, #ffffff 0%, #e0f2fe 100%)'
     },
     {
       num: '03',
       id: 'consult',
       title: 'Book Pharmacist',
-      subtitle: 'Reserve a free 15-minute dosage review or monthly refill schedule.',
+      tag: 'CLINICAL CARE',
+      subtitle: 'Reserve a free dosage consultation or monthly refill slot.',
       cta: 'Reserve Slot',
       icon: 'calendar',
-      accent: '#6d28d9',
-      bgChamber: 'linear-gradient(160deg, #2e1065 0%, #6d28d9 100%)'
+      accent: '#8b5cf6',
+      glow: 'rgba(139, 92, 246, 0.55)',
+      chamberBg: 'radial-gradient(circle at 50% 35%, #5b21b6 0%, #2e1065 55%, #09090b 100%)',
+      leafBg: darkMode
+        ? 'linear-gradient(165deg, #1e293b 0%, #0f172a 100%)'
+        : 'linear-gradient(165deg, #ffffff 0%, #ede9fe 100%)'
     },
     {
       num: '04',
       id: 'tools',
       title: 'Health Tools',
-      subtitle: 'Clinical BMI calculator and daily hydration estimator for patients.',
+      tag: 'DIAGNOSTICS',
+      subtitle: 'Clinical BMI calculator and daily hydration estimator.',
       cta: 'Launch Tools',
       icon: 'activity',
-      accent: '#b45309',
-      bgChamber: 'linear-gradient(160deg, #451a03 0%, #b45309 100%)'
+      accent: '#f59e0b',
+      glow: 'rgba(245, 158, 11, 0.55)',
+      chamberBg: 'radial-gradient(circle at 50% 35%, #92400e 0%, #451a03 55%, #09090b 100%)',
+      leafBg: darkMode
+        ? 'linear-gradient(165deg, #1e293b 0%, #0f172a 100%)'
+        : 'linear-gradient(165deg, #ffffff 0%, #fef3c7 100%)'
     }
   ]
 
-  const surface = darkMode ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
+  const frameBorder = darkMode ? 'border-slate-700/80 bg-slate-900' : 'border-slate-300 bg-slate-200'
+  const panelInset = darkMode ? 'border-slate-700/70 bg-slate-950/35' : 'border-slate-300/80 bg-white/50'
 
   return (
     <section className="max-w-7xl mx-auto px-4 md:px-6 py-16">
@@ -56,15 +77,15 @@ export function OpeningDoorsSection({ darkMode, onNavigate }) {
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-600">Interactive Care Portals</p>
           <h2 className="text-3xl md:text-4xl font-black tracking-tight mt-2">
-            Step Inside Digital Healthcare
+            Step Through Digital Healthcare
           </h2>
         </div>
         <p className={`text-sm max-w-md ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-          Hover or tap any portal door to preview what lies inside, then click to jump straight into the live module.
+          Hover any architectural portal to swing open its double doors and step straight into the live module.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
         {doors.map((door) => {
           const isOpen = openDoor === door.id
           return (
@@ -73,64 +94,156 @@ export function OpeningDoorsSection({ darkMode, onNavigate }) {
               onMouseEnter={() => setOpenDoor(door.id)}
               onMouseLeave={() => setOpenDoor(null)}
               onClick={() => onNavigate(door.id)}
-              className="relative h-80 rounded-3xl cursor-pointer select-none"
-              style={{ perspective: '1200px' }}
+              className="group relative cursor-pointer select-none"
             >
-              {/* Inner Illuminated Chamber (Revealed Behind the Door) */}
+              {/* Architectural Outer Portal Frame */}
               <div
-                className="absolute inset-0 rounded-3xl p-6 flex flex-col justify-between text-white overflow-hidden border border-white/15 shadow-inner"
-                style={{ background: door.bgChamber }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono tracking-widest opacity-80">PORTAL {door.num}</span>
-                  <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
-                    <Icon name={door.icon} className="w-5 h-5 text-white" />
-                  </div>
-                </div>
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-white/75 mb-1">Ready to open</p>
-                  <h3 className="text-xl font-black leading-snug">{door.title}</h3>
-                  <p className="text-xs text-white/80 mt-2 leading-relaxed">{door.subtitle}</p>
-                </div>
-                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-white text-slate-950 px-4 py-2.5 rounded-xl w-fit shadow-lg">
-                  <span>{door.cta}</span>
-                  <Icon name="arrowRight" className="w-4 h-4" />
-                </div>
-              </div>
-
-              {/* 3D Swinging Front Door Panel */}
-              <div
-                className={`absolute inset-0 rounded-3xl border p-6 flex flex-col justify-between shadow-xl ${surface}`}
+                className={`relative h-[360px] rounded-t-[2.4rem] rounded-b-2xl p-2.5 border-2 transition-all duration-500 ${frameBorder}`}
                 style={{
-                  transformOrigin: 'left center',
-                  transform: isOpen ? 'rotateY(-66deg)' : 'rotateY(0deg)',
-                  transition: 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)',
-                  backfaceVisibility: 'hidden'
+                  boxShadow: isOpen
+                    ? `0 24px 50px -12px ${door.glow}, 0 0 0 1px ${door.accent}`
+                    : '0 14px 32px -12px rgba(15, 23, 42, 0.28)'
                 }}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold tracking-widest opacity-50">{door.num}</span>
+                {/* Top Metallic Plaque */}
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-40 px-3.5 py-1 rounded-full bg-slate-950 text-white border border-slate-700 shadow-lg flex items-center gap-2 whitespace-nowrap">
+                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: door.accent }} />
+                  <span className="text-[10px] font-mono font-black tracking-widest">
+                    {door.num} • {door.tag}
+                  </span>
+                </div>
+
+                {/* 3D Doorway Stage */}
+                <div
+                  className="relative w-full h-full rounded-t-[1.9rem] rounded-b-xl overflow-hidden"
+                  style={{ perspective: '1300px' }}
+                >
+                  {/* INNER ILLUMINATED 3D CHAMBER */}
                   <div
-                    className="w-11 h-11 rounded-2xl flex items-center justify-center text-white shadow-md"
-                    style={{ backgroundColor: door.accent }}
+                    className="absolute inset-0 p-6 flex flex-col justify-between items-center text-center text-white"
+                    style={{ background: door.chamberBg }}
                   >
-                    <Icon name={door.icon} className="w-5 h-5" />
+                    {/* Volumetric Spotlight Glow */}
+                    <div
+                      className="absolute top-6 left-1/2 -translate-x-1/2 w-44 h-44 rounded-full blur-3xl pointer-events-none transition-all duration-700"
+                      style={{
+                        backgroundColor: door.accent,
+                        opacity: isOpen ? 0.5 : 0.15,
+                        transform: isOpen ? 'translateX(-50%) scale(1.25)' : 'translateX(-50%) scale(0.75)'
+                      }}
+                    />
+
+                    {/* Subtle Inner Floor Reflection */}
+                    <div
+                      className="absolute inset-x-0 bottom-0 h-16 pointer-events-none"
+                      style={{
+                        background: `linear-gradient(to top, ${door.glow}, transparent)`,
+                        opacity: isOpen ? 0.45 : 0
+                      }}
+                    />
+
+                    <div
+                      className="relative z-10 mt-4 w-14 h-14 rounded-2xl border border-white/25 bg-white/10 backdrop-blur-md flex items-center justify-center shadow-2xl transition-all duration-500"
+                      style={{
+                        transform: isOpen ? 'translateY(0px) scale(1.08)' : 'translateY(14px) scale(0.82)',
+                        opacity: isOpen ? 1 : 0.4
+                      }}
+                    >
+                      <Icon name={door.icon} className="w-7 h-7 text-white" />
+                    </div>
+
+                    <div
+                      className="relative z-10 transition-all duration-500"
+                      style={{
+                        transform: isOpen ? 'translateY(0px) scale(1)' : 'translateY(12px) scale(0.9)',
+                        opacity: isOpen ? 1 : 0.35
+                      }}
+                    >
+                      <h3 className="text-xl font-black tracking-tight">{door.title}</h3>
+                      <p className="text-xs text-white/80 mt-2 leading-relaxed">{door.subtitle}</p>
+                    </div>
+
+                    <div
+                      className="relative z-10 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-950 font-black text-xs uppercase tracking-wider shadow-xl transition-all duration-500"
+                      style={{
+                        transform: isOpen ? 'translateY(0px) scale(1)' : 'translateY(18px) scale(0.85)',
+                        opacity: isOpen ? 1 : 0
+                      }}
+                    >
+                      <span>{door.cta}</span>
+                      <Icon name="arrowRight" className="w-4 h-4" />
+                    </div>
                   </div>
-                </div>
 
-                <div>
-                  <h3 className="text-xl font-black tracking-tight">{door.title}</h3>
-                  <p className={`text-xs mt-2 leading-relaxed ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-                    {door.subtitle}
-                  </p>
-                </div>
+                  {/* LEFT ARCHITECTURAL DOOR LEAF */}
+                  <div
+                    className="absolute top-0 bottom-0 left-0 w-1/2 z-20 p-2.5 flex flex-col justify-between border-r border-slate-500/30"
+                    style={{
+                      background: door.leafBg,
+                      transformOrigin: 'left center',
+                      transform: isOpen ? 'rotateY(-112deg)' : 'rotateY(0deg)',
+                      transition: 'transform 0.78s cubic-bezier(0.22, 1, 0.36, 1)',
+                      boxShadow: isOpen ? '8px 0 24px rgba(0,0,0,0.45)' : 'inset -2px 0 8px rgba(0,0,0,0.08)',
+                      backfaceVisibility: 'hidden'
+                    }}
+                  >
+                    {/* Upper Recessed Molding */}
+                    <div className={`h-[44%] rounded-tl-[1.3rem] rounded-tr-sm rounded-b-md border ${panelInset} mt-2`} />
+                    {/* Lower Recessed Molding */}
+                    <div className={`h-[38%] rounded-md border ${panelInset} mb-1`} />
+                    {/* Vertical Metallic Handle (Right edge of left leaf) */}
+                    <div
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 w-1.5 h-12 rounded-full shadow-md"
+                      style={{ backgroundColor: door.accent }}
+                    />
+                  </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-slate-500/15">
-                  <span className="text-xs font-bold uppercase tracking-wider opacity-70">Open Portal</span>
-                  {/* Door Handle Detail */}
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: door.accent }} />
-                    <Icon name="arrowRight" className="w-4 h-4 opacity-70" />
+                  {/* RIGHT ARCHITECTURAL DOOR LEAF */}
+                  <div
+                    className="absolute top-0 bottom-0 right-0 w-1/2 z-20 p-2.5 flex flex-col justify-between border-l border-slate-500/30"
+                    style={{
+                      background: door.leafBg,
+                      transformOrigin: 'right center',
+                      transform: isOpen ? 'rotateY(112deg)' : 'rotateY(0deg)',
+                      transition: 'transform 0.78s cubic-bezier(0.22, 1, 0.36, 1)',
+                      boxShadow: isOpen ? '-8px 0 24px rgba(0,0,0,0.45)' : 'inset 2px 0 8px rgba(0,0,0,0.08)',
+                      backfaceVisibility: 'hidden'
+                    }}
+                  >
+                    {/* Upper Recessed Molding */}
+                    <div className={`h-[44%] rounded-tr-[1.3rem] rounded-tl-sm rounded-b-md border ${panelInset} mt-2`} />
+                    {/* Lower Recessed Molding */}
+                    <div className={`h-[38%] rounded-md border ${panelInset} mb-1`} />
+                    {/* Vertical Metallic Handle (Left edge of right leaf) */}
+                    <div
+                      className="absolute left-1.5 top-1/2 -translate-y-1/2 w-1.5 h-12 rounded-full shadow-md"
+                      style={{ backgroundColor: door.accent }}
+                    />
+                  </div>
+
+                  {/* Center Glowing Emblem & Title Overlay (Splits & fades cleanly as doors swing open) */}
+                  <div
+                    className="absolute inset-0 z-30 flex flex-col items-center justify-center p-5 text-center pointer-events-none transition-all duration-400"
+                    style={{
+                      opacity: isOpen ? 0 : 1,
+                      transform: isOpen ? 'scale(1.18)' : 'scale(1)'
+                    }}
+                  >
+                    <div
+                      className="w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-xl mb-4"
+                      style={{
+                        backgroundColor: door.accent,
+                        boxShadow: `0 12px 28px ${door.glow}`
+                      }}
+                    >
+                      <Icon name={door.icon} className="w-7 h-7" />
+                    </div>
+                    <h3 className={`text-lg font-black tracking-tight px-3 py-1 rounded-xl ${darkMode ? 'bg-slate-950/75 text-white' : 'bg-white/85 text-slate-900'}`}>
+                      {door.title}
+                    </h3>
+                    <span className={`mt-2 text-[10px] font-bold uppercase tracking-[0.2em] ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
+                      Hover to Open
+                    </span>
                   </div>
                 </div>
               </div>
@@ -173,7 +286,6 @@ export function DepartmentsHoverSection({ darkMode, medicines, onSelectCategory 
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Numbered Editorial List (01 - 05) */}
           <div className="lg:col-span-7 divide-y divide-slate-500/15 border-y border-slate-500/15">
             {DEPARTMENTS.map((dept) => {
               const isCurrent = activeDept.id === dept.id
@@ -216,7 +328,6 @@ export function DepartmentsHoverSection({ darkMode, medicines, onSelectCategory 
             })}
           </div>
 
-          {/* Floating Visual Preview Stage */}
           <div className="lg:col-span-5">
             <div className={`rounded-3xl overflow-hidden border shadow-2xl transition-all duration-300 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
               <div className="h-64 w-full relative overflow-hidden bg-slate-900">
@@ -269,7 +380,6 @@ export function WorkflowProcessSection({ darkMode, totalMeds, totalOrders }) {
 
   return (
     <section className="max-w-7xl mx-auto px-4 md:px-6 py-16">
-      {/* Live Editorial Stats Bar */}
       <div className={`grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 md:p-8 rounded-3xl border mb-14 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-slate-900 text-white border-slate-800'}`}>
         {stats.map((s) => (
           <div key={s.label} className="px-2">
@@ -279,7 +389,6 @@ export function WorkflowProcessSection({ darkMode, totalMeds, totalOrders }) {
         ))}
       </div>
 
-      {/* 4-Step Process */}
       <div className="mb-10">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-600">Clinical Fulfillment Standard</p>
         <h2 className="text-3xl md:text-4xl font-black tracking-tight mt-2">How PharmaCare Works</h2>
@@ -289,7 +398,7 @@ export function WorkflowProcessSection({ darkMode, totalMeds, totalOrders }) {
         {WORKFLOW_STEPS.map((step) => (
           <div
             key={step.num}
-            className={`p-6 rounded-3xl border transition-all hover:-translate-y-1 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}
+            className={`p-6 rounded-3xl border transition-all hover:-translate-y-1.5 hover:shadow-xl hover:border-teal-500/40 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}
           >
             <span className="inline-block text-xs font-mono font-black px-3 py-1 rounded-full bg-teal-600/15 text-teal-600 mb-4">
               STEP {step.num}
@@ -416,7 +525,6 @@ export function OrderTrackerView({ darkMode, orders, onRefresh, customerUser }) 
                 </div>
               </div>
 
-              {/* 4-Stage Visual Stepper */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-6">
                 {steps.map((label, idx) => {
                   const done = idx <= activeStep
@@ -517,7 +625,6 @@ export function ConsultBookingView({ darkMode, appointments, onBookAppointment, 
           </p>
 
           <form onSubmit={handleSubmit} className="mt-7 space-y-6">
-            {/* Service Type Pills */}
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider opacity-70 mb-2.5">01. Select Service</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -538,7 +645,6 @@ export function ConsultBookingView({ darkMode, appointments, onBookAppointment, 
               </div>
             </div>
 
-            {/* Interactive Date Picker Strip */}
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider opacity-70 mb-2.5">02. Choose Date</label>
               <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
@@ -561,7 +667,6 @@ export function ConsultBookingView({ darkMode, appointments, onBookAppointment, 
               </div>
             </div>
 
-            {/* Time Slots */}
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider opacity-70 mb-2.5">03. Select Time Slot</label>
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -582,7 +687,6 @@ export function ConsultBookingView({ darkMode, appointments, onBookAppointment, 
               </div>
             </div>
 
-            {/* Patient Details */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider opacity-70 mb-1.5">Patient Name</label>
@@ -605,7 +709,6 @@ export function ConsultBookingView({ darkMode, appointments, onBookAppointment, 
           </form>
         </div>
 
-        {/* Right Summary & Booked Appointments */}
         <div className="lg:col-span-4 space-y-6">
           {confirmed && (
             <div className="rounded-3xl p-6 bg-teal-700 text-white shadow-xl">
@@ -703,7 +806,6 @@ export function HealthToolsView({ darkMode, onNavigate }) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* BMI Calculator */}
         <div className={`rounded-3xl border p-6 md:p-8 shadow-sm ${card}`}>
           <h2 className="text-xl font-black mb-5">01. Body Mass Index (BMI) Calculator</h2>
           <div className="grid grid-cols-2 gap-4 mb-6">
@@ -736,7 +838,6 @@ export function HealthToolsView({ darkMode, onNavigate }) {
           )}
         </div>
 
-        {/* Daily Hydration & Wellness Card */}
         <div className={`rounded-3xl border p-6 md:p-8 shadow-sm flex flex-col justify-between ${card}`}>
           <div>
             <h2 className="text-xl font-black mb-5">02. Daily Hydration Estimator</h2>
