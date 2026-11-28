@@ -34,6 +34,13 @@ const HASH_TO_ROUTE = Object.fromEntries(
   Object.entries(ROUTE_TO_HASH).map(([k, v]) => [v, k])
 )
 
+const HERO_ACCENTS = [
+  { accent: '#0f766e', bright: '#14b8a6', glow: 'rgba(20, 184, 166, 0.32)', tag: 'Fast Clinical Dispatch' },
+  { accent: '#0369a1', bright: '#0ea5e9', glow: 'rgba(14, 165, 233, 0.32)', tag: 'Batch Verified Stock' },
+  { accent: '#6d28d9', bright: '#8b5cf6', glow: 'rgba(139, 92, 246, 0.32)', tag: 'Pharmacist Approved' },
+  { accent: '#b45309', bright: '#f59e0b', glow: 'rgba(245, 158, 11, 0.32)', tag: '24/7 Express Delivery' }
+]
+
 const readStorage = (key, fallback) => {
   try {
     const raw = localStorage.getItem(key)
@@ -50,13 +57,11 @@ function App() {
   })
   const [darkMode, setDarkMode] = useState(false)
 
-  // Core Data
   const [medicines, setMedicines] = useState([])
   const [orders, setOrders] = useState([])
   const [loadingMeds, setLoadingMeds] = useState(true)
   const [loadingOrders, setLoadingOrders] = useState(false)
 
-  // Persistent Customer States
   const [cart, setCart] = useState(() => readStorage('pc_cart', []))
   const [wishlist, setWishlist] = useState(() => readStorage('pc_wishlist', []))
   const [appointments, setAppointments] = useState(() => readStorage('pc_appointments', []))
@@ -64,8 +69,8 @@ function App() {
   const [compareIds, setCompareIds] = useState([])
   const [showCompare, setShowCompare] = useState(false)
 
-  // Storefront Controls
   const [heroIndex, setHeroIndex] = useState(0)
+  const [heroPaused, setHeroPaused] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [sortBy, setSortBy] = useState('featured')
@@ -73,7 +78,6 @@ function App() {
   const [openFaq, setOpenFaq] = useState(0)
   const [selectedMed, setSelectedMed] = useState(null)
 
-  // Auth, Checkout & Notifications
   const [isAdmin, setIsAdmin] = useState(false)
   const [loginData, setLoginData] = useState({ email: '', password: '' })
   const [accountForm, setAccountForm] = useState({ name: '', phone: '', address: '' })
@@ -93,7 +97,6 @@ function App() {
     setTimeout(() => setToast(null), 3200)
   }
 
-  // Sync Persistent LocalStorage
   useEffect(() => { localStorage.setItem('pc_cart', JSON.stringify(cart)) }, [cart])
   useEffect(() => { localStorage.setItem('pc_wishlist', JSON.stringify(wishlist)) }, [wishlist])
   useEffect(() => { localStorage.setItem('pc_appointments', JSON.stringify(appointments)) }, [appointments])
@@ -111,7 +114,6 @@ function App() {
     }
   }, [customerUser])
 
-  // Real Hash URL Routing
   const navigate = (view, scrollId = null) => {
     const targetView = view === 'catalog' ? 'store' : view
     if (targetView === 'adminDashboard' && !isAdmin) {
@@ -144,7 +146,6 @@ function App() {
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [isAdmin])
 
-  // Backend API Calls
   const loadMedicines = async () => {
     setLoadingMeds(true)
     try {
@@ -182,7 +183,6 @@ function App() {
     return () => clearInterval(interval)
   }, [isAdmin, currentView])
 
-  // Deduplicated Storefront Medicines (keeps catalog clean while Admin sees raw DB rows)
   const storeMedicines = useMemo(() => {
     const map = new Map()
     medicines.forEach((m) => {
@@ -195,19 +195,34 @@ function App() {
     return Array.from(map.values())
   }, [medicines])
 
+  // Ensure at least 5 items for continuous 3D forward-coming queue
   const featuredMeds = useMemo(() => {
-    if (storeMedicines.length > 0) return storeMedicines.slice(0, 4)
-    return [
+    const fallback = [
       { _id: 'demo1', name: 'Panadol Extra 500mg', formula: 'Paracetamol + Caffeine', price: 45, stock: 50, imageUrl: FALLBACK_IMG },
-      { _id: 'demo2', name: 'Augmentin 625mg', formula: 'Co-Amoxiclav', price: 320, stock: 30, imageUrl: FALLBACK_IMG }
+      { _id: 'demo2', name: 'Augmentin 625mg', formula: 'Co-Amoxiclav', price: 320, stock: 30, imageUrl: FALLBACK_IMG },
+      { _id: 'demo3', name: 'Voltral 50mg', formula: 'Diclofenac Sodium', price: 180, stock: 63, imageUrl: FALLBACK_IMG },
+      { _id: 'demo4', name: 'Rigix Syrup', formula: 'Cetirizine Dihydrochloride', price: 200, stock: 24, imageUrl: FALLBACK_IMG },
+      { _id: 'demo5', name: 'Dermovate Cream', formula: 'Clobetasol Propionate', price: 199, stock: 39, imageUrl: FALLBACK_IMG }
     ]
+    if (storeMedicines.length >= 5) return storeMedicines.slice(0, 6)
+    if (storeMedicines.length > 0) {
+      const arr = [...storeMedicines]
+      let i = 0
+      while (arr.length < 5) {
+        arr.push({ ...storeMedicines[i % storeMedicines.length], _qKey: `q-${i}` })
+        i++
+      }
+      return arr
+    }
+    return fallback
   }, [storeMedicines])
 
+  // Fast, lively forward-moving queue (2.6s interval, pauses smoothly on hover)
   useEffect(() => {
-    if (currentView !== 'store' || featuredMeds.length <= 1) return
-    const t = setInterval(() => setHeroIndex((p) => (p + 1) % featuredMeds.length), 5000)
+    if (currentView !== 'store' || heroPaused || featuredMeds.length <= 1) return
+    const t = setInterval(() => setHeroIndex((p) => (p + 1) % featuredMeds.length), 2600)
     return () => clearInterval(t)
-  }, [currentView, featuredMeds.length])
+  }, [currentView, heroPaused, featuredMeds.length])
 
   const filteredCatalog = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
@@ -249,7 +264,6 @@ function App() {
     })
   }, [orders, customerUser])
 
-  // Cart, Wishlist & Compare Actions
   const addToCart = (med) => {
     if (Number(med.stock) <= 0) return showToast('Out of stock', 'error')
     const existing = cart.find((i) => i._id === med._id)
@@ -336,7 +350,6 @@ function App() {
   const cartTotal = cartSubTotal + deliveryCharges
   const cartCount = cart.reduce((s, i) => s + i.cartQuantity, 0)
 
-  // Checkout Submit
   const handleCheckout = async (e) => {
     e.preventDefault()
     if (!cart.length) return showToast('Your cart is empty', 'error')
@@ -386,7 +399,6 @@ function App() {
     }
   }
 
-  // Admin Handlers
   const handleAdminLogin = async (e) => {
     e.preventDefault()
     try {
@@ -512,7 +524,59 @@ function App() {
     showToast(`Signed in as ${profile.name}`)
   }
 
-  // Dedicated Admin View
+  // 3D Forward-Coming Queue Positioning (Ice Cream Style — glides smoothly toward viewer)
+  const getHeroQueueStyle = (idx) => {
+    const len = featuredMeds.length
+    const offset = (idx - heroIndex + len) % len
+    if (offset === 0) {
+      return {
+        transform: 'translate3d(-12px, 10px, 120px) scale(1.06) rotateY(-5deg)',
+        opacity: 1,
+        zIndex: 40,
+        filter: 'blur(0px)'
+      }
+    }
+    if (offset === 1) {
+      return {
+        transform: 'translate3d(135px, -16px, 20px) scale(0.82) rotateY(-14deg) rotateZ(4deg)',
+        opacity: 0.88,
+        zIndex: 30,
+        filter: 'blur(0.4px)'
+      }
+    }
+    if (offset === 2) {
+      return {
+        transform: 'translate3d(245px, -36px, -80px) scale(0.62) rotateY(-20deg) rotateZ(9deg)',
+        opacity: 0.56,
+        zIndex: 20,
+        filter: 'blur(1px)'
+      }
+    }
+    if (offset === 3) {
+      return {
+        transform: 'translate3d(320px, -52px, -160px) scale(0.44) rotateY(-24deg) rotateZ(13deg)',
+        opacity: 0.24,
+        zIndex: 10,
+        filter: 'blur(1.8px)'
+      }
+    }
+    if (offset === len - 1) {
+      return {
+        transform: 'translate3d(-230px, 38px, 260px) scale(1.32) rotateY(14deg) rotateZ(-9deg)',
+        opacity: 0,
+        zIndex: 50,
+        pointerEvents: 'none',
+        filter: 'blur(2px)'
+      }
+    }
+    return {
+      transform: 'translate3d(360px, -60px, -220px) scale(0.32) rotateY(-26deg)',
+      opacity: 0,
+      zIndex: 5,
+      pointerEvents: 'none'
+    }
+  }
+
   if (currentView === 'adminDashboard' && isAdmin) {
     return (
       <>
@@ -544,13 +608,80 @@ function App() {
   }
 
   const activeHeroMed = featuredMeds[heroIndex % featuredMeds.length] || featuredMeds[0]
+  const activeHeroAccent = HERO_ACCENTS[heroIndex % HERO_ACCENTS.length]
   const pageBg = darkMode ? 'bg-slate-950 text-slate-100' : 'bg-[#f8fafc] text-slate-900'
   const surface = darkMode ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
   const muted = darkMode ? 'text-slate-400' : 'text-slate-600'
 
   return (
-    <div className={`min-h-screen font-sans transition-colors duration-300 ${pageBg}`}>
+    <div className={`min-h-screen font-sans transition-colors duration-300 overflow-x-hidden ${pageBg}`}>
       <style>{`
+        @keyframes heroFloat {
+          0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+          50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+        .hero-prod-float {
+          animation: heroFloat 3.6s ease-in-out infinite;
+        }
+        .hero-front-card:hover {
+          box-shadow: 0 32px 64px -14px rgba(15, 118, 110, 0.45), 0 0 0 2px rgba(20, 184, 166, 0.75) !important;
+        }
+        .hero-front-card:hover .hero-prod-img {
+          transform: scale(1.14) translateY(-6px) rotate(-3deg);
+        }
+
+        /* Premium 3D Medicine Catalog Card Hover Effects */
+        .med-card-3d {
+          position: relative;
+          overflow: hidden;
+          transform-style: preserve-3d;
+          transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.3s ease;
+        }
+        .med-card-3d::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -130%;
+          width: 65%;
+          height: 100%;
+          background: linear-gradient(110deg, transparent 0%, rgba(20, 184, 166, 0.14) 50%, transparent 100%);
+          transform: skewX(-22deg);
+          transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+          pointer-events: none;
+          z-index: 20;
+        }
+        .med-card-3d:hover::before {
+          left: 155%;
+        }
+        .med-card-3d:hover {
+          transform: translateY(-10px) scale(1.02) rotateX(3deg) rotateY(-2deg);
+          border-color: #14b8a6;
+          box-shadow: 0 26px 50px -16px rgba(15, 118, 110, 0.34), 0 0 0 1px rgba(20, 184, 166, 0.45);
+        }
+        .med-card-3d .med-img-wrap {
+          transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .med-card-3d:hover .med-img-wrap {
+          border-color: rgba(20, 184, 166, 0.45);
+          box-shadow: inset 0 0 24px rgba(20, 184, 166, 0.14);
+        }
+        .med-card-3d .med-img-pop {
+          transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+        }
+        .med-card-3d:hover .med-img-pop {
+          transform: scale(1.18) translateY(-5px) rotate(-4deg);
+          filter: drop-shadow(0 16px 18px rgba(15, 23, 42, 0.24));
+        }
+        .med-card-3d .med-quick-pill {
+          opacity: 0;
+          transform: translateY(10px);
+          transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .med-card-3d:hover .med-quick-pill {
+          opacity: 1;
+          transform: translateY(0px);
+        }
+
         @media print {
           body * { visibility: hidden; }
           #printable-invoice, #printable-invoice * { visibility: visible; }
@@ -586,7 +717,7 @@ function App() {
               <Icon name="close" className="w-4 h-4" />
             </button>
             <div className="md:w-1/2 bg-slate-100 p-8 flex items-center justify-center">
-              <img src={selectedMed.imageUrl || FALLBACK_IMG} onError={(e) => { e.currentTarget.src = FALLBACK_IMG }} alt={selectedMed.name} className="max-h-64 object-contain" />
+              <img src={selectedMed.imageUrl || FALLBACK_IMG} onError={(e) => { e.currentTarget.src = FALLBACK_IMG }} alt={selectedMed.name} className="max-h-64 object-contain hero-prod-float drop-shadow-xl" />
             </div>
             <div className="md:w-1/2 p-7 flex flex-col justify-center">
               <span className="text-[11px] font-bold uppercase tracking-widest text-teal-600">{classifyMedicine(selectedMed)}</span>
@@ -618,7 +749,6 @@ function App() {
       {/* ==================== CLEAN CLINICAL HEADER & NAVIGATION ==================== */}
       <header className={`sticky top-0 z-50 border-b backdrop-blur-xl no-print ${darkMode ? 'bg-slate-950/85 border-slate-800' : 'bg-white/90 border-slate-200'}`}>
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
-          {/* Brand Logo */}
           <button onClick={() => navigate('store')} className="flex items-center gap-2.5 cursor-pointer shrink-0">
             <div className="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-sm">
               <Icon name="brand" className="w-5 h-5" />
@@ -633,7 +763,6 @@ function App() {
             </div>
           </button>
 
-          {/* Primary Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1">
             {[
               { id: 'store', label: 'Pharmacy Store' },
@@ -656,7 +785,6 @@ function App() {
             ))}
           </nav>
 
-          {/* Right Utility Actions */}
           <div className="flex items-center gap-2">
             <button
               onClick={() => setDarkMode(!darkMode)}
@@ -687,7 +815,6 @@ function App() {
           </div>
         </div>
 
-        {/* Mobile Quick Route Strip */}
         <div className="lg:hidden flex items-center gap-1.5 px-4 pb-2.5 overflow-x-auto">
           {[
             { id: 'store', label: 'Store' },
@@ -714,41 +841,57 @@ function App() {
       {/* ==================== VIEW 1: MAIN STOREFRONT ==================== */}
       {currentView === 'store' && (
         <main>
-          {/* Editorial Clinical Hero Section */}
-          <section className={`border-b ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'}`}>
-            <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-teal-600/30 bg-teal-600/10 text-teal-600 text-xs font-bold uppercase tracking-wider">
+          {/* 3D FORWARD-COMING MEDICINE QUEUE HERO SECTION */}
+          <section className={`relative border-b overflow-hidden ${darkMode ? 'bg-slate-900/70 border-slate-800' : 'bg-white border-slate-200'}`}>
+            {/* Smooth Color-Morphing Ambient Glow */}
+            <div
+              className="absolute -top-20 right-[10%] w-[460px] h-[460px] rounded-full blur-[120px] pointer-events-none transition-colors duration-700"
+              style={{ backgroundColor: activeHeroAccent.glow }}
+            />
+
+            <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+              <div className="lg:col-span-6 space-y-6">
+                <div
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-bold uppercase tracking-wider transition-colors duration-500"
+                  style={{
+                    borderColor: `${activeHeroAccent.bright}55`,
+                    backgroundColor: `${activeHeroAccent.bright}18`,
+                    color: activeHeroAccent.accent
+                  }}
+                >
                   <Icon name="shield" className="w-3.5 h-3.5" />
-                  <span>Licensed Digital Pharmacy & Inventory Platform</span>
+                  <span>{activeHeroAccent.tag}</span>
                 </div>
 
                 <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[1.05]">
-                  Clinical Precision in <span className="text-teal-600">Every Prescription.</span>
+                  Clinical Precision in{' '}
+                  <span style={{ color: activeHeroAccent.bright }} className="transition-colors duration-500">
+                    Every Dose.
+                  </span>
                 </h1>
 
                 <p className={`text-sm md:text-base max-w-xl leading-relaxed ${muted}`}>
-                  Order verified medicines online, upload doctor prescriptions securely via Cloudinary, compare formulations side by side, and track doorstep dispatch in real time.
+                  Watch verified medicines glide straight into focus. Order authentic stock online, upload doctor prescriptions securely, compare formulas side by side, and track live delivery.
                 </p>
 
                 <div className="flex flex-wrap gap-3">
                   <button
                     onClick={() => navigate('catalog')}
-                    className="px-6 py-3.5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-md inline-flex items-center gap-2 cursor-pointer transition"
+                    className="px-6 py-3.5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-md inline-flex items-center gap-2 cursor-pointer transition hover:-translate-y-0.5"
                   >
                     <span>Explore Medicines</span>
                     <Icon name="arrowRight" className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => navigate('consult')}
-                    className={`px-6 py-3.5 rounded-2xl border font-bold text-sm inline-flex items-center gap-2 cursor-pointer transition ${darkMode ? 'border-slate-700 hover:bg-slate-800' : 'border-slate-300 hover:bg-slate-50'}`}
+                    className={`px-6 py-3.5 rounded-2xl border font-bold text-sm inline-flex items-center gap-2 cursor-pointer transition hover:-translate-y-0.5 ${darkMode ? 'border-slate-700 hover:bg-slate-800' : 'border-slate-300 hover:bg-slate-50'}`}
                   >
                     <Icon name="calendar" className="w-4 h-4 text-teal-600" />
-                    <span>Book Free Pharmacist</span>
+                    <span>Book Pharmacist</span>
                   </button>
                   <button
                     onClick={() => navigate('track')}
-                    className={`px-5 py-3.5 rounded-2xl border font-bold text-sm inline-flex items-center gap-2 cursor-pointer transition ${darkMode ? 'border-slate-700 hover:bg-slate-800' : 'border-slate-300 hover:bg-slate-50'}`}
+                    className={`px-5 py-3.5 rounded-2xl border font-bold text-sm inline-flex items-center gap-2 cursor-pointer transition hover:-translate-y-0.5 ${darkMode ? 'border-slate-700 hover:bg-slate-800' : 'border-slate-300 hover:bg-slate-50'}`}
                   >
                     <Icon name="truck" className="w-4 h-4 text-sky-600" />
                     <span>Track Order</span>
@@ -771,61 +914,126 @@ function App() {
                 </div>
               </div>
 
-              {/* Right Featured Spotlight Card */}
-              <div className="lg:col-span-5">
-                <div className={`rounded-3xl border p-6 shadow-xl relative overflow-hidden ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-teal-600">
-                      Featured Stock • 0{(heroIndex % featuredMeds.length) + 1}
-                    </span>
-                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600">
-                      {activeHeroMed?.stock || 0} In Stock
-                    </span>
-                  </div>
+              {/* RIGHT: 3D FORWARD-GLIDING MEDICINE STAGE (No flat LCD box) */}
+              <div
+                className="lg:col-span-6 relative flex flex-col items-center justify-center"
+                onMouseEnter={() => setHeroPaused(true)}
+                onMouseLeave={() => setHeroPaused(false)}
+              >
+                <div
+                  className="relative w-full h-[380px] flex items-center justify-center"
+                  style={{ perspective: '1050px', transformStyle: 'preserve-3d' }}
+                >
+                  {/* Subtle Floor Depth Halo */}
+                  <div
+                    className="absolute bottom-6 left-1/2 -translate-x-1/2 w-72 h-14 rounded-full blur-2xl pointer-events-none transition-colors duration-700"
+                    style={{ backgroundColor: activeHeroAccent.glow }}
+                  />
 
-                  <div className="h-56 rounded-2xl bg-white border border-slate-200/80 p-6 flex items-center justify-center mb-5">
-                    <img
-                      src={activeHeroMed?.imageUrl || FALLBACK_IMG}
-                      onError={(e) => { e.currentTarget.src = FALLBACK_IMG }}
-                      alt={activeHeroMed?.name}
-                      className="max-h-full object-contain transition-all duration-500"
-                    />
-                  </div>
+                  {featuredMeds.map((med, idx) => {
+                    const isFront = idx === heroIndex
+                    const qStyle = getHeroQueueStyle(idx)
+                    return (
+                      <div
+                        key={med._qKey || med._id || idx}
+                        onClick={() =>
+                          isFront
+                            ? !String(med._id).startsWith('demo') && setSelectedMed(med)
+                            : setHeroIndex(idx)
+                        }
+                        style={{
+                          ...qStyle,
+                          transition: 'all 0.68s cubic-bezier(0.22, 1, 0.36, 1)',
+                          boxShadow: isFront
+                            ? `0 28px 55px -16px rgba(15, 23, 42, 0.38), 0 0 0 1.5px ${activeHeroAccent.bright}88`
+                            : '0 16px 32px -12px rgba(15, 23, 42, 0.25)'
+                        }}
+                        className={`absolute w-64 sm:w-72 rounded-[2rem] border p-5 cursor-pointer select-none ${
+                          isFront ? 'hero-front-card' : ''
+                        } ${
+                          darkMode
+                            ? 'bg-slate-900/95 border-slate-700 text-white'
+                            : 'bg-white/95 border-slate-200 text-slate-900'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-3">
+                          <span
+                            className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full"
+                            style={{
+                              backgroundColor: `${activeHeroAccent.bright}1f`,
+                              color: activeHeroAccent.accent
+                            }}
+                          >
+                            {classifyMedicine(med)}
+                          </span>
+                          <span className="text-[10px] font-bold text-emerald-600">
+                            {med.stock > 0 ? `${med.stock} Left` : 'Out'}
+                          </span>
+                        </div>
 
-                  <div className="flex items-end justify-between gap-4">
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-bold uppercase text-teal-600">{classifyMedicine(activeHeroMed)}</p>
-                      <h3 className="text-xl font-black truncate">{activeHeroMed?.name}</h3>
-                      <p className={`text-xs truncate ${muted}`}>{activeHeroMed?.formula}</p>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <p className="text-2xl font-black text-teal-600">Rs {activeHeroMed?.price}</p>
-                    </div>
-                  </div>
+                        <div className="h-44 rounded-2xl bg-slate-50 border border-slate-200/70 p-4 flex items-center justify-center relative overflow-hidden">
+                          <img
+                            src={med.imageUrl || FALLBACK_IMG}
+                            onError={(e) => { e.currentTarget.src = FALLBACK_IMG }}
+                            alt={med.name}
+                            className={`hero-prod-img max-h-36 object-contain drop-shadow-[0_18px_18px_rgba(15,23,42,0.28)] transition-transform duration-500 ${
+                              isFront ? 'hero-prod-float' : ''
+                            }`}
+                          />
+                        </div>
 
-                  <div className="flex items-center justify-between gap-3 mt-5 pt-4 border-t border-slate-500/15">
-                    <div className="flex gap-1.5">
-                      {featuredMeds.map((m, i) => (
-                        <button
-                          key={m._id || i}
-                          onClick={() => setHeroIndex(i)}
-                          className={`h-2 rounded-full transition-all cursor-pointer ${i === heroIndex % featuredMeds.length ? 'w-7 bg-teal-600' : 'w-2 bg-slate-400/40'}`}
-                        />
-                      ))}
-                    </div>
-                    <button
-                      onClick={() => activeHeroMed && !String(activeHeroMed._id).startsWith('demo') && setSelectedMed(activeHeroMed)}
-                      className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-teal-700 dark:hover:bg-teal-800 text-white text-xs font-bold cursor-pointer"
-                    >
-                      Quick View
-                    </button>
+                        <div className="mt-4 flex items-end justify-between gap-2">
+                          <div className="min-w-0">
+                            <h3 className="font-black text-base truncate">{med.name}</h3>
+                            <p className={`text-[11px] truncate ${muted}`}>{med.formula}</p>
+                          </div>
+                          <span
+                            className="px-3 py-1.5 rounded-xl text-white font-black text-xs shrink-0 shadow-sm"
+                            style={{ backgroundColor: activeHeroAccent.accent }}
+                          >
+                            Rs {med.price}
+                          </span>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+
+                {/* Fast Carousel Controls */}
+                <div className="flex items-center gap-3 mt-3 relative z-50">
+                  <button
+                    onClick={() => setHeroIndex((p) => (p - 1 + featuredMeds.length) % featuredMeds.length)}
+                    className={`w-9 h-9 rounded-full border font-black text-xs flex items-center justify-center cursor-pointer transition hover:scale-110 ${surface}`}
+                    title="Previous"
+                  >
+                    ←
+                  </button>
+                  <div className="flex gap-1.5">
+                    {featuredMeds.map((m, i) => (
+                      <button
+                        key={m._qKey || m._id || i}
+                        onClick={() => setHeroIndex(i)}
+                        className="h-2 rounded-full transition-all cursor-pointer"
+                        style={{
+                          width: i === heroIndex ? '28px' : '8px',
+                          backgroundColor: i === heroIndex ? activeHeroAccent.bright : '#94a3b866'
+                        }}
+                      />
+                    ))}
                   </div>
+                  <button
+                    onClick={() => setHeroIndex((p) => (p + 1) % featuredMeds.length)}
+                    className={`w-9 h-9 rounded-full border font-black text-xs flex items-center justify-center cursor-pointer transition hover:scale-110 ${surface}`}
+                    title="Next"
+                  >
+                    →
+                  </button>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* 3D Interactive Opening Doors */}
+          {/* Luxury 3D Double-Leaf Architectural Portal Doors */}
           <OpeningDoorsSection darkMode={darkMode} onNavigate={(target) => navigate(target)} />
 
           {/* Editorial Departments with Floating Hover Preview */}
@@ -838,7 +1046,7 @@ function App() {
             }}
           />
 
-          {/* Full Pharmacy Catalog with Categories, Sort, Wishlist & Compare */}
+          {/* Full Pharmacy Catalog with 3D Interactive Card Hover Effects */}
           <section id="catalog-section" className="max-w-7xl mx-auto px-4 md:px-6 py-16">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
               <div>
@@ -846,7 +1054,6 @@ function App() {
                 <h2 className="text-3xl md:text-4xl font-black tracking-tight mt-1.5">Pharmacy Catalog</h2>
               </div>
 
-              {/* Search & Sort Controls */}
               <div className="flex flex-wrap items-center gap-3">
                 <div className="relative flex-1 sm:flex-none sm:w-64">
                   <Icon name="search" className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" />
@@ -881,7 +1088,6 @@ function App() {
               </div>
             </div>
 
-            {/* Department Filter Pills */}
             <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-6">
               {['All', ...DEPARTMENTS.map((d) => d.id)].map((cat) => (
                 <button
@@ -898,7 +1104,6 @@ function App() {
               ))}
             </div>
 
-            {/* Catalog Grid */}
             {loadingMeds ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[1, 2, 3, 4, 5, 6].map((n) => (
@@ -917,7 +1122,7 @@ function App() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" style={{ perspective: '1200px' }}>
                 {filteredCatalog.map((med) => {
                   const isSaved = wishlist.includes(med._id)
                   const isCompared = compareIds.includes(med._id)
@@ -925,18 +1130,21 @@ function App() {
                     <div
                       key={med._id}
                       onClick={() => setSelectedMed(med)}
-                      className={`group rounded-3xl border p-5 flex gap-4 cursor-pointer transition-all hover:-translate-y-1 hover:shadow-xl hover:border-teal-600/40 ${surface}`}
+                      className={`med-card-3d group rounded-3xl border p-5 flex gap-4 cursor-pointer ${surface}`}
                     >
-                      <div className="w-28 h-36 sm:w-32 shrink-0 rounded-2xl bg-slate-100 border border-slate-200/80 p-3 flex items-center justify-center relative">
+                      <div className="med-img-wrap w-28 h-36 sm:w-32 shrink-0 rounded-2xl bg-slate-100 border border-slate-200/80 p-3 flex items-center justify-center relative overflow-hidden">
                         <img
                           src={med.imageUrl || FALLBACK_IMG}
                           onError={(e) => { e.currentTarget.src = FALLBACK_IMG }}
                           alt={med.name}
-                          className="max-h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                          className="med-img-pop max-h-full object-contain"
                         />
+                        <span className="med-quick-pill absolute bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-slate-900/90 text-white text-[9px] font-bold uppercase tracking-wider whitespace-nowrap shadow-md">
+                          Quick View
+                        </span>
                       </div>
 
-                      <div className="flex-1 min-w-0 flex flex-col justify-between">
+                      <div className="flex-1 min-w-0 flex flex-col justify-between relative z-10">
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-1">
                             <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${Number(med.stock) > 0 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-600'}`}>
@@ -946,8 +1154,8 @@ function App() {
                               <button
                                 onClick={() => toggleCompare(med)}
                                 title="Compare Medicine"
-                                className={`w-7 h-7 rounded-lg flex items-center justify-center border transition cursor-pointer ${
-                                  isCompared ? 'bg-teal-700 text-white border-teal-700' : 'border-slate-500/20 opacity-60 hover:opacity-100'
+                                className={`w-7 h-7 rounded-lg flex items-center justify-center border transition cursor-pointer hover:scale-110 ${
+                                  isCompared ? 'bg-teal-700 text-white border-teal-700' : 'border-slate-500/20 opacity-60 hover:opacity-100 hover:border-teal-500'
                                 }`}
                               >
                                 <Icon name="compare" className="w-3.5 h-3.5" />
@@ -955,8 +1163,8 @@ function App() {
                               <button
                                 onClick={() => toggleWishlist(med)}
                                 title="Save to Wishlist"
-                                className={`w-7 h-7 rounded-lg flex items-center justify-center border transition cursor-pointer ${
-                                  isSaved ? 'bg-rose-500/15 text-rose-500 border-rose-500/30' : 'border-slate-500/20 opacity-60 hover:opacity-100'
+                                className={`w-7 h-7 rounded-lg flex items-center justify-center border transition cursor-pointer hover:scale-110 ${
+                                  isSaved ? 'bg-rose-500/15 text-rose-500 border-rose-500/30' : 'border-slate-500/20 opacity-60 hover:opacity-100 hover:border-rose-400'
                                 }`}
                               >
                                 <Icon name={isSaved ? 'heartFill' : 'heart'} className="w-3.5 h-3.5" />
@@ -964,7 +1172,7 @@ function App() {
                             </div>
                           </div>
 
-                          <h3 className="font-black text-base truncate">{med.name}</h3>
+                          <h3 className="font-black text-base truncate group-hover:text-teal-600 transition-colors">{med.name}</h3>
                           <p className={`text-xs truncate mt-0.5 ${muted}`}>{med.formula}</p>
                         </div>
 
@@ -974,14 +1182,14 @@ function App() {
                             <button
                               onClick={() => addToCart(med)}
                               disabled={Number(med.stock) <= 0}
-                              className="flex-1 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-bold disabled:opacity-35 cursor-pointer"
+                              className="flex-1 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-bold disabled:opacity-35 cursor-pointer transition active:scale-95"
                             >
                               Add Cart
                             </button>
                             <button
                               onClick={() => buyNow(med)}
                               disabled={Number(med.stock) <= 0}
-                              className="flex-1 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold disabled:opacity-35 cursor-pointer"
+                              className="flex-1 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold disabled:opacity-35 cursor-pointer transition active:scale-95 shadow-sm"
                             >
                               Buy Now
                             </button>
@@ -995,14 +1203,12 @@ function App() {
             )}
           </section>
 
-          {/* 4-Step Clinical Workflow & Live Metrics */}
           <WorkflowProcessSection
             darkMode={darkMode}
             totalMeds={storeMedicines.length}
             totalOrders={orders.length}
           />
 
-          {/* Clean Editorial FAQ Accordion */}
           <section className="max-w-5xl mx-auto px-4 md:px-6 pb-20">
             <div className={`rounded-3xl border p-8 md:p-10 shadow-sm ${surface}`}>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-600">Patient Support</p>
@@ -1051,7 +1257,7 @@ function App() {
         <HealthToolsView darkMode={darkMode} onNavigate={(v) => navigate(v)} />
       )}
 
-      {/* ==================== VIEW 5: CUSTOMER ACCOUNT, MY ORDERS & WISHLIST ==================== */}
+      {/* ==================== VIEW 5: CUSTOMER ACCOUNT ==================== */}
       {currentView === 'account' && (
         <div className="max-w-6xl mx-auto px-4 md:px-6 py-12">
           {!customerUser ? (
@@ -1102,7 +1308,6 @@ function App() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                {/* Order History with 1-Click Reorder */}
                 <div className={`lg:col-span-7 rounded-3xl border p-6 ${surface}`}>
                   <h2 className="text-lg font-black mb-4">My Order History ({myOrders.length})</h2>
                   {myOrders.length === 0 ? (
@@ -1125,7 +1330,6 @@ function App() {
                   )}
                 </div>
 
-                {/* Saved Wishlist */}
                 <div className={`lg:col-span-5 rounded-3xl border p-6 ${surface}`}>
                   <h2 className="text-lg font-black mb-4">Saved Wishlist ({wishlistedMeds.length})</h2>
                   {wishlistedMeds.length === 0 ? (
