@@ -52,10 +52,58 @@ const readSaved = (key, fallback) => {
   }
 }
 
+function Tilt3DCard({ children, className = '' }) {
+  const cardRef = useRef(null)
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false })
+
+  const handleMove = (e) => {
+    const el = cardRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const px = (e.clientX - rect.left) / rect.width
+    const py = (e.clientY - rect.top) / rect.height
+    setTilt({
+      rx: (0.5 - py) * 16,
+      ry: (px - 0.5) * 18,
+      gx: px * 100,
+      gy: py * 100,
+      active: true
+    })
+  }
+
+  const resetTilt = () => setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false })
+
+  return (
+    <div style={{ perspective: '1100px' }} className="h-full">
+      <div
+        ref={cardRef}
+        onMouseMove={handleMove}
+        onMouseLeave={resetTilt}
+        style={{
+          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateZ(${tilt.active ? '12px' : '0px'})`,
+          transition: tilt.active ? 'transform 0.08s ease-out' : 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
+          transformStyle: 'preserve-3d'
+        }}
+        className={`relative overflow-hidden h-full ${className}`}
+      >
+        <div
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: tilt.active ? 1 : 0,
+            background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(52, 211, 153, 0.22), transparent 60%)`
+          }}
+        />
+        {children}
+      </div>
+    </div>
+  )
+}
+
 function App() {
   const [currentView, setCurrentView] = useState('store')
   const [adminTab, setAdminTab] = useState('overview')
   const [darkMode, setDarkMode] = useState(false)
+  const [liveTicker, setLiveTicker] = useState(0)
 
   const [activeNav, setActiveNav] = useState('home')
   const navTabRefs = useRef({})
@@ -156,10 +204,15 @@ function App() {
 
   useEffect(() => {
     let interval
+    let pulse
     if (isAdmin && currentView === 'adminDashboard') {
       interval = setInterval(loadOrders, 5000)
+      pulse = setInterval(() => setLiveTicker(t => t + 1), 1600)
     }
-    return () => clearInterval(interval)
+    return () => {
+      clearInterval(interval)
+      clearInterval(pulse)
+    }
   }, [isAdmin, currentView])
 
   const featuredMeds = useMemo(() => {
@@ -185,7 +238,6 @@ function App() {
     return () => clearInterval(timer)
   }, [currentView, featuredMeds.length])
 
-  const activeHeroMed = featuredMeds[heroIndex % featuredMeds.length] || featuredMeds[0]
   const activeTheme = HERO_THEMES[heroIndex % HERO_THEMES.length]
 
   const handleNavClick = (tab) => {
@@ -348,6 +400,7 @@ function App() {
       setCurrentView('adminDashboard')
       setAdminTab('overview')
       loadOrders()
+      loadMedicines()
       showNotification('Welcome back, Admin!', 'success')
     } else showNotification('Invalid Email or Password!', 'error')
   }
@@ -428,14 +481,17 @@ function App() {
     return d > 0 && d <= 60
   }), [medicines])
 
-  const analytics = useMemo(() => ({
-    totalRevenue: orders.reduce((s, o) => s + (Number(o.totalBill) || 0), 0),
-    pendingCount: orders.filter(o => o.status === 'Pending').length,
-    shippedCount: orders.filter(o => o.status === 'Shipped').length,
-    deliveredCount: orders.filter(o => o.status === 'Delivered').length,
-    totalStockUnits: medicines.reduce((s, m) => s + (Number(m.stock) || 0), 0),
-    inventoryValue: medicines.reduce((s, m) => s + (Number(m.price) || 0) * (Number(m.stock) || 0), 0)
-  }), [orders, medicines])
+  const analytics = useMemo(() => {
+    const totalRevenue = orders.reduce((s, o) => s + (Number(o.totalBill) || 0), 0)
+    const pendingCount = orders.filter(o => o.status === 'Pending').length
+    const shippedCount = orders.filter(o => o.status === 'Shipped').length
+    const deliveredCount = orders.filter(o => o.status === 'Delivered').length
+    const totalStockUnits = medicines.reduce((s, m) => s + (Number(m.stock) || 0), 0)
+    const inventoryValue = medicines.reduce((s, m) => s + (Number(m.price) || 0) * (Number(m.stock) || 0), 0)
+    const codRevenue = orders.filter(o => o.paymentMethod !== 'JazzCash').reduce((s, o) => s + (Number(o.totalBill) || 0), 0)
+    const jazzRevenue = orders.filter(o => o.paymentMethod === 'JazzCash').reduce((s, o) => s + (Number(o.totalBill) || 0), 0)
+    return { totalRevenue, pendingCount, shippedCount, deliveredCount, totalStockUnits, inventoryValue, codRevenue, jazzRevenue }
+  }, [orders, medicines])
 
   const filteredOrders = useMemo(() => orders.filter(o => {
     if (orderStatusFilter !== 'All' && o.status !== orderStatusFilter) return false
@@ -466,6 +522,7 @@ function App() {
       <style>{`
         @keyframes gentleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
         @keyframes orbitSlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes orbitReverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
         @keyframes popIn { 0% { opacity: 0; transform: scale(0.88) translateY(18px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
         @keyframes slideDownNotif { 0% { opacity: 0; transform: translate(-50%, -120%); } 100% { opacity: 1; transform: translate(-50%, 0); } }
         @keyframes capDrift { 0%, 100% { transform: translateY(0px) rotate(-32deg); } 50% { transform: translateY(-10px) rotate(-25deg); } }
@@ -479,8 +536,12 @@ function App() {
           84%, 100% { transform: translate(0, 0) scale(0); opacity: 0; }
         }
         @keyframes coreGlow { 0%, 18%, 84%, 100% { opacity: 0.2; transform: scale(0.75); } 48%, 60% { opacity: 0.95; transform: scale(1.35); } }
+        @keyframes dashScan { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
+        @keyframes barRise { 0% { transform: scaleY(0.15); opacity: 0.3; } 100% { transform: scaleY(1); opacity: 1; } }
+        @keyframes ecgPulse { 0% { stroke-dashoffset: 320; } 100% { stroke-dashoffset: 0; } }
         .anim-float { animation: gentleFloat 4.5s ease-in-out infinite; }
         .anim-orbit { animation: orbitSlow 18s linear infinite; }
+        .anim-orbit-rev { animation: orbitReverse 24s linear infinite; }
         .anim-pop { animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         .anim-notif { animation: slideDownNotif 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         .cap-stage { animation: capDrift 5.4s ease-in-out infinite; }
@@ -488,6 +549,9 @@ function App() {
         .cap-bot { animation: capBotOpen 5.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
         .cap-dot { animation: granulePop 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
         .cap-glow { animation: coreGlow 5.2s ease-in-out infinite; }
+        .dash-scan { animation: dashScan 3.4s linear infinite; }
+        .dash-bar { transform-origin: bottom; animation: barRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .ecg-line { stroke-dasharray: 320; animation: ecgPulse 2.4s linear infinite; }
         .med-card-hover {
           transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
         }
@@ -523,7 +587,7 @@ function App() {
       {/* Edit Modal */}
       {editingMed && (
         <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex justify-center items-center z-[250] p-4">
-          <div className="w-full max-w-lg rounded-3xl shadow-2xl p-6 relative border border-slate-700 bg-[#111827] text-white">
+          <div className="w-full max-w-lg rounded-3xl shadow-2xl p-6 relative border border-slate-700 bg-[#111827] text-white anim-pop">
             <button onClick={() => setEditingMed(null)} className="absolute top-4 right-4 text-slate-400 hover:text-rose-400 text-2xl font-bold w-10 h-10 rounded-full bg-slate-800 cursor-pointer">×</button>
             <h3 className="text-xl font-black mb-4 pb-2 border-b border-slate-700">✏️ Edit Medicine</h3>
             <form onSubmit={handleUpdateMedicine} className="space-y-3">
@@ -1062,157 +1126,427 @@ function App() {
 
       {/* ==================== ADMIN LOGIN VIEW ==================== */}
       {currentView === 'adminLogin' && (
-        <div className="max-w-md mx-auto px-4 py-16">
+        <div className="max-w-md mx-auto px-4 py-16 anim-pop">
           <div className={`rounded-3xl border p-8 shadow-xl ${cardBg}`}>
-            <h2 className="text-2xl font-black mb-1">Admin Login</h2>
-            <p className="text-xs opacity-70 mb-6">Sign in to access PharmaCare control panel.</p>
+            <div className="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-2xl mb-4">🛡️</div>
+            <h2 className="text-2xl font-black mb-1">Admin Command Login</h2>
+            <p className="text-xs opacity-70 mb-6">Sign in to launch the 3D live PharmaCare dashboard.</p>
             <form onSubmit={handleLogin} className="space-y-4">
               <div><label className="block text-xs font-bold uppercase mb-1">Admin Email</label><input type="email" required value={loginData.email} onChange={e => setLoginData({ ...loginData, email: e.target.value })} className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} /></div>
               <div><label className="block text-xs font-bold uppercase mb-1">Password</label><input type="password" required value={loginData.password} onChange={e => setLoginData({ ...loginData, password: e.target.value })} className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} /></div>
-              <button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3.5 rounded-xl shadow-lg cursor-pointer">Login</button>
+              <button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3.5 rounded-xl shadow-lg cursor-pointer">Launch 3D Dashboard</button>
             </form>
           </div>
         </div>
       )}
 
-      {/* ==================== ADMIN DASHBOARD VIEW ==================== */}
+      {/* ==================== 3D FULLY ANIMATED LIVE ADMIN DASHBOARD ==================== */}
       {currentView === 'adminDashboard' && isAdmin && (
-        <div className="max-w-7xl mx-auto px-4 md:px-6 py-8">
-          <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
-            <div>
-              <h2 className="text-2xl font-black">PharmaCare Admin Panel</h2>
-              <p className="text-xs opacity-70">Orders, Stock Alerts & Inventory Management</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {['overview', 'orders', 'inventory'].map(t => (
-                <button key={t} onClick={() => setAdminTab(t)} className={`px-4 py-2 rounded-xl text-xs font-bold capitalize cursor-pointer ${adminTab === t ? 'bg-emerald-600 text-white' : cardBg}`}>
-                  {t}
-                </button>
-              ))}
-              <button onClick={() => setCurrentView('store')} className={`px-4 py-2 rounded-xl text-xs font-bold border cursor-pointer ${cardBg}`}>Storefront</button>
-              <button onClick={() => { setIsAdmin(false); setCurrentView('store') }} className="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold cursor-pointer">Logout</button>
-            </div>
-          </div>
+        <div className="min-h-screen bg-[#050914] text-slate-100 relative overflow-hidden">
+          {/* Ambient 3D Perspective Grid & Glows */}
+          <div
+            className="pointer-events-none fixed inset-0 opacity-25"
+            style={{
+              backgroundImage: 'linear-gradient(to right, rgba(16,185,129,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.14) 1px, transparent 1px)',
+              backgroundSize: '46px 46px',
+              maskImage: 'radial-gradient(circle at 50% 30%, black 40%, transparent 90%)'
+            }}
+          />
+          <div className="pointer-events-none fixed -top-32 -left-24 w-96 h-96 rounded-full bg-emerald-500/20 blur-[120px] anim-float" />
+          <div className="pointer-events-none fixed top-1/3 -right-28 w-96 h-96 rounded-full bg-cyan-500/15 blur-[130px] anim-float" />
 
-          {adminTab === 'overview' && (
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className={`p-5 rounded-2xl border ${cardBg}`}><p className="text-xs opacity-65 font-bold">Total Revenue</p><p className="text-2xl font-black text-emerald-600 mt-1">Rs {analytics.totalRevenue}</p></div>
-                <div className={`p-5 rounded-2xl border ${cardBg}`}><p className="text-xs opacity-65 font-bold">Total Orders</p><p className="text-2xl font-black mt-1">{orders.length}</p></div>
-                <div className={`p-5 rounded-2xl border ${cardBg}`}><p className="text-xs opacity-65 font-bold">Inventory Value</p><p className="text-2xl font-black text-sky-600 mt-1">Rs {analytics.inventoryValue}</p></div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className={`p-5 rounded-2xl border ${cardBg}`}>
-                  <h3 className="font-black text-sm mb-3">Low Stock (&lt; 10): {lowStockAlerts.length}</h3>
-                  {lowStockAlerts.map(m => <div key={m._id} className="text-xs py-1 flex justify-between"><span>{m.name}</span><span className="font-bold text-rose-500">{m.stock} left</span></div>)}
-                </div>
-                <div className={`p-5 rounded-2xl border ${cardBg}`}>
-                  <h3 className="font-black text-sm mb-3">Expiring Within 60 Days: {expiryAlerts.length}</h3>
-                  {expiryAlerts.map(m => <div key={m._id} className="text-xs py-1 flex justify-between"><span>{m.name}</span><span className="font-bold text-amber-500">{m.expiryDate}</span></div>)}
-                </div>
-              </div>
-            </div>
-          )}
+          <div className="max-w-7xl mx-auto px-4 md:px-6 py-6 relative z-10">
+            {/* Top 3D Command Header */}
+            <div className="rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-white/10 p-5 md:p-6 mb-7 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative overflow-hidden">
+              <div className="dash-scan pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent" />
 
-          {adminTab === 'orders' && (
-            <div className={`rounded-2xl border overflow-x-auto ${cardBg}`}>
-              <div className="p-4 flex flex-wrap justify-between items-center gap-3 border-b border-slate-500/15">
-                <div className="flex gap-2">
-                  {['All', 'Pending', 'Shipped', 'Delivered'].map(st => (
-                    <button key={st} onClick={() => setOrderStatusFilter(st)} className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${orderStatusFilter === st ? 'bg-emerald-600 text-white' : 'bg-slate-500/10'}`}>{st}</button>
-                  ))}
-                </div>
-                <input type="text" value={orderSearch} onChange={e => setOrderSearch(e.target.value)} placeholder="Search customer or phone..." className={`px-3 py-1.5 rounded-lg border text-xs ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
-              </div>
-              <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="border-b border-slate-500/15 uppercase opacity-70">
-                    <th className="p-4">Customer</th>
-                    <th className="p-4">Items</th>
-                    <th className="p-4">Payment</th>
-                    <th className="p-4">Rx</th>
-                    <th className="p-4">Status</th>
-                    <th className="p-4">Notify</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-500/15">
-                  {filteredOrders.map(o => (
-                    <tr key={o._id}>
-                      <td className="p-4"><p className="font-bold">{o.customerName}</p><p className="opacity-70">{o.phone}</p><p className="opacity-60">{o.address}</p></td>
-                      <td className="p-4">{(o.items || []).map((i, idx) => <div key={idx}>{i.name} × {i.cartQuantity}</div>)}<p className="font-black text-emerald-600 mt-1">Rs {o.totalBill}</p></td>
-                      <td className="p-4"><p className="font-bold">{o.paymentMethod}</p>{o.transactionId && <p className="font-mono opacity-75">TID: {o.transactionId}</p>}</td>
-                      <td className="p-4">{o.prescriptionUrl ? <a href={o.prescriptionUrl} target="_blank" rel="noreferrer" className="text-emerald-600 font-bold underline">View</a> : '—'}</td>
-                      <td className="p-4">
-                        <select value={o.status || 'Pending'} onChange={e => updateOrderStatus(o._id, e.target.value)} className={`p-2 rounded-lg border font-bold ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-300'}`}>
-                          <option value="Pending">Pending</option>
-                          <option value="Shipped">Shipped</option>
-                          <option value="Delivered">Delivered</option>
-                        </select>
-                      </td>
-                      <td className="p-4 flex gap-1.5">
-                        <button onClick={() => sendWhatsApp(o)} className="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold cursor-pointer">WA</button>
-                        <button onClick={() => sendSMS(o)} className="px-2.5 py-1.5 rounded-lg bg-sky-600 text-white font-bold cursor-pointer">SMS</button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-
-          {adminTab === 'inventory' && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className={`lg:col-span-4 rounded-2xl border p-5 h-fit ${cardBg}`}>
-                <div className="flex justify-between items-center mb-3">
-                  <h3 className="font-black text-sm">Add Medicine</h3>
-                  <button onClick={fixPictures} className="text-xs font-bold text-emerald-600 underline cursor-pointer">Seed Samples</button>
-                </div>
-                <form onSubmit={handleAddMedicine} className="space-y-3">
-                  <input type="text" required placeholder="Medicine Name" value={newMed.name} onChange={e => setNewMed({ ...newMed, name: e.target.value })} className={`w-full p-2.5 rounded-xl border text-xs ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
-                  <input type="text" required placeholder="Formula" value={newMed.formula} onChange={e => setNewMed({ ...newMed, formula: e.target.value })} className={`w-full p-2.5 rounded-xl border text-xs ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
-                  <div className="grid grid-cols-2 gap-2">
-                    <input type="number" required placeholder="Price" value={newMed.price} onChange={e => setNewMed({ ...newMed, price: e.target.value })} className={`w-full p-2.5 rounded-xl border text-xs ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
-                    <input type="number" required placeholder="Stock" value={newMed.stock} onChange={e => setNewMed({ ...newMed, stock: e.target.value })} className={`w-full p-2.5 rounded-xl border text-xs ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
+              <div className="flex flex-wrap justify-between items-center gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-2xl shadow-[0_0_30px_rgba(16,185,129,0.55)]">
+                    <span>🧬</span>
+                    <span className="absolute -inset-1.5 rounded-2xl border border-emerald-400/40 anim-orbit" />
                   </div>
-                  <input type="date" required value={newMed.expiryDate} onChange={e => setNewMed({ ...newMed, expiryDate: e.target.value })} className={`w-full p-2.5 rounded-xl border text-xs ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
-                  <input type="text" placeholder="Image URL (optional)" value={newMed.imageUrl} onChange={e => setNewMed({ ...newMed, imageUrl: e.target.value })} className={`w-full p-2.5 rounded-xl border text-xs ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
-                  <input id="fileInput" type="file" accept="image/*" onChange={e => setNewMed({ ...newMed, imageFile: e.target.files[0] })} className="w-full text-xs" />
-                  <button type="submit" className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Add Medicine</button>
-                </form>
-              </div>
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <h2 className="text-xl md:text-2xl font-black tracking-tight text-white">PharmaCare 3D Command Center</h2>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-black text-emerald-300 uppercase">
+                        <span className={`w-2 h-2 rounded-full bg-emerald-400 ${liveTicker % 2 === 0 ? 'scale-125 opacity-100' : 'scale-75 opacity-60'} transition-all`} />
+                        LIVE SYNC
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-400 mt-0.5">Real-time pharmacy telemetry, live orders, 3D analytics & stock alerts</p>
+                  </div>
+                </div>
 
-              <div className={`lg:col-span-8 rounded-2xl border overflow-x-auto ${cardBg}`}>
-                <div className="p-4 border-b border-slate-500/15">
-                  <input type="text" value={invSearch} onChange={e => setInvSearch(e.target.value)} placeholder="Search inventory..." className={`w-full md:w-64 px-3 py-1.5 rounded-lg border text-xs ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
+                {/* Live ECG Heartbeat Monitor + Controls */}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-slate-950/80 border border-emerald-500/25">
+                    <svg width="96" height="26" viewBox="0 0 120 30" fill="none">
+                      <path
+                        d="M0 15 H28 L35 5 L43 26 L51 3 L59 22 L66 15 H120"
+                        stroke="#34d399"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="ecg-line"
+                      />
+                    </svg>
+                    <span className="text-[10px] font-mono text-emerald-400">API OK</span>
+                  </div>
+
+                  {[
+                    { id: 'overview', label: '3D Overview', icon: '📊' },
+                    { id: 'orders', label: `Orders (${orders.length})`, icon: '📦' },
+                    { id: 'inventory', label: `Inventory (${medicines.length})`, icon: '💊' },
+                    { id: 'alerts', label: `Alerts (${lowStockAlerts.length + expiryAlerts.length})`, icon: '🚨' }
+                  ].map(t => (
+                    <button
+                      key={t.id}
+                      onClick={() => setAdminTab(t.id)}
+                      className={`px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
+                        adminTab === t.id
+                          ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-[0_8px_24px_rgba(16,185,129,0.45)] scale-105'
+                          : 'bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10'
+                      }`}
+                    >
+                      <span>{t.icon}</span>
+                      <span>{t.label}</span>
+                    </button>
+                  ))}
+
+                  <button onClick={() => setCurrentView('store')} className="px-3.5 py-2.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-xs font-bold cursor-pointer">
+                    Store
+                  </button>
+                  <button onClick={() => { setIsAdmin(false); setCurrentView('store') }} className="px-3.5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
+                    Logout
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* ==================== TAB 1: 3D OVERVIEW ==================== */}
+            {adminTab === 'overview' && (
+              <div className="space-y-7 anim-pop">
+                {/* 4 Interactive 3D Tilt KPI Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  <Tilt3DCard className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/70 border border-emerald-500/30 p-6 shadow-2xl">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Total Revenue</p>
+                        <p className="text-3xl font-black text-white mt-2">Rs {analytics.totalRevenue.toLocaleString()}</p>
+                        <p className="text-[11px] text-slate-400 mt-1">COD: Rs {analytics.codRevenue} • JazzCash: Rs {analytics.jazzRevenue}</p>
+                      </div>
+                      <span className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-2xl anim-float">💰</span>
+                    </div>
+                  </Tilt3DCard>
+
+                  <Tilt3DCard className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/70 border border-sky-500/30 p-6 shadow-2xl">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-sky-300">Total Orders</p>
+                        <p className="text-3xl font-black text-white mt-2">{orders.length}</p>
+                        <p className="text-[11px] text-slate-400 mt-1">Pending: {analytics.pendingCount} • Delivered: {analytics.deliveredCount}</p>
+                      </div>
+                      <span className="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-2xl anim-float">📦</span>
+                    </div>
+                  </Tilt3DCard>
+
+                  <Tilt3DCard className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/70 border border-amber-500/30 p-6 shadow-2xl">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300">Inventory Value</p>
+                        <p className="text-3xl font-black text-white mt-2">Rs {analytics.inventoryValue.toLocaleString()}</p>
+                        <p className="text-[11px] text-slate-400 mt-1">{analytics.totalStockUnits} Total Medicine Units</p>
+                      </div>
+                      <span className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl anim-float">💊</span>
+                    </div>
+                  </Tilt3DCard>
+
+                  <Tilt3DCard className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-rose-950/70 border border-rose-500/30 p-6 shadow-2xl">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-rose-300">Critical Alerts</p>
+                        <p className="text-3xl font-black text-white mt-2">{lowStockAlerts.length + expiryAlerts.length}</p>
+                        <p className="text-[11px] text-slate-400 mt-1">Low Stock: {lowStockAlerts.length} • Expiring: {expiryAlerts.length}</p>
+                      </div>
+                      <span className="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/30 flex items-center justify-center text-2xl anim-float">⚡</span>
+                    </div>
+                  </Tilt3DCard>
+                </div>
+
+                {/* Middle Row: 3D Bar Graph + Animated 3D Orbiting Ring */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  {/* 3D Animated Stock & Revenue Columns */}
+                  <div className="lg:col-span-7 rounded-3xl bg-slate-900/80 border border-white/10 p-6 shadow-2xl">
+                    <div className="flex justify-between items-center mb-6">
+                      <div>
+                        <h3 className="text-base font-black text-white">3D Top Medicine Stock & Value Matrix</h3>
+                        <p className="text-xs text-slate-400">Live animated pillars from MongoDB inventory</p>
+                      </div>
+                      <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">Real-Time</span>
+                    </div>
+
+                    <div className="h-56 flex items-end justify-around gap-3 px-2 pt-6 pb-2 rounded-2xl bg-slate-950/70 border border-white/5">
+                      {(medicines.slice(0, 6).length ? medicines.slice(0, 6) : featuredMeds).map((m, idx) => {
+                        const pct = Math.min(100, Math.max(18, Math.round(((Number(m.stock) || 10) / 80) * 100)))
+                        const grads = [
+                          'from-emerald-400 to-teal-600',
+                          'from-sky-400 to-indigo-600',
+                          'from-amber-400 to-orange-600',
+                          'from-rose-400 to-pink-600',
+                          'from-violet-400 to-purple-600',
+                          'from-cyan-400 to-blue-600'
+                        ]
+                        return (
+                          <div key={m._id || idx} className="flex-1 flex flex-col items-center h-full justify-end group">
+                            <span className="text-[10px] font-black text-slate-300 mb-1.5 group-hover:text-emerald-300 transition">
+                              {m.stock}u
+                            </span>
+                            <div
+                              style={{ height: `${pct}%`, animationDelay: `${idx * 0.08}s` }}
+                              className={`dash-bar w-full max-w-[44px] rounded-t-2xl bg-gradient-to-t ${grads[idx % grads.length]} shadow-[0_0_24px_rgba(16,185,129,0.3)] relative transition-transform duration-300 group-hover:scale-105`}
+                            >
+                              <div className="h-2.5 w-full rounded-full bg-white/35" />
+                            </div>
+                            <span className="text-[10px] text-slate-400 mt-2 truncate max-w-[68px] text-center font-semibold">
+                              {m.name}
+                            </span>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+
+                  {/* 3D Orbital Order Fulfillment Gauge */}
+                  <div className="lg:col-span-5 rounded-3xl bg-slate-900/80 border border-white/10 p-6 shadow-2xl flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-base font-black text-white">3D Order Fulfillment Core</h3>
+                      <p className="text-xs text-slate-400">Live breakdown of customer order pipeline</p>
+                    </div>
+
+                    <div className="my-4 flex items-center justify-center relative h-44">
+                      <div className="w-40 h-40 rounded-full border-2 border-dashed border-emerald-400/35 anim-orbit absolute" />
+                      <div className="w-32 h-32 rounded-full border border-cyan-400/30 anim-orbit-rev absolute" />
+                      <div className="w-24 h-24 rounded-full bg-gradient-to-br from-emerald-500/30 to-cyan-500/20 border border-white/20 backdrop-blur-md flex flex-col items-center justify-center shadow-[0_0_35px_rgba(16,185,129,0.4)]">
+                        <span className="text-2xl font-black text-white">{orders.length}</span>
+                        <span className="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">Orders</span>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                      <div className="p-2.5 rounded-2xl bg-amber-500/10 border border-amber-400/25">
+                        <p className="font-black text-amber-300 text-base">{analytics.pendingCount}</p>
+                        <p className="text-[10px] text-slate-400">Pending</p>
+                      </div>
+                      <div className="p-2.5 rounded-2xl bg-sky-500/10 border border-sky-400/25">
+                        <p className="font-black text-sky-300 text-base">{analytics.shippedCount}</p>
+                        <p className="text-[10px] text-slate-400">Shipped</p>
+                      </div>
+                      <div className="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/25">
+                        <p className="font-black text-emerald-300 text-base">{analytics.deliveredCount}</p>
+                        <p className="text-[10px] text-slate-400">Delivered</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Row: Live Recent Orders Feed + Quick Stock Watch */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  <div className="lg:col-span-7 rounded-3xl bg-slate-900/80 border border-white/10 p-6">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-sm font-black text-white">⚡ Live Order Stream</h3>
+                      <button onClick={() => setAdminTab('orders')} className="text-xs font-bold text-emerald-400 hover:underline cursor-pointer">
+                        Manage All →
+                      </button>
+                    </div>
+                    <div className="space-y-2.5">
+                      {orders.slice(0, 4).map(o => (
+                        <div key={o._id} className="p-3.5 rounded-2xl bg-slate-950/70 border border-white/5 flex flex-wrap justify-between items-center gap-3 text-xs hover:border-emerald-500/40 transition">
+                          <div>
+                            <p className="font-bold text-white">{o.customerName} <span className="text-slate-400 font-normal">({o.phone})</span></p>
+                            <p className="text-slate-400 text-[11px]">{(o.items || []).map(i => `${i.name} ×${i.cartQuantity}`).join(', ')}</p>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <span className="font-black text-emerald-400">Rs {o.totalBill}</span>
+                            <span className="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-bold">{o.status || 'Pending'}</span>
+                          </div>
+                        </div>
+                      ))}
+                      {orders.length === 0 && <p className="text-xs text-slate-400">No orders placed yet.</p>}
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 rounded-3xl bg-slate-900/80 border border-white/10 p-6">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-sm font-black text-white">🚨 Stock & Expiry Radar</h3>
+                      <button onClick={() => setAdminTab('alerts')} className="text-xs font-bold text-rose-400 hover:underline cursor-pointer">
+                        View Radar →
+                      </button>
+                    </div>
+                    <div className="space-y-2.5 text-xs">
+                      {lowStockAlerts.slice(0, 3).map(m => (
+                        <div key={m._id} className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 flex justify-between items-center">
+                          <span className="font-bold text-rose-200">{m.name}</span>
+                          <span className="font-black text-rose-400">{m.stock} units left</span>
+                        </div>
+                      ))}
+                      {expiryAlerts.slice(0, 2).map(m => (
+                        <div key={m._id} className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex justify-between items-center">
+                          <span className="font-bold text-amber-200">{m.name}</span>
+                          <span className="font-black text-amber-400">Exp: {m.expiryDate}</span>
+                        </div>
+                      ))}
+                      {lowStockAlerts.length === 0 && expiryAlerts.length === 0 && (
+                        <p className="text-emerald-400 font-semibold">✓ All medicines are well-stocked and within safe expiry.</p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ==================== TAB 2: ORDERS ==================== */}
+            {adminTab === 'orders' && (
+              <div className="rounded-3xl bg-slate-900/85 border border-white/10 overflow-x-auto shadow-2xl anim-pop">
+                <div className="p-5 flex flex-wrap justify-between items-center gap-3 border-b border-white/10">
+                  <div className="flex gap-2">
+                    {['All', 'Pending', 'Shipped', 'Delivered'].map(st => (
+                      <button key={st} onClick={() => setOrderStatusFilter(st)} className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${orderStatusFilter === st ? 'bg-emerald-500 text-slate-950' : 'bg-white/5 text-slate-300'}`}>{st}</button>
+                    ))}
+                  </div>
+                  <input type="text" value={orderSearch} onChange={e => setOrderSearch(e.target.value)} placeholder="Search customer or phone..." className="px-3.5 py-2 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
                 </div>
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-500/15 uppercase opacity-70">
-                      <th className="p-4">Medicine</th>
-                      <th className="p-4">Price</th>
-                      <th className="p-4">Stock</th>
-                      <th className="p-4">Expiry</th>
-                      <th className="p-4">Actions</th>
+                    <tr className="border-b border-white/10 uppercase text-slate-400">
+                      <th className="p-4">Customer</th>
+                      <th className="p-4">Items</th>
+                      <th className="p-4">Payment</th>
+                      <th className="p-4">Rx</th>
+                      <th className="p-4">Status</th>
+                      <th className="p-4">Notify</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-500/15">
-                    {filteredInventory.map(m => (
-                      <tr key={m._id}>
-                        <td className="p-4"><p className="font-bold">{m.name}</p><p className="opacity-65">{m.formula}</p></td>
-                        <td className="p-4 font-bold text-emerald-600">Rs {m.price}</td>
-                        <td className="p-4 font-bold">{m.stock}</td>
-                        <td className="p-4">{m.expiryDate || '—'}</td>
-                        <td className="p-4 flex gap-2">
-                          <button onClick={() => setEditingMed(m)} className="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 font-bold cursor-pointer">Edit</button>
-                          <button onClick={() => handleDeleteMedicine(m._id)} className="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-600 font-bold cursor-pointer">Delete</button>
+                  <tbody className="divide-y divide-white/10">
+                    {filteredOrders.map(o => (
+                      <tr key={o._id} className="hover:bg-white/[0.03]">
+                        <td className="p-4"><p className="font-bold text-white">{o.customerName}</p><p className="text-slate-400">{o.phone}</p><p className="text-slate-500">{o.address}</p></td>
+                        <td className="p-4">{(o.items || []).map((i, idx) => <div key={idx}>{i.name} × {i.cartQuantity}</div>)}<p className="font-black text-emerald-400 mt-1">Rs {o.totalBill}</p></td>
+                        <td className="p-4"><p className="font-bold">{o.paymentMethod}</p>{o.transactionId && <p className="font-mono text-slate-400">TID: {o.transactionId}</p>}</td>
+                        <td className="p-4">{o.prescriptionUrl ? <a href={o.prescriptionUrl} target="_blank" rel="noreferrer" className="text-emerald-400 font-bold underline">View</a> : '—'}</td>
+                        <td className="p-4">
+                          <select value={o.status || 'Pending'} onChange={e => updateOrderStatus(o._id, e.target.value)} className="p-2 rounded-xl border border-white/15 bg-slate-950 text-white font-bold">
+                            <option value="Pending">Pending</option>
+                            <option value="Shipped">Shipped</option>
+                            <option value="Delivered">Delivered</option>
+                          </select>
+                        </td>
+                        <td className="p-4 flex gap-1.5">
+                          <button onClick={() => sendWhatsApp(o)} className="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold cursor-pointer">WA</button>
+                          <button onClick={() => sendSMS(o)} className="px-2.5 py-1.5 rounded-lg bg-sky-600 text-white font-bold cursor-pointer">SMS</button>
                         </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-            </div>
-          )}
+            )}
+
+            {/* ==================== TAB 3: INVENTORY ==================== */}
+            {adminTab === 'inventory' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 anim-pop">
+                <div className="lg:col-span-4 rounded-3xl bg-slate-900/85 border border-white/10 p-6 h-fit shadow-2xl">
+                  <div className="flex justify-between items-center mb-4">
+                    <h3 className="font-black text-sm text-white">➕ Add New Medicine</h3>
+                    <button onClick={fixPictures} className="text-xs font-bold text-emerald-400 underline cursor-pointer">Seed Samples</button>
+                  </div>
+                  <form onSubmit={handleAddMedicine} className="space-y-3">
+                    <input type="text" required placeholder="Medicine Name" value={newMed.name} onChange={e => setNewMed({ ...newMed, name: e.target.value })} className="w-full p-2.5 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
+                    <input type="text" required placeholder="Formula" value={newMed.formula} onChange={e => setNewMed({ ...newMed, formula: e.target.value })} className="w-full p-2.5 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
+                    <div className="grid grid-cols-2 gap-2">
+                      <input type="number" required placeholder="Price" value={newMed.price} onChange={e => setNewMed({ ...newMed, price: e.target.value })} className="w-full p-2.5 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
+                      <input type="number" required placeholder="Stock" value={newMed.stock} onChange={e => setNewMed({ ...newMed, stock: e.target.value })} className="w-full p-2.5 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
+                    </div>
+                    <input type="date" required value={newMed.expiryDate} onChange={e => setNewMed({ ...newMed, expiryDate: e.target.value })} className="w-full p-2.5 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
+                    <input type="text" placeholder="Image URL (optional)" value={newMed.imageUrl} onChange={e => setNewMed({ ...newMed, imageUrl: e.target.value })} className="w-full p-2.5 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
+                    <input id="fileInput" type="file" accept="image/*" onChange={e => setNewMed({ ...newMed, imageFile: e.target.files[0] })} className="w-full text-xs text-slate-300" />
+                    <button type="submit" className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black cursor-pointer">Add Medicine</button>
+                  </form>
+                </div>
+
+                <div className="lg:col-span-8 rounded-3xl bg-slate-900/85 border border-white/10 overflow-x-auto shadow-2xl">
+                  <div className="p-4 border-b border-white/10">
+                    <input type="text" value={invSearch} onChange={e => setInvSearch(e.target.value)} placeholder="Search inventory..." className="w-full md:w-64 px-3.5 py-2 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
+                  </div>
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-white/10 uppercase text-slate-400">
+                        <th className="p-4">Medicine</th>
+                        <th className="p-4">Price</th>
+                        <th className="p-4">Stock</th>
+                        <th className="p-4">Expiry</th>
+                        <th className="p-4">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/10">
+                      {filteredInventory.map(m => (
+                        <tr key={m._id} className="hover:bg-white/[0.03]">
+                          <td className="p-4"><p className="font-bold text-white">{m.name}</p><p className="text-slate-400">{m.formula}</p></td>
+                          <td className="p-4 font-bold text-emerald-400">Rs {m.price}</td>
+                          <td className="p-4 font-bold">{m.stock}</td>
+                          <td className="p-4 text-slate-300">{m.expiryDate || '—'}</td>
+                          <td className="p-4 flex gap-2">
+                            <button onClick={() => setEditingMed(m)} className="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold cursor-pointer">Edit</button>
+                            <button onClick={() => handleDeleteMedicine(m._id)} className="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold cursor-pointer">Delete</button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* ==================== TAB 4: ALERTS RADAR ==================== */}
+            {adminTab === 'alerts' && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 anim-pop">
+                <div className="rounded-3xl bg-slate-900/85 border border-rose-500/30 p-6">
+                  <h3 className="font-black text-base text-rose-400 mb-4">⚠️ Low Stock Medicines (&lt; 10 Units): {lowStockAlerts.length}</h3>
+                  <div className="space-y-2.5">
+                    {lowStockAlerts.map(m => (
+                      <div key={m._id} className="p-3.5 rounded-2xl bg-slate-950/80 border border-rose-500/20 flex justify-between items-center text-xs">
+                        <div>
+                          <p className="font-bold text-white">{m.name}</p>
+                          <p className="text-slate-400">{m.formula}</p>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="font-black text-rose-400">{m.stock} left</span>
+                          <button onClick={() => setEditingMed(m)} className="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold cursor-pointer">Restock</button>
+                        </div>
+                      </div>
+                    ))}
+                    {lowStockAlerts.length === 0 && <p className="text-xs text-slate-400">No low-stock medicines.</p>}
+                  </div>
+                </div>
+
+                <div className="rounded-3xl bg-slate-900/85 border border-amber-500/30 p-6">
+                  <h3 className="font-black text-base text-amber-400 mb-4">⏳ Expiring Within 60 Days: {expiryAlerts.length}</h3>
+                  <div className="space-y-2.5">
+                    {expiryAlerts.map(m => (
+                      <div key={m._id} className="p-3.5 rounded-2xl bg-slate-950/80 border border-amber-500/20 flex justify-between items-center text-xs">
+                        <div>
+                          <p className="font-bold text-white">{m.name}</p>
+                          <p className="text-slate-400">{m.formula}</p>
+                        </div>
+                        <span className="font-black text-amber-400">{m.expiryDate}</span>
+                      </div>
+                    ))}
+                    {expiryAlerts.length === 0 && <p className="text-xs text-slate-400">No medicines expiring soon.</p>}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>
