@@ -14,8 +14,17 @@ const classifyMedicine = (med) => {
   return 'General'
 }
 
+const readSaved = (key, fallback) => {
+  try {
+    const raw = localStorage.getItem(key)
+    return raw ? JSON.parse(raw) : fallback
+  } catch {
+    return fallback
+  }
+}
+
 function App() {
-  const [view, setView] = useState('store') // 'store' | 'cart' | 'success' | 'adminLogin' | 'admin'
+  const [view, setView] = useState('store') // 'store' | 'track' | 'userLogin' | 'cart' | 'success' | 'adminLogin' | 'admin'
   const [darkMode, setDarkMode] = useState(false)
 
   const [medicines, setMedicines] = useState([])
@@ -26,15 +35,23 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [selectedMed, setSelectedMed] = useState(null)
 
+  // Order / ID Tracker state
+  const [trackInput, setTrackInput] = useState('')
+  const [trackSearched, setTrackSearched] = useState(false)
+
+  // User Login state
+  const [user, setUser] = useState(() => readSaved('pc_user', null))
+  const [userForm, setUserForm] = useState({ name: '', phone: '', address: '' })
+
   const [cart, setCart] = useState([])
-  const [checkoutData, setCheckoutData] = useState({
-    customerName: '',
-    phone: '',
-    address: '',
+  const [checkoutData, setCheckoutData] = useState(() => ({
+    customerName: readSaved('pc_user', null)?.name || '',
+    phone: readSaved('pc_user', null)?.phone || '',
+    address: readSaved('pc_user', null)?.address || '',
     paymentMethod: 'COD',
     transactionId: '',
     prescriptionFile: null
-  })
+  }))
   const [lastOrder, setLastOrder] = useState(null)
 
   const [isAdmin, setIsAdmin] = useState(false)
@@ -55,6 +72,20 @@ function App() {
     setToast({ msg, type })
     setTimeout(() => setToast(null), 3000)
   }
+
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem('pc_user', JSON.stringify(user))
+      setCheckoutData((prev) => ({
+        ...prev,
+        customerName: prev.customerName || user.name,
+        phone: prev.phone || user.phone,
+        address: prev.address || user.address
+      }))
+    } else {
+      localStorage.removeItem('pc_user')
+    }
+  }, [user])
 
   const fetchMedicines = async () => {
     setLoading(true)
@@ -107,6 +138,59 @@ function App() {
       return matchesSearch && matchesCat
     })
   }, [uniqueMedicines, searchQuery, selectedCategory])
+
+  // Track orders by Order ID / MongoDB ID / Phone / Name
+  const trackedOrders = useMemo(() => {
+    const q = trackInput.trim().toLowerCase()
+    if (!q) return []
+    const digits = q.replace(/\D/g, '')
+    return orders.filter((o) => {
+      const oid = String(o._id || '').toLowerCase()
+      const shortId = oid.slice(-6)
+      const cname = String(o.customerName || '').toLowerCase()
+      const phoneDigits = String(o.phone || '').replace(/\D/g, '')
+      const idMatch = oid.includes(q) || shortId.includes(q)
+      const nameMatch = cname.includes(q)
+      const phoneMatch = digits.length >= 4 && phoneDigits.includes(digits)
+      return idMatch || nameMatch || phoneMatch
+    })
+  }, [orders, trackInput])
+
+  // Orders belonging to logged-in user
+  const myUserOrders = useMemo(() => {
+    if (!user) return []
+    const uPhone = (user.phone || '').replace(/\D/g, '')
+    const uName = (user.name || '').trim().toLowerCase()
+    return orders.filter((o) => {
+      const oPhone = (o.phone || '').replace(/\D/g, '')
+      const oName = (o.customerName || '').trim().toLowerCase()
+      return (uPhone.length >= 6 && oPhone.includes(uPhone)) || (uName && oName === uName)
+    })
+  }, [orders, user])
+
+  const handleUserLogin = (e) => {
+    e.preventDefault()
+    const profile = {
+      name: userForm.name.trim(),
+      phone: userForm.phone.trim(),
+      address: userForm.address.trim()
+    }
+    setUser(profile)
+    setCheckoutData((prev) => ({
+      ...prev,
+      customerName: profile.name,
+      phone: profile.phone,
+      address: profile.address
+    }))
+    fetchOrders()
+    showToast(`Welcome, ${profile.name}!`)
+  }
+
+  const handleUserLogout = () => {
+    setUser(null)
+    setUserForm({ name: '', phone: '', address: '' })
+    showToast('Logged out')
+  }
 
   const addToCart = (med) => {
     if (Number(med.stock) <= 0) return showToast('Out of stock', 'error')
@@ -178,12 +262,16 @@ function App() {
     try {
       const res = await fetch(`${API_BASE}/orders`, { method: 'POST', body: fd })
       if (res.ok) {
-        setLastOrder(summary)
+        const created = await res.json().catch(() => null)
+        setLastOrder({
+          ...summary,
+          dbId: created?._id || created?.order?._id || ''
+        })
         setCart([])
         setCheckoutData({
-          customerName: '',
-          phone: '',
-          address: '',
+          customerName: user?.name || '',
+          phone: user?.phone || '',
+          address: user?.address || '',
           paymentMethod: 'COD',
           transactionId: '',
           prescriptionFile: null
@@ -351,8 +439,8 @@ function App() {
 
       {/* Top Navigation Bar */}
       <header className={`sticky top-0 z-40 border-b ${card}`}>
-        <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
-          <button onClick={() => setView('store')} className="flex items-center gap-2 cursor-pointer">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-3">
+          <button onClick={() => setView('store')} className="flex items-center gap-2 cursor-pointer shrink-0">
             <span className="w-9 h-9 rounded-xl bg-teal-700 text-white font-black flex items-center justify-center">
               +
             </span>
@@ -361,10 +449,10 @@ function App() {
             </span>
           </button>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 overflow-x-auto">
             <button
               onClick={() => setView('store')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer ${
                 view === 'store' ? 'bg-teal-700 text-white' : 'hover:bg-slate-500/10'
               }`}
             >
@@ -372,22 +460,40 @@ function App() {
             </button>
 
             <button
+              onClick={() => setView('track')}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer ${
+                view === 'track' ? 'bg-teal-700 text-white' : 'hover:bg-slate-500/10'
+              }`}
+            >
+              Track Order
+            </button>
+
+            <button
+              onClick={() => setView('userLogin')}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer ${
+                view === 'userLogin' ? 'bg-teal-700 text-white' : 'hover:bg-slate-500/10'
+              }`}
+            >
+              {user ? `Hi, ${user.name.split(' ')[0]}` : 'User Login'}
+            </button>
+
+            <button
               onClick={() => setDarkMode(!darkMode)}
-              className="px-3 py-2 rounded-xl border border-slate-500/25 text-xs font-bold cursor-pointer"
+              className="px-3 py-2 rounded-xl border border-slate-500/25 text-xs font-bold whitespace-nowrap cursor-pointer"
             >
               {darkMode ? 'Light' : 'Dark'}
             </button>
 
             <button
               onClick={() => setView('cart')}
-              className="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold whitespace-nowrap cursor-pointer"
             >
               Cart ({totalCartItems})
             </button>
 
             <button
               onClick={() => setView(isAdmin ? 'admin' : 'adminLogin')}
-              className="px-3.5 py-2 rounded-xl border border-slate-500/25 text-xs font-bold cursor-pointer"
+              className="px-3.5 py-2 rounded-xl border border-slate-500/25 text-xs font-bold whitespace-nowrap cursor-pointer"
             >
               {isAdmin ? 'Admin Panel' : 'Admin'}
             </button>
@@ -408,7 +514,7 @@ function App() {
                 Authentic Medicines Delivered to Your Doorstep.
               </h1>
               <p className="text-sm opacity-75 mt-3 leading-relaxed">
-                Search genuine medicines by brand or formula, upload doctor prescriptions securely via Cloudinary, and pay with Cash on Delivery or JazzCash.
+                Search genuine medicines by brand or formula, upload doctor prescriptions securely via Cloudinary, track your order ID, and pay with COD or JazzCash.
               </p>
               <div className="flex flex-wrap gap-3 mt-6">
                 <a
@@ -418,10 +524,10 @@ function App() {
                   Browse Medicines
                 </a>
                 <button
-                  onClick={() => setView('cart')}
+                  onClick={() => setView('track')}
                   className="px-6 py-3 rounded-xl border border-slate-500/25 text-xs font-bold cursor-pointer"
                 >
-                  Upload Prescription & Order
+                  Track Order ID
                 </button>
               </div>
             </div>
@@ -521,6 +627,182 @@ function App() {
             )}
           </section>
         </main>
+      )}
+
+      {/* ==================== ORDER / ID TRACKER VIEW ==================== */}
+      {view === 'track' && (
+        <div className="max-w-4xl mx-auto px-4 md:px-6 py-12">
+          <div className={`rounded-2xl border p-6 md:p-8 mb-6 ${card}`}>
+            <span className="text-xs font-bold uppercase text-teal-600">Live Order Status</span>
+            <h1 className="text-2xl md:text-3xl font-black mt-1">Track Order by ID or Phone</h1>
+            <p className="text-xs opacity-70 mt-1">
+              Enter Order ID (last 6 chars or full ID), customer phone number, or name.
+            </p>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                fetchOrders()
+                setTrackSearched(true)
+              }}
+              className="mt-5 flex flex-col sm:flex-row gap-3"
+            >
+              <input
+                type="text"
+                required
+                value={trackInput}
+                onChange={(e) => setTrackInput(e.target.value)}
+                placeholder="e.g. 03045518658 or Order ID..."
+                className={`flex-1 px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-teal-600 ${inputCls}`}
+              />
+              <button
+                type="submit"
+                className="px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer"
+              >
+                Track Now
+              </button>
+            </form>
+          </div>
+
+          {trackSearched && trackedOrders.length === 0 && (
+            <div className={`rounded-2xl border p-8 text-center text-sm opacity-75 ${card}`}>
+              No matching order found for "{trackInput}".
+            </div>
+          )}
+
+          <div className="space-y-4">
+            {trackedOrders.map((o) => {
+              const code = String(o._id || '').slice(-6).toUpperCase()
+              return (
+                <div key={o._id} className={`rounded-2xl border p-6 ${card}`}>
+                  <div className="flex flex-wrap justify-between items-start gap-4 pb-4 border-b border-slate-500/15">
+                    <div>
+                      <p className="text-xs font-mono opacity-65">Order ID: #{code}</p>
+                      <h3 className="text-lg font-black">{o.customerName}</h3>
+                      <p className="text-xs opacity-70">{o.phone} • {o.address}</p>
+                    </div>
+                    <div className="text-right">
+                      <span
+                        className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${
+                          o.status === 'Delivered'
+                            ? 'bg-emerald-500/15 text-emerald-600'
+                            : o.status === 'Shipped'
+                            ? 'bg-sky-500/15 text-sky-600'
+                            : 'bg-amber-500/15 text-amber-600'
+                        }`}
+                      >
+                        {o.status || 'Pending'}
+                      </span>
+                      <p className="text-lg font-black text-teal-600 mt-1">Rs {o.totalBill}</p>
+                    </div>
+                  </div>
+                  <div className="pt-4 flex flex-wrap justify-between items-center gap-2 text-xs">
+                    <div>
+                      {(o.items || []).map((it, idx) => (
+                        <span key={idx} className="mr-3 font-semibold">
+                          {it.name} × {it.cartQuantity}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="opacity-70">Payment: {o.paymentMethod}</span>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* ==================== USER LOGIN / PROFILE VIEW ==================== */}
+      {view === 'userLogin' && (
+        <div className="max-w-5xl mx-auto px-4 md:px-6 py-12">
+          {!user ? (
+            <div className={`max-w-md mx-auto rounded-2xl border p-8 ${card}`}>
+              <h1 className="text-2xl font-black mb-1">User Login</h1>
+              <p className="text-xs opacity-70 mb-6">
+                Sign in with your details to auto-fill checkout and view your orders.
+              </p>
+              <form onSubmit={handleUserLogin} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-bold mb-1">Full Name</label>
+                  <input
+                    type="text"
+                    required
+                    value={userForm.name}
+                    onChange={(e) => setUserForm({ ...userForm, name: e.target.value })}
+                    placeholder="Your Full Name"
+                    className={`w-full p-3 rounded-xl border text-sm ${inputCls}`}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold mb-1">Phone / WhatsApp</label>
+                  <input
+                    type="text"
+                    required
+                    value={userForm.phone}
+                    onChange={(e) => setUserForm({ ...userForm, phone: e.target.value })}
+                    placeholder="03xxxxxxxxx"
+                    className={`w-full p-3 rounded-xl border text-sm ${inputCls}`}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold mb-1">Delivery Address</label>
+                  <textarea
+                    rows="2"
+                    required
+                    value={userForm.address}
+                    onChange={(e) => setUserForm({ ...userForm, address: e.target.value })}
+                    placeholder="House, street, city..."
+                    className={`w-full p-3 rounded-xl border text-sm ${inputCls}`}
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer"
+                >
+                  Login & Save Profile
+                </button>
+              </form>
+            </div>
+          ) : (
+            <div className="space-y-6">
+              <div className={`rounded-2xl border p-6 flex flex-wrap justify-between items-center gap-4 ${card}`}>
+                <div>
+                  <span className="text-xs font-bold text-teal-600 uppercase">Logged In User</span>
+                  <h1 className="text-2xl font-black">{user.name}</h1>
+                  <p className="text-xs opacity-75">{user.phone} • {user.address}</p>
+                </div>
+                <button
+                  onClick={handleUserLogout}
+                  className="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold cursor-pointer"
+                >
+                  Logout
+                </button>
+              </div>
+
+              <div className={`rounded-2xl border p-6 ${card}`}>
+                <h2 className="text-lg font-black mb-4">My Orders ({myUserOrders.length})</h2>
+                {myUserOrders.length === 0 ? (
+                  <p className="text-xs opacity-70">No orders found for this account yet.</p>
+                ) : (
+                  <div className="space-y-3">
+                    {myUserOrders.map((o) => (
+                      <div key={o._id} className="p-4 rounded-xl border border-slate-500/15 flex flex-wrap justify-between items-center gap-3 text-xs">
+                        <div>
+                          <p className="font-mono opacity-65">#{String(o._id).slice(-6).toUpperCase()} • {o.status}</p>
+                          <p className="font-bold text-sm mt-0.5">
+                            {(o.items || []).map((i) => `${i.name} ×${i.cartQuantity}`).join(', ')}
+                          </p>
+                        </div>
+                        <p className="font-black text-teal-600 text-sm">Rs {o.totalBill}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
       )}
 
       {/* ==================== CART & CHECKOUT VIEW ==================== */}
@@ -632,12 +914,22 @@ function App() {
                 <span className="text-teal-600">Rs {lastOrder.totalBill}</span>
               </div>
             </div>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
+              <button
+                onClick={() => {
+                  setTrackInput(lastOrder.dbId || lastOrder.phone)
+                  setTrackSearched(true)
+                  setView('track')
+                }}
+                className="flex-1 py-3 rounded-xl bg-teal-700 text-white text-xs font-bold cursor-pointer"
+              >
+                Track This Order
+              </button>
               <button onClick={() => window.print()} className="flex-1 py-3 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
                 Print Receipt
               </button>
-              <button onClick={() => setView('store')} className="flex-1 py-3 rounded-xl bg-teal-700 text-white text-xs font-bold cursor-pointer">
-                Continue Shopping
+              <button onClick={() => setView('store')} className="flex-1 py-3 rounded-xl border border-slate-500/25 text-xs font-bold cursor-pointer">
+                Store
               </button>
             </div>
           </div>
@@ -720,6 +1012,7 @@ function App() {
                   {orders.map((o) => (
                     <tr key={o._id}>
                       <td className="p-4">
+                        <p className="font-mono text-[10px] opacity-60">#{String(o._id).slice(-6).toUpperCase()}</p>
                         <p className="font-bold">{o.customerName}</p>
                         <p className="opacity-70">{o.phone}</p>
                         <p className="opacity-60">{o.address}</p>
