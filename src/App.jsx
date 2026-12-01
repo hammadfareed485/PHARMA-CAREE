@@ -488,6 +488,13 @@ function App() {
         .cap-bot { animation: capBotOpen 5.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
         .cap-dot { animation: granulePop 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
         .cap-glow { animation: coreGlow 5.2s ease-in-out infinite; }
+        .med-card-hover {
+          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+        }
+        .med-card-hover:hover {
+          transform: translateY(-8px) scale(1.02);
+          box-shadow: 0 22px 42px -12px rgba(16, 185, 129, 0.28), 0 10px 20px -10px rgba(0, 0, 0, 0.18);
+        }
       `}</style>
 
       {/* Push Notification Banner */}
@@ -827,10 +834,10 @@ function App() {
                   Genuine medicines, fast prescription upload, Cash on Delivery & JazzCash support, and real-time order updates.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
-                  <a href="#catalog" className="bg-amber-500 hover:bg-amber-600 text-white font-black px-7 py-3.5 rounded-2xl shadow-xl text-sm">
+                  <a href="#catalog" className="bg-amber-500 hover:bg-amber-600 text-white font-black px-7 py-3.5 rounded-2xl shadow-xl text-sm transition-transform hover:-translate-y-0.5">
                     Browse Medicines
                   </a>
-                  <button onClick={() => { setCurrentView('track'); loadOrders() }} className="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold px-6 py-3.5 rounded-2xl text-sm cursor-pointer">
+                  <button onClick={() => { setCurrentView('track'); loadOrders() }} className="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold px-6 py-3.5 rounded-2xl text-sm cursor-pointer transition-transform hover:-translate-y-0.5">
                     Track Order
                   </button>
                 </div>
@@ -892,7 +899,7 @@ function App() {
             </div>
           </section>
 
-          {/* Medicine Catalog */}
+          {/* Medicine Catalog with Hover Motion Effects */}
           <section id="catalog" className="mb-14">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
               <div>
@@ -911,7 +918,7 @@ function App() {
                   <button
                     key={f}
                     onClick={() => setStoreFilter(f)}
-                    className={`px-3.5 py-2.5 rounded-xl text-xs font-bold border cursor-pointer ${storeFilter === f ? 'bg-emerald-600 text-white border-emerald-600' : cardBg}`}
+                    className={`px-3.5 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${storeFilter === f ? 'bg-emerald-600 text-white border-emerald-600' : `${cardBg} hover:border-emerald-500`}`}
                   >
                     {f === 'all' ? 'All' : f === 'inStock' ? 'In Stock' : 'Under Rs 500'}
                   </button>
@@ -921,23 +928,32 @@ function App() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredStoreMeds.map(med => (
-                <div key={med._id} onClick={() => setSelectedMed(med)} className={`rounded-3xl border p-5 flex gap-4 hover:shadow-xl hover:border-emerald-500 transition cursor-pointer ${cardBg}`}>
-                  <div className="w-24 h-28 shrink-0 rounded-2xl bg-slate-100 p-2 flex items-center justify-center">
-                    <img src={med.imageUrl || FALLBACK_IMG} onError={e => { e.currentTarget.src = FALLBACK_IMG }} alt={med.name} className="max-h-full object-contain" />
+                <div
+                  key={med._id}
+                  onClick={() => setSelectedMed(med)}
+                  className={`group med-card-hover rounded-3xl border p-5 flex gap-4 hover:border-emerald-500 cursor-pointer relative overflow-hidden ${cardBg}`}
+                >
+                  <div className="w-24 h-28 shrink-0 rounded-2xl bg-slate-100 p-2 flex items-center justify-center overflow-hidden">
+                    <img
+                      src={med.imageUrl || FALLBACK_IMG}
+                      onError={e => { e.currentTarget.src = FALLBACK_IMG }}
+                      alt={med.name}
+                      className="max-h-full object-contain transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3"
+                    />
                   </div>
                   <div className="flex-1 min-w-0 flex flex-col justify-between">
                     <div>
-                      <span className={`inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1 ${med.stock > 0 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-600'}`}>
+                      <span className={`inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1 transition-transform duration-300 group-hover:translate-x-1 ${med.stock > 0 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-600'}`}>
                         {med.stock > 0 ? `${med.stock} In Stock` : 'Out of Stock'}
                       </span>
-                      <h3 className="font-black text-base truncate">{med.name}</h3>
+                      <h3 className="font-black text-base truncate transition-colors group-hover:text-emerald-600">{med.name}</h3>
                       <p className="text-xs opacity-70 truncate">{med.formula}</p>
                     </div>
                     <div className="mt-3">
                       <p className="text-lg font-black text-emerald-600 mb-2">Rs {med.price}</p>
                       <div className="flex gap-2" onClick={e => e.stopPropagation()}>
-                        <button onClick={() => addToCart(med)} disabled={med.stock <= 0} className="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold disabled:opacity-40 cursor-pointer">Add Cart</button>
-                        <button onClick={() => buyNow(med)} disabled={med.stock <= 0} className="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold disabled:opacity-40 cursor-pointer">Buy Now</button>
+                        <button onClick={() => addToCart(med)} disabled={med.stock <= 0} className="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-bold transition disabled:opacity-40 cursor-pointer">Add Cart</button>
+                        <button onClick={() => buyNow(med)} disabled={med.stock <= 0} className="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold transition disabled:opacity-40 cursor-pointer">Buy Now</button>
                       </div>
                     </div>
                   </div>
@@ -952,7 +968,7 @@ function App() {
               <h3 className="text-xl font-black mb-4">Customer Reviews</h3>
               <div className="space-y-4">
                 {REVIEWS.map((r, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-slate-500/5 border border-slate-500/15">
+                  <div key={idx} className="p-4 rounded-2xl bg-slate-500/5 border border-slate-500/15 transition-transform duration-300 hover:-translate-y-0.5">
                     <p className="text-xs leading-relaxed opacity-85">“{r.text}”</p>
                     <p className="text-xs font-black mt-2 text-emerald-600">{r.name} • <span className="opacity-65 font-normal">{r.role}</span></p>
                   </div>
