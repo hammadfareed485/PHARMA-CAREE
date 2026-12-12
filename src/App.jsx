@@ -16,42 +16,41 @@ const SYMPTOM_GUIDES = [
   {
     id: 'fever',
     keys: ['fever', 'bukhar', 'temperature', 'chills', 'body ache', 'pain', 'dard', 'headache', 'sar dard', 'flu', 'nazla', 'zukam'],
-    condition: 'Fever, Flu or General Body/Head Ache',
-    advice: 'Plenty of fluids, rest, and lukewarm sponging if fever rises. Monitor temperature regularly.',
-    doctorNote: 'Consult a doctor if high fever lasts more than 2-3 days, or if accompanied by severe stiffness, rash, or confusion.',
+    condition: 'Fever, Flu or General Body / Head Ache',
+    advice: 'Stay well-hydrated with water and oral fluids, rest properly, and monitor body temperature regularly.',
+    doctorNote: 'Consult a qualified doctor if fever is high, persists beyond 2-3 days, or appears with severe stiffness, rash, or confusion.',
     formulaHints: ['paracetamol', 'ibuprofen']
   },
   {
     id: 'acidity',
     keys: ['acidity', 'gas', 'heartburn', 'tezabiat', 'stomach', 'pet', 'ulcer', 'reflux', 'bloating', 'indigestion'],
-    condition: 'Acid Reflux, Gas or Indigestion',
-    advice: 'Avoid spicy, oily, and late-night heavy meals; eat smaller portions and stay upright after eating.',
-    doctorNote: 'See a doctor if you have severe upper abdominal pain, vomiting, difficulty swallowing, or black stools.',
+    condition: 'Acid Reflux, Gas or Stomach Discomfort',
+    advice: 'Avoid spicy, oily, and heavy late-night meals; eat smaller portions and remain upright after eating.',
+    doctorNote: 'Seek medical evaluation if you have severe abdominal pain, persistent vomiting, trouble swallowing, or dark stools.',
     formulaHints: ['omeprazole', 'esomeprazole', 'antacid']
   },
   {
     id: 'allergy',
     keys: ['allergy', 'sneeze', 'chheenk', 'rash', 'khujli', 'itch', 'hive', 'runny nose', 'sinus'],
-    condition: 'Allergic Rhinitis or Mild Skin Allergy',
-    advice: 'Identify and avoid triggers such as dust, pollen, or certain foods; keep skin clean and cool.',
-    doctorNote: 'Seek urgent medical care if there is any swelling of lips/face/throat or trouble breathing.',
+    condition: 'Allergic Rhinitis or Mild Skin Irritation',
+    advice: 'Avoid known triggers such as dust, pollen, or irritants and keep skin clean and cool.',
+    doctorNote: 'Get urgent medical care if there is swelling of the face, lips, or throat, or any difficulty breathing.',
     formulaHints: ['cetirizine', 'loratadine', 'fexofenadine']
   },
   {
     id: 'infection',
     keys: ['infection', 'throat', 'gala', 'cough', 'khansi', 'tooth', 'wound', 'pus', 'antibiotic'],
-    condition: 'Possible Bacterial/Viral Throat or Respiratory Symptoms',
-    advice: 'Warm saline gargles, warm liquids, and rest can soothe throat irritation.',
-    doctorNote: 'Antibiotics should only be taken on a doctor’s prescription with a complete prescribed course.',
+    condition: 'Throat, Cough or Possible Respiratory Symptoms',
+    advice: 'Take warm fluids, rest your voice, and use warm saline gargles for throat comfort.',
+    doctorNote: 'Only take antibiotics on a doctor’s prescription, and see a physician if symptoms persist or breathing feels labored.',
     formulaHints: ['amoxiclav', 'co-amoxiclav', 'azithromycin', 'paracetamol']
   }
 ]
 
 const HERO_THEMES = [
-  { bg: 'radial-gradient(circle at 25% 25%, #0f766e 0%, #064e3b 50%, #022c22 100%)', orb: '#34d399', accent: '#6ee7b7', tag: 'Fast Pain & Fever Relief' },
-  { bg: 'radial-gradient(circle at 25% 25%, #1d4ed8 0%, #1e3a8a 50%, #0f172a 100%)', orb: '#38bdf8', accent: '#7dd3fc', tag: '100% Authentic Healthcare' },
-  { bg: 'radial-gradient(circle at 25% 25%, #be123c 0%, #881337 50%, #3b0764 100%)', orb: '#fb7185', accent: '#fda4af', tag: '24/7 Express Delivery' },
-  { bg: 'radial-gradient(circle at 25% 25%, #9a3412 0%, #7c2d12 50%, #29150e 100%)', orb: '#fbbf24', accent: '#fde68a', tag: 'Doctor Verified Stock' }
+  { bg: 'linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #115e59 100%)', accent: '#6ee7b7', tag: 'Clinical Guidance + Authentic Pharmacy' },
+  { bg: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%)', accent: '#93c5fd', tag: 'Verified Stock & Prescription Support' },
+  { bg: 'linear-gradient(135deg, #1e1b4b 0%, #4c1d95 55%, #6d28d9 100%)', accent: '#ddd6fe', tag: '24/7 Care & Live Order Tracking' }
 ]
 
 const NAV_TABS = [
@@ -60,32 +59,20 @@ const NAV_TABS = [
   { id: 'healthGuide', label: 'Health Guide', icon: '🩺', view: 'healthGuide' },
   { id: 'track', label: 'Track Order', icon: '📦', view: 'track' },
   { id: 'userLogin', label: 'User Login', icon: '👤', view: 'userLogin' },
-  { id: 'tech', label: 'Tech', icon: '🧬', href: '#tech' },
   { id: 'faq', label: 'FAQ', icon: '💬', href: '#faq' }
 ]
 
-const CAPSULE_GRANULES = [
-  { tx: '-56px', ty: '-48px', c: '#34d399', s: 10, d: '0s' },
-  { tx: '52px', ty: '-44px', c: '#38bdf8', s: 11, d: '0.08s' },
-  { tx: '-62px', ty: '16px', c: '#fbbf24', s: 9, d: '0.14s' },
-  { tx: '64px', ty: '14px', c: '#fb7185', s: 10, d: '0.05s' },
-  { tx: '-24px', ty: '-66px', c: '#a78bfa', s: 8, d: '0.12s' },
-  { tx: '26px', ty: '60px', c: '#2dd4bf', s: 11, d: '0.1s' },
-  { tx: '-38px', ty: '52px', c: '#f472b6', s: 9, d: '0.16s' },
-  { tx: '46px', ty: '-12px', c: '#fde047', s: 8, d: '0.04s' }
-]
-
 const FAQS = [
-  { q: 'Are all medicines on PharmaCare 100% original?', a: 'Yes! Every medicine is sourced from licensed distributors, batch-checked for expiry, and stored under safe pharmacy conditions.' },
-  { q: 'How does the Health Guide work?', a: 'Enter your symptoms and severity to get general health guidance, red-flag warning signs to see a doctor, and matching items from our store.' },
-  { q: 'What happens if my internet is weak or disconnects?', a: 'Your cached medicines, orders, and profile stay accessible, and offline orders queue up to sync automatically once reconnected.' },
-  { q: 'What payment methods are supported?', a: 'You can pay via Cash on Delivery (COD) or instant online payment through our verified JazzCash gateway.' }
+  { q: 'Are all medicines on MedCare & Health Guide genuine?', a: 'Yes! Medicines are sourced from licensed distributors, checked for expiry dates, and kept under proper storage conditions.' },
+  { q: 'How does the Health Guidance Assistant help patients?', a: 'Enter symptoms and severity to receive general self-care guidance, warning signs to see a doctor, and matching store medicines.' },
+  { q: 'How are doctor prescriptions handled?', a: 'Customers can attach a prescription image during checkout, and the pharmacy team can open it directly via View Prescription.' },
+  { q: 'What payment methods are supported?', a: 'Orders support Cash on Delivery (COD) and JazzCash online payment with transaction ID verification.' }
 ]
 
 const REVIEWS = [
-  { name: 'Ayesha Khan', role: 'Verified Patient', text: 'Ordered urgent medicines at night with a prescription upload. Super smooth interface and delivered right on time!' },
-  { name: 'Usman Tariq', role: 'Regular Customer', text: 'Stock and formulas are crystal clear. The 3D showcase and instant WhatsApp updates feel world-class.' },
-  { name: 'Dr. Bilal Ahmed', role: 'Healthcare Advisor', text: 'Digital prescription handling and live expiry tracking make PharmaCare far better than manual medical stores.' }
+  { name: 'Ayesha Khan', role: 'Patient', text: 'The symptom guidance pointed me to clear care steps and allowed me to upload my prescription without hassle.' },
+  { name: 'Usman Tariq', role: 'Regular Customer', text: 'Order tracking and medicine search are straightforward, fast, and reliable.' },
+  { name: 'Dr. Bilal Ahmed', role: 'Medical Reviewer', text: 'Clear separation between general guidance, doctor consultation notes, and inventory records makes the workflow practical.' }
 ]
 
 const readSaved = (key, fallback) => {
@@ -116,58 +103,10 @@ const fetchWithTimeout = async (url, options = {}, ms = 6000) => {
   }
 }
 
-function Tilt3DCard({ children, className = '' }) {
-  const cardRef = useRef(null)
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false })
-
-  const handleMove = (e) => {
-    const el = cardRef.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const px = (e.clientX - rect.left) / rect.width
-    const py = (e.clientY - rect.top) / rect.height
-    setTilt({
-      rx: (0.5 - py) * 16,
-      ry: (px - 0.5) * 18,
-      gx: px * 100,
-      gy: py * 100,
-      active: true
-    })
-  }
-
-  const resetTilt = () => setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false })
-
-  return (
-    <div style={{ perspective: '1100px' }} className="h-full">
-      <div
-        ref={cardRef}
-        onMouseMove={handleMove}
-        onMouseLeave={resetTilt}
-        style={{
-          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateZ(${tilt.active ? '12px' : '0px'})`,
-          transition: tilt.active ? 'transform 0.08s ease-out' : 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
-          transformStyle: 'preserve-3d'
-        }}
-        className={`relative overflow-hidden h-full ${className}`}
-      >
-        <div
-          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-          style={{
-            opacity: tilt.active ? 1 : 0,
-            background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(52, 211, 153, 0.22), transparent 60%)`
-          }}
-        />
-        {children}
-      </div>
-    </div>
-  )
-}
-
 function App() {
   const [currentView, setCurrentView] = useState('store')
   const [adminTab, setAdminTab] = useState('overview')
   const [darkMode, setDarkMode] = useState(false)
-  const [liveTicker, setLiveTicker] = useState(0)
   const [isOnline, setIsOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true))
 
   const [activeNav, setActiveNav] = useState('home')
@@ -191,6 +130,7 @@ function App() {
   const [symptomInput, setSymptomInput] = useState('')
   const [symptomSeverity, setSymptomSeverity] = useState('Mild')
   const [guideResult, setGuideResult] = useState(null)
+  const [guideError, setGuideError] = useState('')
   const [guideLoading, setGuideLoading] = useState(false)
 
   const [heroIndex, setHeroIndex] = useState(0)
@@ -266,9 +206,7 @@ function App() {
       if (Array.isArray(data) && data.length > 0) {
         setMedicines(data)
       }
-    } catch {
-      // Keeps cached/seed medicines seamlessly on weak or offline network
-    }
+    } catch {}
   }
 
   const loadOrders = async () => {
@@ -279,13 +217,10 @@ function App() {
       if (Array.isArray(data)) {
         setOrders(prev => {
           const queuedOnly = prev.filter(o => o._queued)
-          const merged = [...queuedOnly, ...data]
-          return merged
+          return [...queuedOnly, ...data]
         })
       }
-    } catch {
-      // Keeps cached orders seamlessly on weak or offline network
-    }
+    } catch {}
   }
 
   const syncOfflineQueue = async () => {
@@ -303,18 +238,15 @@ function App() {
         fd.append('totalBill', item.totalBill)
         fd.append('items', JSON.stringify(item.items || []))
         const res = await fetchWithTimeout(`${API_BASE}/orders`, { method: 'POST', body: fd }, 7000)
-        if (res.ok) {
-          syncedCount += 1
-        } else {
-          remaining.push(item)
-        }
+        if (res.ok) syncedCount += 1
+        else remaining.push(item)
       } catch {
         remaining.push(item)
       }
     }
     setOfflineQueue(remaining)
     if (syncedCount > 0) {
-      showNotification(`${syncedCount} queued order(s) synced with server!`, 'success')
+      showNotification(`${syncedCount} queued order(s) synced with server.`, 'success')
       loadOrders()
       loadMedicines()
     }
@@ -323,6 +255,7 @@ function App() {
   useEffect(() => {
     const handleOnline = () => {
       setIsOnline(true)
+      setGuideError('')
       loadMedicines()
       loadOrders()
       syncOfflineQueue()
@@ -341,17 +274,12 @@ function App() {
 
   useEffect(() => {
     let interval
-    let pulse
     if (isAdmin && currentView === 'adminDashboard') {
       interval = setInterval(() => {
         if (navigator.onLine) loadOrders()
       }, 6000)
-      pulse = setInterval(() => setLiveTicker(t => t + 1), 1600)
     }
-    return () => {
-      clearInterval(interval)
-      clearInterval(pulse)
-    }
+    return () => clearInterval(interval)
   }, [isAdmin, currentView])
 
   const featuredMeds = useMemo(() => {
@@ -368,7 +296,7 @@ function App() {
 
   useEffect(() => {
     if (currentView !== 'store' || featuredMeds.length <= 1) return
-    const timer = setInterval(() => setHeroIndex(p => (p + 1) % featuredMeds.length), 4200)
+    const timer = setInterval(() => setHeroIndex(p => (p + 1) % featuredMeds.length), 4500)
     return () => clearInterval(timer)
   }, [currentView, featuredMeds.length])
 
@@ -389,39 +317,35 @@ function App() {
     }, 60)
   }
 
-  const buildLocalHealthAdvice = (rawSymptoms, severity) => {
-    const text = rawSymptoms.toLowerCase()
-    const matched = SYMPTOM_GUIDES.find(g => g.keys.some(k => text.includes(k))) || {
-      condition: 'General Health & Symptom Check',
-      advice: 'Stay hydrated, take rest, track your symptoms carefully, and avoid self-medicating with strong drugs without guidance.',
-      doctorNote: 'If symptoms worsen, persist for more than 48 hours, or cause high fever, chest pain, or breathing difficulty, consult a qualified doctor immediately.',
-      formulaHints: ['paracetamol', 'omeprazole', 'cetirizine']
-    }
-
+  const matchCatalogMeds = (rawSymptoms) => {
+    const q = rawSymptoms.toLowerCase()
+    const matched = SYMPTOM_GUIDES.find(g => g.keys.some(k => q.includes(k)))
+    const hints = matched ? matched.formulaHints : ['paracetamol', 'omeprazole', 'cetirizine']
     const pool = medicines.length ? medicines : SEED_MEDICINES
-    const suggestedMeds = pool.filter(m => {
+    const found = pool.filter(m => {
       const hay = `${m.name || ''} ${m.formula || ''}`.toLowerCase()
-      return matched.formulaHints.some(h => hay.includes(h))
+      return hints.some(h => hay.includes(h))
     })
-
-    return {
-      source: 'Smart Local Health Engine (Works Offline & Weak Net)',
-      condition: matched.condition,
-      severity,
-      advice: matched.advice,
-      doctorNote:
-        severity === 'Severe'
-          ? `Severe symptom selected: Please prioritize seeing a doctor or visiting a clinic promptly. ${matched.doctorNote}`
-          : matched.doctorNote,
-      suggestedMeds: suggestedMeds.length ? suggestedMeds.slice(0, 4) : pool.slice(0, 3)
-    }
+    return found.length ? found.slice(0, 4) : pool.slice(0, 3)
   }
 
   const handleAnalyzeSymptoms = async (e) => {
     e.preventDefault()
     if (!symptomInput.trim()) return
+
+    if (!navigator.onLine || !isOnline) {
+      setGuideResult(null)
+      const msg = 'Network Problem: No internet connection available for Health Guidance.'
+      setGuideError(msg)
+      showNotification(msg, 'error')
+      triggerPushNotification('Network Problem • Health Guidance', 'Please reconnect to the internet to fetch health guidance.')
+      return
+    }
+
     setGuideLoading(true)
-    const fallbackAdvice = buildLocalHealthAdvice(symptomInput, symptomSeverity)
+    setGuideResult(null)
+    setGuideError('')
+
     try {
       const res = await fetchWithTimeout(
         `${API_BASE}/health-advice`,
@@ -430,25 +354,28 @@ function App() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ symptoms: symptomInput, severity: symptomSeverity })
         },
-        4500
+        6000
       )
-      if (res.ok) {
-        const data = await res.json()
-        setGuideResult({
-          source: data.source || 'Backend Health Guide',
-          condition: data.condition || fallbackAdvice.condition,
-          severity: symptomSeverity,
-          advice: data.advice || fallbackAdvice.advice,
-          doctorNote: data.doctorNote || fallbackAdvice.doctorNote,
-          suggestedMeds: Array.isArray(data.suggestedMeds) && data.suggestedMeds.length
-            ? data.suggestedMeds
-            : fallbackAdvice.suggestedMeds
-        })
-      } else {
-        setGuideResult(fallbackAdvice)
-      }
+      if (!res.ok) throw new Error('Server response error')
+      const data = await res.json()
+      const fallbackRule = SYMPTOM_GUIDES.find(g => g.keys.some(k => symptomInput.toLowerCase().includes(k)))
+
+      setGuideResult({
+        source: data.source || 'Health Guidance Service',
+        condition: data.condition || fallbackRule?.condition || 'General Symptom Guidance',
+        severity: symptomSeverity,
+        advice: data.advice || fallbackRule?.advice || 'Stay hydrated, rest well, and monitor symptoms.',
+        doctorNote: data.doctorNote || fallbackRule?.doctorNote || 'Consult a qualified doctor for a medical diagnosis.',
+        suggestedMeds: Array.isArray(data.suggestedMeds) && data.suggestedMeds.length
+          ? data.suggestedMeds
+          : matchCatalogMeds(symptomInput)
+      })
     } catch {
-      setGuideResult(fallbackAdvice)
+      setGuideResult(null)
+      const msg = 'Network Problem: Unable to reach the health guidance server.'
+      setGuideError(msg)
+      showNotification(msg, 'error')
+      triggerPushNotification('Network Problem • Connection Failed', 'Network connection is weak or unavailable.')
     } finally {
       setGuideLoading(false)
     }
@@ -493,13 +420,13 @@ function App() {
       address: profile.address
     }))
     loadOrders()
-    showNotification(`Logged in as ${profile.name}!`, 'success')
+    showNotification(`Signed in as ${profile.name}`, 'success')
   }
 
   const handleUserLogout = () => {
     setCustomerUser(null)
     setUserForm({ name: '', phone: '', address: '' })
-    showNotification('Logged out', 'success')
+    showNotification('Signed out', 'success')
   }
 
   const addToCart = (med) => {
@@ -507,11 +434,11 @@ function App() {
     if (existing) {
       if (existing.cartQuantity < med.stock) {
         setCart(cart.map(i => i._id === med._id ? { ...i, cartQuantity: i.cartQuantity + 1 } : i))
-        showNotification(`${med.name} added to cart!`, 'success')
-      } else showNotification('Out of stock!', 'error')
+        showNotification(`${med.name} added to cart`, 'success')
+      } else showNotification('Out of stock', 'error')
     } else {
       setCart([...cart, { ...med, cartQuantity: 1 }])
-      showNotification(`${med.name} added to cart!`, 'success')
+      showNotification(`${med.name} added to cart`, 'success')
     }
   }
 
@@ -540,10 +467,10 @@ function App() {
     e.preventDefault()
     if (!cart.length) return showNotification('Cart is empty', 'error')
     if (checkoutData.paymentMethod === 'JazzCash' && checkoutData.transactionId.length < 11) {
-      return showNotification('Sahi JazzCash TID darj karein!', 'error')
+      return showNotification('Enter a valid JazzCash Transaction ID', 'error')
     }
 
-    const orderId = `PC-${Math.floor(100000 + Math.random() * 900000)}`
+    const orderId = `MC-${Math.floor(100000 + Math.random() * 900000)}`
     const snap = {
       orderId,
       customerName: checkoutData.customerName,
@@ -571,10 +498,7 @@ function App() {
       if (res.ok) {
         const created = await res.json().catch(() => null)
         setOrderConfirmation({ ...snap, dbId: created?._id || created?.order?._id || '', synced: true })
-        triggerPushNotification(
-          'Order Confirmed • PharmaCare',
-          `Assalam o Alaikum ${snap.customerName}! Aapka order #${snap.orderId} (Rs ${snap.totalBill}) confirm ho gaya hai.`
-        )
+        triggerPushNotification('Order Confirmed', `Order #${snap.orderId} for ${snap.customerName} has been placed.`)
         setCart([])
         setCheckoutData({
           customerName: customerUser?.name || '',
@@ -589,9 +513,7 @@ function App() {
         loadOrders()
         return
       }
-    } catch {
-      // Fallback to local queue when offline or backend unreachable
-    }
+    } catch {}
 
     const queuedOrder = {
       _id: `local-${Date.now()}`,
@@ -608,10 +530,7 @@ function App() {
       })
     )
     setOrderConfirmation({ ...snap, dbId: queuedOrder._id, synced: false })
-    triggerPushNotification(
-      'Saved Offline • Will Sync Automatically',
-      `Order #${snap.orderId} saved locally. It will sync to server automatically once internet is strong.`
-    )
+    triggerPushNotification('Queued Offline', `Order #${snap.orderId} saved locally and will sync when online.`)
     setCart([])
     setCheckoutData({
       customerName: customerUser?.name || '',
@@ -642,12 +561,12 @@ function App() {
         setAdminTab('overview')
         loadOrders()
         loadMedicines()
-        showNotification('Welcome back, Admin!', 'success')
+        showNotification('Signed in to Operations Dashboard', 'success')
       } else {
-        showNotification('Invalid Email or Password!', 'error')
+        showNotification('Invalid Email or Password', 'error')
       }
     } catch {
-      showNotification('Network slow/offline: Admin login requires server connection.', 'error')
+      showNotification('Network Problem: Unable to reach authentication server', 'error')
     }
   }
 
@@ -664,22 +583,22 @@ function App() {
         6000
       )
       loadOrders()
-      showNotification(`Order marked as ${status}`, 'success')
+      showNotification(`Order status updated to ${status}`, 'success')
     } catch {
-      showNotification(`Updated locally to ${status} (will sync when online)`, 'success')
+      showNotification(`Saved locally as ${status} (will sync when online)`, 'success')
     }
   }
 
   const sendWhatsApp = (order) => {
     const items = (order.items || []).map(i => `• ${i.name} (x${i.cartQuantity})`).join('\n')
-    const msg = `🔔 *PHARMACARE ORDER NOTIFICATION*\n\nAssalam o Alaikum *${order.customerName}*!\nAapka order confirm aur update ho gaya hai.\n\n📦 *Status:* ${order.status}\n💊 *Medicines:*\n${items}\n💰 *Total Bill:* Rs ${order.totalBill}\n\nThank you for choosing PharmaCare! 💚`
+    const msg = `🔔 *MEDCARE & HEALTH GUIDE ORDER UPDATE*\n\nHello *${order.customerName}*,\nYour order status is now *${order.status}*.\n\n*Items:*\n${items}\n*Total Bill:* Rs ${order.totalBill}\n\nThank you for choosing MedCare & Health Guide.`
     let phone = (order.phone || '').replace(/\D/g, '')
     if (phone.startsWith('0')) phone = '92' + phone.substring(1)
     window.location.href = `whatsapp://send?phone=${phone}&text=${encodeURIComponent(msg)}`
   }
 
   const sendSMS = (order) => {
-    const msg = `[PharmaCare Notification] Assalam o Alaikum ${order.customerName}! Aapka order ab ${order.status} hai. Bill: Rs ${order.totalBill}. Thank you for choosing PharmaCare!`
+    const msg = `[MedCare] Hello ${order.customerName}, your order status is ${order.status}. Total: Rs ${order.totalBill}.`
     window.location.href = `sms:${order.phone}?body=${encodeURIComponent(msg)}`
   }
 
@@ -691,7 +610,7 @@ function App() {
     try {
       await fetchWithTimeout(`${API_BASE}/medicines`, { method: 'POST', body: fd }, 7000)
       loadMedicines()
-      showNotification('Medicine added!', 'success')
+      showNotification('Medicine added to catalog', 'success')
     } catch {
       const localItem = {
         _id: `local-med-${Date.now()}`,
@@ -703,7 +622,7 @@ function App() {
         imageUrl: newMed.imageUrl || FALLBACK_IMG
       }
       setMedicines(prev => [localItem, ...prev])
-      showNotification('Saved in local cache (offline/weak net)', 'success')
+      showNotification('Saved in local cache', 'success')
     }
     setNewMed({ name: '', formula: '', price: '', stock: '', expiryDate: '', imageUrl: '', imageFile: null })
     if (document.getElementById('fileInput')) document.getElementById('fileInput').value = ''
@@ -718,9 +637,9 @@ function App() {
     try {
       await fetchWithTimeout(`${API_BASE}/medicines/${editingMed._id}`, { method: 'PUT', body: fd }, 7000)
       loadMedicines()
-      showNotification('Medicine updated!', 'success')
+      showNotification('Medicine updated', 'success')
     } catch {
-      showNotification('Updated locally (offline/weak net)', 'success')
+      showNotification('Updated locally', 'success')
     }
     setEditingMed(null)
   }
@@ -732,19 +651,19 @@ function App() {
         await fetchWithTimeout(`${API_BASE}/medicines/${id}`, { method: 'DELETE' }, 6000)
         loadMedicines()
       } catch {}
-      showNotification('Medicine deleted!', 'success')
+      showNotification('Medicine deleted', 'success')
     }
   }
 
   const fixPictures = async () => {
-    if (window.confirm('Sample medicines load ki jayen?')) {
+    if (window.confirm('Load sample medicines into catalog?')) {
       try {
         await fetchWithTimeout(`${API_BASE}/seed-medicines`, {}, 6000)
         loadMedicines()
       } catch {
         setMedicines(SEED_MEDICINES)
       }
-      showNotification('Sample medicines loaded!', 'success')
+      showNotification('Sample medicines loaded', 'success')
     }
   }
 
@@ -785,70 +704,46 @@ function App() {
     return medicines.filter(m => (m.name || '').toLowerCase().includes(q) || (m.formula || '').toLowerCase().includes(q))
   }, [medicines, invSearch])
 
-  const themeBg = darkMode ? 'bg-slate-950 text-slate-100' : 'bg-[#f8fafc] text-slate-900'
-  const cardBg = darkMode ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
+  const themeBg = darkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
+  const cardBg = darkMode ? 'bg-slate-900/95 border-slate-800 text-slate-100' : 'bg-white border-slate-200/90 text-slate-900'
 
   const getQueueCardStyle = (idx) => {
     const len = featuredMeds.length
     const offset = (idx - heroIndex + len) % len
-    if (offset === 0) return { transform: 'translate3d(0px, 0px, 60px) scale(1.06) rotate(0deg)', opacity: 1, zIndex: 30 }
-    if (offset === 1) return { transform: 'translate3d(165px, -18px, 10px) scale(0.76) rotate(8deg)', opacity: 0.8, zIndex: 20 }
-    if (offset === 2) return { transform: 'translate3d(275px, -36px, -40px) scale(0.54) rotate(14deg)', opacity: 0.42, zIndex: 10 }
-    if (offset === len - 1) return { transform: 'translate3d(-210px, 26px, 90px) scale(1.2) rotate(-14deg)', opacity: 0, zIndex: 35, pointerEvents: 'none' }
-    return { transform: 'translate3d(320px, -45px, -80px) scale(0.4) rotate(18deg)', opacity: 0, zIndex: 5, pointerEvents: 'none' }
+    if (offset === 0) return { transform: 'translate3d(0px, 0px, 40px) scale(1.04)', opacity: 1, zIndex: 30 }
+    if (offset === 1) return { transform: 'translate3d(150px, -12px, 0px) scale(0.82)', opacity: 0.78, zIndex: 20 }
+    if (offset === 2) return { transform: 'translate3d(245px, -24px, -30px) scale(0.62)', opacity: 0.4, zIndex: 10 }
+    if (offset === len - 1) return { transform: 'translate3d(-180px, 16px, 60px) scale(1.1)', opacity: 0, zIndex: 35, pointerEvents: 'none' }
+    return { transform: 'translate3d(280px, -30px, -60px) scale(0.5)', opacity: 0, zIndex: 5, pointerEvents: 'none' }
   }
 
   return (
-    <div className={`min-h-screen font-sans transition-colors duration-500 overflow-x-hidden ${themeBg}`}>
+    <div className={`min-h-screen font-sans transition-colors duration-300 overflow-x-hidden ${themeBg}`}>
       <style>{`
-        @keyframes gentleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
-        @keyframes orbitSlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        @keyframes orbitReverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
-        @keyframes popIn { 0% { opacity: 0; transform: scale(0.88) translateY(18px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        @keyframes slideDownNotif { 0% { opacity: 0; transform: translate(-50%, -120%); } 100% { opacity: 1; transform: translate(-50%, 0); } }
-        @keyframes capDrift { 0%, 100% { transform: translateY(0px) rotate(-32deg); } 50% { transform: translateY(-10px) rotate(-25deg); } }
-        @keyframes capTopOpen { 0%, 16% { transform: translateY(0) rotate(0deg); } 36%, 64% { transform: translateY(-32px) rotate(-8deg); } 82%, 100% { transform: translateY(0) rotate(0deg); } }
-        @keyframes capBotOpen { 0%, 16% { transform: translateY(0) rotate(0deg); } 36%, 64% { transform: translateY(32px) rotate(8deg); } 82%, 100% { transform: translateY(0) rotate(0deg); } }
-        @keyframes granulePop {
-          0%, 22% { transform: translate(0, 0) scale(0); opacity: 0; }
-          40% { opacity: 1; }
-          56% { transform: translate(var(--tx), var(--ty)) scale(1.15); opacity: 1; }
-          72% { transform: translate(calc(var(--tx) * 1.18), calc(var(--ty) * 1.18)) scale(0.75); opacity: 0.65; }
-          84%, 100% { transform: translate(0, 0) scale(0); opacity: 0; }
-        }
-        @keyframes coreGlow { 0%, 18%, 84%, 100% { opacity: 0.2; transform: scale(0.75); } 48%, 60% { opacity: 0.95; transform: scale(1.35); } }
-        @keyframes dashScan { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
-        @keyframes barRise { 0% { transform: scaleY(0.15); opacity: 0.3; } 100% { transform: scaleY(1); opacity: 1; } }
-        @keyframes ecgPulse { 0% { stroke-dashoffset: 320; } 100% { stroke-dashoffset: 0; } }
+        @keyframes gentleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+        @keyframes popIn { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDownNotif { 0% { opacity: 0; transform: translate(-50%, -100%); } 100% { opacity: 1; transform: translate(-50%, 0); } }
+        @keyframes barRise { 0% { transform: scaleY(0.2); opacity: 0.4; } 100% { transform: scaleY(1); opacity: 1; } }
         .anim-float { animation: gentleFloat 4.5s ease-in-out infinite; }
-        .anim-orbit { animation: orbitSlow 18s linear infinite; }
-        .anim-orbit-rev { animation: orbitReverse 24s linear infinite; }
-        .anim-pop { animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .anim-notif { animation: slideDownNotif 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .cap-stage { animation: capDrift 5.4s ease-in-out infinite; }
-        .cap-top { animation: capTopOpen 5.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
-        .cap-bot { animation: capBotOpen 5.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
-        .cap-dot { animation: granulePop 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-        .cap-glow { animation: coreGlow 5.2s ease-in-out infinite; }
-        .dash-scan { animation: dashScan 3.4s linear infinite; }
-        .dash-bar { transform-origin: bottom; animation: barRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        .ecg-line { stroke-dasharray: 320; animation: ecgPulse 2.4s linear infinite; }
+        .anim-pop { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .anim-notif { animation: slideDownNotif 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .dash-bar { transform-origin: bottom; animation: barRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .med-card-hover {
-          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+          transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
         .med-card-hover:hover {
-          transform: translateY(-8px) scale(1.02);
-          box-shadow: 0 22px 42px -12px rgba(16, 185, 129, 0.28), 0 10px 20px -10px rgba(0, 0, 0, 0.18);
+          transform: translateY(-5px);
+          box-shadow: 0 16px 30px -12px rgba(15, 23, 42, 0.16);
         }
       `}</style>
 
-      {/* Network Status Strip when Offline or Queue Pending */}
+      {/* Network Status Banner */}
       {(!isOnline || offlineQueue.length > 0) && (
-        <div className="bg-amber-500 text-slate-950 text-xs font-extrabold px-4 py-2 flex flex-wrap justify-center items-center gap-3 z-[260] relative">
+        <div className="bg-amber-500 text-slate-950 text-xs font-bold px-4 py-2 flex flex-wrap justify-center items-center gap-3 z-[260] relative">
           <span>
             {!isOnline
-              ? 'Offline / Weak Signal Mode Active — Cached store, Health Guide & local order queue running.'
-              : `${offlineQueue.length} offline order(s) waiting to sync.`}
+              ? 'Offline / Weak Network Mode: Cached catalog and local order queue are active.'
+              : `${offlineQueue.length} queued order(s) ready to sync.`}
           </span>
           {isOnline && offlineQueue.length > 0 && (
             <button onClick={syncOfflineQueue} className="px-3 py-1 rounded-full bg-slate-950 text-white text-[11px] cursor-pointer">
@@ -860,11 +755,11 @@ function App() {
 
       {/* Push Notification Banner */}
       {pushNotif && (
-        <div className="fixed top-5 left-1/2 z-[350] w-[92%] max-w-md bg-slate-900/95 text-white p-4 rounded-3xl shadow-2xl border border-emerald-400/40 backdrop-blur-xl flex items-start gap-3.5 anim-notif">
-          <div className="w-11 h-11 rounded-2xl bg-emerald-500 flex items-center justify-center text-xl shrink-0 shadow-lg">🔔</div>
+        <div className="fixed top-5 left-1/2 z-[350] w-[92%] max-w-md bg-slate-900 text-white p-4 rounded-2xl shadow-2xl border border-emerald-500/30 flex items-start gap-3 anim-notif">
+          <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-lg shrink-0">🔔</div>
           <div className="flex-1 min-w-0">
             <div className="flex justify-between items-center gap-2">
-              <p className="font-black text-xs text-emerald-400 uppercase tracking-wider truncate">{pushNotif.title}</p>
+              <p className="font-bold text-xs text-emerald-400 uppercase tracking-wider truncate">{pushNotif.title}</p>
               <span className="text-[10px] text-slate-400">{pushNotif.time}</span>
             </div>
             <p className="text-xs text-slate-200 mt-1 leading-relaxed">{pushNotif.body}</p>
@@ -875,29 +770,29 @@ function App() {
 
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-5 right-5 z-[300] px-6 py-3.5 rounded-2xl shadow-2xl text-white font-bold flex items-center gap-2 border border-white/20 ${toast.type === 'success' ? 'bg-emerald-600' : 'bg-rose-600'}`}>
-          <span>{toast.type === 'success' ? '✨' : '⚠️'}</span>
+        <div className={`fixed top-5 right-5 z-[300] px-5 py-3 rounded-xl shadow-xl text-white text-xs font-bold flex items-center gap-2 ${toast.type === 'success' ? 'bg-emerald-700' : 'bg-rose-600'}`}>
+          <span>{toast.type === 'success' ? '✓' : '!'}</span>
           <span>{toast.msg}</span>
         </div>
       )}
 
-      {/* Edit Modal */}
+      {/* Edit Medicine Modal */}
       {editingMed && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex justify-center items-center z-[250] p-4">
-          <div className="w-full max-w-lg rounded-3xl shadow-2xl p-6 relative border border-slate-700 bg-[#111827] text-white anim-pop">
-            <button onClick={() => setEditingMed(null)} className="absolute top-4 right-4 text-slate-400 hover:text-rose-400 text-2xl font-bold w-10 h-10 rounded-full bg-slate-800 cursor-pointer">×</button>
-            <h3 className="text-xl font-black mb-4 pb-2 border-b border-slate-700">✏️ Edit Medicine</h3>
+        <div className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm flex justify-center items-center z-[250] p-4">
+          <div className="w-full max-w-lg rounded-2xl shadow-2xl p-6 relative border border-slate-700 bg-slate-900 text-white anim-pop">
+            <button onClick={() => setEditingMed(null)} className="absolute top-4 right-4 text-slate-400 hover:text-rose-400 text-xl font-bold w-9 h-9 rounded-full bg-slate-800 cursor-pointer">×</button>
+            <h3 className="text-lg font-bold mb-4 pb-2 border-b border-slate-800">Edit Medicine</h3>
             <form onSubmit={handleUpdateMedicine} className="space-y-3">
-              <div><label className="block text-xs font-bold uppercase mb-1 text-slate-300">Name</label><input type="text" required value={editingMed.name} onChange={e => setEditingMed({ ...editingMed, name: e.target.value })} className="w-full border border-slate-700 p-2.5 rounded-xl bg-slate-800 text-white outline-none" /></div>
-              <div><label className="block text-xs font-bold uppercase mb-1 text-slate-300">Formula</label><input type="text" required value={editingMed.formula} onChange={e => setEditingMed({ ...editingMed, formula: e.target.value })} className="w-full border border-slate-700 p-2.5 rounded-xl bg-slate-800 text-white outline-none" /></div>
+              <div><label className="block text-xs font-semibold uppercase mb-1 text-slate-300">Name</label><input type="text" required value={editingMed.name} onChange={e => setEditingMed({ ...editingMed, name: e.target.value })} className="w-full border border-slate-700 p-2.5 rounded-xl bg-slate-800 text-white text-sm outline-none" /></div>
+              <div><label className="block text-xs font-semibold uppercase mb-1 text-slate-300">Formula</label><input type="text" required value={editingMed.formula} onChange={e => setEditingMed({ ...editingMed, formula: e.target.value })} className="w-full border border-slate-700 p-2.5 rounded-xl bg-slate-800 text-white text-sm outline-none" /></div>
               <div className="grid grid-cols-2 gap-3">
-                <div><label className="block text-xs font-bold uppercase mb-1 text-slate-300">Price</label><input type="number" required value={editingMed.price} onChange={e => setEditingMed({ ...editingMed, price: e.target.value })} className="w-full border border-slate-700 p-2.5 rounded-xl bg-slate-800 text-white outline-none" /></div>
-                <div><label className="block text-xs font-bold uppercase mb-1 text-slate-300">Stock</label><input type="number" required value={editingMed.stock} onChange={e => setEditingMed({ ...editingMed, stock: e.target.value })} className="w-full border border-slate-700 p-2.5 rounded-xl bg-slate-800 text-white outline-none" /></div>
+                <div><label className="block text-xs font-semibold uppercase mb-1 text-slate-300">Price</label><input type="number" required value={editingMed.price} onChange={e => setEditingMed({ ...editingMed, price: e.target.value })} className="w-full border border-slate-700 p-2.5 rounded-xl bg-slate-800 text-white text-sm outline-none" /></div>
+                <div><label className="block text-xs font-semibold uppercase mb-1 text-slate-300">Stock</label><input type="number" required value={editingMed.stock} onChange={e => setEditingMed({ ...editingMed, stock: e.target.value })} className="w-full border border-slate-700 p-2.5 rounded-xl bg-slate-800 text-white text-sm outline-none" /></div>
               </div>
-              <div><label className="block text-xs font-bold uppercase mb-1 text-slate-300">Expiry Date</label><input type="date" required value={editingMed.expiryDate} onChange={e => setEditingMed({ ...editingMed, expiryDate: e.target.value })} className="w-full border border-slate-700 p-2.5 rounded-xl bg-slate-800 text-white outline-none" /></div>
-              <div><label className="block text-xs font-bold uppercase mb-1 text-slate-300">Image URL</label><input type="text" value={editingMed.imageUrl || ''} onChange={e => setEditingMed({ ...editingMed, imageUrl: e.target.value })} className="w-full border border-slate-700 p-2.5 rounded-xl bg-slate-800 text-white text-xs outline-none" /></div>
-              <div><label className="block text-xs font-bold uppercase mb-1 text-slate-300">Or Upload Image</label><input type="file" accept="image/*" onChange={e => setEditingMed({ ...editingMed, imageFile: e.target.files[0] })} className="w-full text-xs border border-slate-700 p-1.5 rounded-xl bg-slate-800 text-slate-200" /></div>
-              <button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl shadow-lg mt-2 cursor-pointer">Save Changes</button>
+              <div><label className="block text-xs font-semibold uppercase mb-1 text-slate-300">Expiry Date</label><input type="date" required value={editingMed.expiryDate} onChange={e => setEditingMed({ ...editingMed, expiryDate: e.target.value })} className="w-full border border-slate-700 p-2.5 rounded-xl bg-slate-800 text-white text-sm outline-none" /></div>
+              <div><label className="block text-xs font-semibold uppercase mb-1 text-slate-300">Image URL</label><input type="text" value={editingMed.imageUrl || ''} onChange={e => setEditingMed({ ...editingMed, imageUrl: e.target.value })} className="w-full border border-slate-700 p-2.5 rounded-xl bg-slate-800 text-white text-xs outline-none" /></div>
+              <div><label className="block text-xs font-semibold uppercase mb-1 text-slate-300">Upload Image</label><input type="file" accept="image/*" onChange={e => setEditingMed({ ...editingMed, imageFile: e.target.files[0] })} className="w-full text-xs border border-slate-700 p-1.5 rounded-xl bg-slate-800 text-slate-200" /></div>
+              <button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md mt-2 cursor-pointer">Save Changes</button>
             </form>
           </div>
         </div>
@@ -905,63 +800,63 @@ function App() {
 
       {/* Quick View Modal */}
       {selectedMed && (
-        <div className="fixed inset-0 bg-slate-950/75 backdrop-blur-md flex justify-center items-center z-[250] p-4" onClick={() => setSelectedMed(null)}>
-          <div className={`w-full max-w-3xl rounded-[2rem] shadow-2xl overflow-hidden flex flex-col md:flex-row relative border anim-pop ${cardBg}`} onClick={e => e.stopPropagation()}>
-            <button onClick={() => setSelectedMed(null)} className="absolute top-4 right-4 z-10 text-slate-500 hover:text-rose-500 text-2xl font-bold bg-slate-200 rounded-full w-10 h-10 cursor-pointer">×</button>
-            <div className="md:w-1/2 bg-emerald-50 p-8 flex justify-center items-center">
-              <img src={selectedMed.imageUrl || FALLBACK_IMG} alt={selectedMed.name} className="max-h-64 object-contain rounded-2xl drop-shadow-2xl anim-float" />
+        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm flex justify-center items-center z-[250] p-4" onClick={() => setSelectedMed(null)}>
+          <div className={`w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row relative border anim-pop ${cardBg}`} onClick={e => e.stopPropagation()}>
+            <button onClick={() => setSelectedMed(null)} className="absolute top-4 right-4 z-10 text-slate-600 hover:text-rose-600 text-xl font-bold bg-slate-100 rounded-full w-9 h-9 cursor-pointer">×</button>
+            <div className="md:w-1/2 bg-emerald-500/10 p-8 flex justify-center items-center">
+              <img src={selectedMed.imageUrl || FALLBACK_IMG} onError={e => { e.currentTarget.src = FALLBACK_IMG }} alt={selectedMed.name} className="max-h-60 object-contain rounded-2xl anim-float" />
             </div>
             <div className="md:w-1/2 p-8 flex flex-col justify-center">
-              <span className="text-emerald-600 font-extrabold text-xs uppercase tracking-widest mb-1">PharmaCare Certified</span>
-              <h2 className="text-3xl font-black mb-2">{selectedMed.name}</h2>
-              <p className="opacity-70 text-sm mb-4">Formula: <span className="font-semibold">{selectedMed.formula}</span></p>
-              <div className="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl mb-6">
-                <span className="text-4xl font-black text-emerald-600">Rs {selectedMed.price}</span>
-                <p className="text-xs text-emerald-800 mt-1 font-medium">✓ 100% Genuine Medicine Guaranteed</p>
+              <span className="text-emerald-600 font-bold text-xs uppercase tracking-wider mb-1">Verified Pharmacy Item</span>
+              <h2 className="text-2xl font-extrabold mb-1">{selectedMed.name}</h2>
+              <p className="opacity-70 text-sm mb-4">Active Formula: <span className="font-semibold">{selectedMed.formula}</span></p>
+              <div className="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-2xl mb-5">
+                <span className="text-3xl font-extrabold text-emerald-600">Rs {selectedMed.price}</span>
+                <p className="text-xs opacity-75 mt-1">Expiry: {selectedMed.expiryDate || 'Standard batch'}</p>
               </div>
-              <div className="flex items-center gap-3 mb-6">
-                <span className="font-semibold text-sm opacity-75">Availability:</span>
-                <span className={`px-3 py-1 rounded-full text-xs font-bold ${selectedMed.stock > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
-                  {selectedMed.stock > 0 ? `${selectedMed.stock} Units in Stock` : 'Out of Stock'}
+              <div className="flex items-center gap-2 mb-6">
+                <span className="text-xs font-semibold opacity-70">Stock Status:</span>
+                <span className={`px-3 py-1 rounded-full text-xs font-bold ${selectedMed.stock > 0 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-600'}`}>
+                  {selectedMed.stock > 0 ? `${selectedMed.stock} Units Available` : 'Out of Stock'}
                 </span>
               </div>
               <div className="flex gap-3 mt-auto">
-                <button onClick={() => addToCart(selectedMed)} disabled={selectedMed.stock <= 0} className="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-3.5 rounded-xl shadow-lg disabled:opacity-40 cursor-pointer">Add to Cart</button>
-                <button onClick={() => buyNow(selectedMed)} disabled={selectedMed.stock <= 0} className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-lg disabled:opacity-40 cursor-pointer">Buy Now</button>
+                <button onClick={() => addToCart(selectedMed)} disabled={selectedMed.stock <= 0} className="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 rounded-xl disabled:opacity-40 cursor-pointer">Add to Cart</button>
+                <button onClick={() => buyNow(selectedMed)} disabled={selectedMed.stock <= 0} className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl disabled:opacity-40 cursor-pointer">Buy Now</button>
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* LIQUID GLASS SLIDING NAVIGATION BAR */}
+      {/* PROFESSIONAL NAVIGATION BAR */}
       {currentView !== 'adminDashboard' && (
         <header className="sticky top-0 z-50 px-4 pt-3 pb-2">
           <nav
-            className="max-w-7xl mx-auto px-4 md:px-5 py-2.5 rounded-full flex justify-between items-center gap-3 text-white shadow-[0_14px_40px_rgba(0,0,0,0.28)]"
+            className="max-w-7xl mx-auto px-4 md:px-6 py-2.5 rounded-2xl flex justify-between items-center gap-3 text-white shadow-lg"
             style={{
-              background: 'rgba(15, 23, 42, 0.72)',
-              backdropFilter: 'blur(22px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(22px) saturate(180%)',
-              border: '1px solid rgba(255, 255, 255, 0.18)',
-              boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.28), 0 14px 36px rgba(0,0,0,0.25)'
+              background: 'rgba(15, 23, 42, 0.88)',
+              backdropFilter: 'blur(16px)',
+              border: '1px solid rgba(255, 255, 255, 0.12)'
             }}
           >
-            <h1 onClick={() => handleNavClick(NAV_TABS[0])} className="text-lg md:text-xl font-black tracking-wider cursor-pointer flex items-center gap-2 shrink-0">
-              <span className="w-9 h-9 rounded-full bg-emerald-500 flex items-center justify-center shadow-lg text-base">🏥</span>
-              <span>PHARMA<span className="text-emerald-400">CARE</span></span>
-            </h1>
+            <button onClick={() => handleNavClick(NAV_TABS[0])} className="text-left cursor-pointer flex items-center gap-2.5 shrink-0">
+              <span className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-base font-bold">+</span>
+              <div>
+                <span className="block text-sm md:text-base font-extrabold tracking-tight leading-none">
+                  MedCare <span className="text-emerald-400">&amp; Health Guide</span>
+                </span>
+                <span className="block text-[10px] text-slate-400 mt-0.5">Pharmacy &amp; Symptom Assistant</span>
+              </div>
+            </button>
 
-            <div className="hidden md:flex items-center relative p-1.5 rounded-full bg-white/10 border border-white/15">
+            <div className="hidden lg:flex items-center relative p-1 rounded-xl bg-white/5 border border-white/10">
               <div
-                className="absolute top-1.5 bottom-1.5 rounded-full pointer-events-none"
+                className="absolute top-1 bottom-1 rounded-lg bg-emerald-600 pointer-events-none"
                 style={{
                   left: `${pillStyle.left}px`,
                   width: `${pillStyle.width}px`,
-                  background: 'linear-gradient(135deg, rgba(255,255,255,0.34), rgba(255,255,255,0.12))',
-                  border: '1px solid rgba(255,255,255,0.45)',
-                  boxShadow: 'inset 0 2px 6px rgba(255,255,255,0.45), 0 6px 18px rgba(0,0,0,0.25)',
-                  transition: 'left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)'
+                  transition: 'left 0.25s ease, width 0.25s ease'
                 }}
               />
               {NAV_TABS.map(tab => (
@@ -969,7 +864,7 @@ function App() {
                   key={tab.id}
                   ref={el => { navTabRefs.current[tab.id] = el }}
                   onClick={() => handleNavClick(tab)}
-                  className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition-colors cursor-pointer ${activeNav === tab.id ? 'text-white' : 'text-slate-300 hover:text-white'}`}
+                  className={`relative z-10 px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${activeNav === tab.id ? 'text-white' : 'text-slate-300 hover:text-white'}`}
                 >
                   <span>{tab.icon}</span>
                   <span>{tab.id === 'userLogin' && customerUser ? customerUser.name.split(' ')[0] : tab.label}</span>
@@ -978,41 +873,56 @@ function App() {
             </div>
 
             <div className="flex items-center gap-2">
-              <button onClick={() => setDarkMode(!darkMode)} className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition cursor-pointer">
+              <button onClick={() => setDarkMode(!darkMode)} className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 flex items-center justify-center text-sm cursor-pointer">
                 {darkMode ? '☀️' : '🌙'}
               </button>
-              <button onClick={() => setCurrentView('cart')} className="bg-amber-500 hover:bg-amber-600 px-3.5 py-2 rounded-full font-bold shadow-lg flex items-center gap-2 text-xs md:text-sm text-white cursor-pointer">
-                🛒 <span className="hidden sm:inline">Cart</span>
-                <span className="bg-white text-amber-700 px-2 py-0.5 rounded-full text-xs font-black">{cart.reduce((s, i) => s + i.cartQuantity, 0)}</span>
+              <button onClick={() => setCurrentView('cart')} className="bg-amber-500 hover:bg-amber-600 px-3.5 py-2 rounded-xl font-bold flex items-center gap-2 text-xs text-white cursor-pointer">
+                <span>Cart</span>
+                <span className="bg-slate-950/30 px-2 py-0.5 rounded-full text-[11px] font-extrabold">{cart.reduce((s, i) => s + i.cartQuantity, 0)}</span>
               </button>
-              <button onClick={() => isAdmin ? setCurrentView('adminDashboard') : setCurrentView('adminLogin')} className="bg-white/15 hover:bg-white/25 border border-white/20 px-3.5 py-2 rounded-full font-bold text-xs md:text-sm cursor-pointer">
+              <button onClick={() => isAdmin ? setCurrentView('adminDashboard') : setCurrentView('adminLogin')} className="bg-white/10 hover:bg-white/15 border border-white/15 px-3.5 py-2 rounded-xl font-bold text-xs cursor-pointer">
                 Admin
               </button>
             </div>
           </nav>
+
+          {/* Compact Quick Links on Smaller Screens */}
+          <div className="flex lg:hidden gap-1.5 overflow-x-auto max-w-7xl mx-auto pt-2 pb-1">
+            {NAV_TABS.map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => handleNavClick(tab)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border cursor-pointer ${
+                  activeNav === tab.id ? 'bg-emerald-600 text-white border-emerald-600' : `${cardBg}`
+                }`}
+              >
+                {tab.icon} {tab.label}
+              </button>
+            ))}
+          </div>
         </header>
       )}
 
-      {/* ==================== HEALTH GUIDE & SYMPTOM HELPER SECTION ==================== */}
+      {/* ==================== HEALTH GUIDANCE ASSISTANT VIEW ==================== */}
       {currentView === 'healthGuide' && (
         <div className="max-w-5xl mx-auto px-4 md:px-6 py-10 space-y-6 anim-pop">
-          <div className={`rounded-[2rem] border p-6 md:p-8 shadow-xl ${cardBg}`}>
-            <span className="text-xs font-black uppercase tracking-widest text-emerald-600">🩺 Smart Health Helper & Guide</span>
-            <h2 className="text-2xl md:text-3xl font-black mt-1">Symptom Checker & Medicine Suggestions</h2>
-            <p className="text-xs opacity-75 mt-1">
-              Describe your symptoms below for general care guidance, warning signs, and matching medicines from our catalog. Works even when internet is weak or offline.
+          <div className={`rounded-3xl border p-6 md:p-8 shadow-sm ${cardBg}`}>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Clinical Guidance Module</span>
+            <h1 className="text-2xl md:text-4xl font-extrabold mt-1">Health Guidance Assistant</h1>
+            <p className="text-sm opacity-75 mt-1.5">
+              Share symptoms and severity level to receive general health care advice, warning signs for consulting a doctor, and relevant medicines from our catalog.
             </p>
 
-            <form onSubmit={handleAnalyzeSymptoms} className="mt-5 space-y-4">
+            <form onSubmit={handleAnalyzeSymptoms} className="mt-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase mb-1">Symptoms / Problem</label>
+                <label className="block text-xs font-bold uppercase mb-1.5">Symptoms / Health Concern</label>
                 <textarea
                   rows="3"
                   required
                   value={symptomInput}
                   onChange={e => setSymptomInput(e.target.value)}
-                  placeholder="Example: fever, body ache, acidity after meals, sneezing, throat pain..."
-                  className={`w-full p-3.5 rounded-2xl border text-sm outline-none focus:ring-2 focus:ring-emerald-500 ${darkMode ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300'}`}
+                  placeholder="Example: fever and body ache, acidity after meals, sneezing and allergy, throat pain..."
+                  className={`w-full p-3.5 rounded-2xl border text-sm outline-none focus:ring-2 focus:ring-emerald-600 ${darkMode ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300'}`}
                 />
               </div>
 
@@ -1036,56 +946,69 @@ function App() {
                 <button
                   type="submit"
                   disabled={guideLoading}
-                  className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-lg cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm cursor-pointer"
                 >
-                  {guideLoading ? 'Analyzing...' : 'Get Guidance & Suggestions'}
+                  {guideLoading ? 'Checking Guidance...' : 'Get Health Guidance'}
                 </button>
               </div>
             </form>
 
+            {guideError && (
+              <div className="mt-4 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-600 text-xs font-bold flex items-center justify-between gap-3">
+                <span>{guideError}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsOnline(navigator.onLine)
+                    loadMedicines()
+                    showNotification('Connection check completed', 'success')
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 cursor-pointer"
+                >
+                  Retry Connection
+                </button>
+              </div>
+            )}
+
             <div className="mt-4 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs leading-relaxed">
-              <strong>Disclaimer:</strong> This Health Guide provides general educational information and store catalog suggestions—it does not replace a licensed physician’s diagnosis or prescription.
+              <strong>Medical Disclaimer:</strong> This assistant provides general educational guidance and store item matching only. It is not a substitute for an in-person diagnosis or prescription from a licensed physician.
             </div>
           </div>
 
           {guideResult && (
-            <div className={`rounded-[2rem] border p-6 md:p-8 shadow-xl space-y-5 ${cardBg}`}>
+            <div className={`rounded-3xl border p-6 md:p-8 shadow-sm space-y-6 anim-pop ${cardBg}`}>
               <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-500/15 pb-4">
                 <div>
                   <span className="text-[11px] font-bold uppercase text-emerald-600">{guideResult.source}</span>
-                  <h3 className="text-xl font-black mt-0.5">{guideResult.condition}</h3>
+                  <h2 className="text-xl font-extrabold mt-0.5">{guideResult.condition}</h2>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-slate-500/10 text-xs font-bold">Severity: {guideResult.severity}</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
-                  <p className="font-black text-emerald-600 uppercase mb-1">General Care Guidance</p>
-                  <p className="leading-relaxed opacity-85">{guideResult.advice}</p>
+                  <p className="font-extrabold text-emerald-600 uppercase mb-1">Recommended Care Steps</p>
+                  <p className="leading-relaxed opacity-90">{guideResult.advice}</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20">
-                  <p className="font-black text-rose-500 uppercase mb-1">When to See a Doctor</p>
-                  <p className="leading-relaxed opacity-85">{guideResult.doctorNote}</p>
+                  <p className="font-extrabold text-rose-600 uppercase mb-1">When to Consult a Doctor</p>
+                  <p className="leading-relaxed opacity-90">{guideResult.doctorNote}</p>
                 </div>
               </div>
 
               <div>
-                <h4 className="text-sm font-black mb-3">Matching Medicines in Store</h4>
+                <h3 className="text-sm font-extrabold mb-3">Related Catalog Medicines</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {guideResult.suggestedMeds.map(med => (
                     <div key={med._id} className="p-4 rounded-2xl border border-slate-500/15 flex justify-between items-center gap-3">
                       <div className="min-w-0">
-                        <p className="font-black text-sm truncate">{med.name}</p>
+                        <p className="font-bold text-sm truncate">{med.name}</p>
                         <p className="text-xs opacity-70 truncate">{med.formula}</p>
-                        <p className="text-sm font-black text-emerald-600 mt-1">Rs {med.price}</p>
+                        <p className="text-sm font-extrabold text-emerald-600 mt-1">Rs {med.price}</p>
                       </div>
                       <div className="flex flex-col gap-1.5 shrink-0">
-                        <button onClick={() => addToCart(med)} className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">
-                          Add Cart
-                        </button>
-                        <button onClick={() => setSelectedMed(med)} className="px-3 py-1.5 rounded-xl bg-slate-500/15 text-xs font-bold cursor-pointer">
-                          Details
-                        </button>
+                        <button onClick={() => addToCart(med)} className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">Add Cart</button>
+                        <button onClick={() => setSelectedMed(med)} className="px-3 py-1.5 rounded-xl bg-slate-500/15 text-xs font-bold cursor-pointer">Details</button>
                       </div>
                     </div>
                   ))}
@@ -1096,13 +1019,13 @@ function App() {
         </div>
       )}
 
-      {/* ==================== TRACK ORDER SECTION ==================== */}
+      {/* ==================== TRACK ORDER VIEW ==================== */}
       {currentView === 'track' && (
-        <div className="max-w-4xl mx-auto px-4 md:px-6 py-12 anim-pop">
-          <div className={`rounded-[2rem] border p-6 md:p-8 shadow-xl mb-6 ${cardBg}`}>
-            <span className="text-xs font-black uppercase tracking-widest text-emerald-600">📦 Live Order Tracking</span>
-            <h2 className="text-2xl md:text-3xl font-black mt-1">Track Your Order Status</h2>
-            <p className="text-xs opacity-70 mt-1">Enter Order ID, customer phone number, or full name to check live status.</p>
+        <div className="max-w-4xl mx-auto px-4 md:px-6 py-10 anim-pop">
+          <div className={`rounded-3xl border p-6 md:p-8 shadow-sm mb-6 ${cardBg}`}>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Order Status Lookup</span>
+            <h1 className="text-2xl md:text-3xl font-extrabold mt-1">Track Your Order</h1>
+            <p className="text-xs opacity-75 mt-1">Search using Order ID, phone number, or customer name.</p>
 
             <form
               onSubmit={(e) => {
@@ -1117,10 +1040,10 @@ function App() {
                 required
                 value={trackQuery}
                 onChange={e => setTrackQuery(e.target.value)}
-                placeholder="Enter Phone (03xxxxxxxxx), Order ID, or Name..."
-                className={`flex-1 px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-emerald-500 ${darkMode ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300'}`}
+                placeholder="Enter Order ID, Phone (03xxxxxxxxx), or Name..."
+                className={`flex-1 px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-emerald-600 ${darkMode ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300'}`}
               />
-              <button type="submit" className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black cursor-pointer">
+              <button type="submit" className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
                 Track Order
               </button>
             </form>
@@ -1134,12 +1057,12 @@ function App() {
 
           <div className="space-y-4">
             {trackedOrderResults.map(o => (
-              <div key={o._id || o.orderId} className={`rounded-2xl border p-6 shadow-md ${cardBg}`}>
+              <div key={o._id || o.orderId} className={`rounded-2xl border p-6 shadow-sm ${cardBg}`}>
                 <div className="flex flex-wrap justify-between items-start gap-4 pb-4 border-b border-slate-500/15">
                   <div>
-                    <p className="text-xs font-mono opacity-65">Order ID: #{String(o.orderId || o._id || '').slice(-6).toUpperCase()}</p>
-                    <h3 className="text-lg font-black">{o.customerName}</h3>
-                    <p className="text-xs opacity-70">{o.phone} • {o.address}</p>
+                    <p className="text-xs font-mono opacity-65">Order #{String(o.orderId || o._id || '').slice(-6).toUpperCase()}</p>
+                    <h3 className="text-lg font-extrabold">{o.customerName}</h3>
+                    <p className="text-xs opacity-75">{o.phone} • {o.address}</p>
                   </div>
                   <div className="text-right">
                     <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${
@@ -1147,7 +1070,7 @@ function App() {
                     }`}>
                       {o.status || 'Pending'}
                     </span>
-                    <p className="text-lg font-black text-emerald-600 mt-1">Rs {o.totalBill}</p>
+                    <p className="text-lg font-extrabold text-emerald-600 mt-1">Rs {o.totalBill}</p>
                   </div>
                 </div>
                 <div className="pt-4 flex flex-wrap justify-between items-center gap-2 text-xs">
@@ -1156,7 +1079,14 @@ function App() {
                       <span key={idx} className="mr-3 font-semibold">{it.name} × {it.cartQuantity}</span>
                     ))}
                   </div>
-                  <span className="opacity-70">Payment: {o.paymentMethod}</span>
+                  <div className="flex items-center gap-3">
+                    {o.prescriptionUrl && (
+                      <a href={o.prescriptionUrl} target="_blank" rel="noreferrer" className="text-emerald-600 font-bold underline">
+                        View Prescription
+                      </a>
+                    )}
+                    <span className="opacity-70">Payment: {o.paymentMethod}</span>
+                  </div>
                 </div>
               </div>
             ))}
@@ -1164,48 +1094,49 @@ function App() {
         </div>
       )}
 
-      {/* ==================== USER LOGIN SECTION ==================== */}
+      {/* ==================== USER LOGIN VIEW ==================== */}
       {currentView === 'userLogin' && (
-        <div className="max-w-5xl mx-auto px-4 md:px-6 py-12 anim-pop">
+        <div className="max-w-5xl mx-auto px-4 md:px-6 py-10 anim-pop">
           {!customerUser ? (
-            <div className={`max-w-md mx-auto rounded-[2rem] border p-8 shadow-xl ${cardBg}`}>
-              <h2 className="text-2xl font-black mb-1">👤 User Login</h2>
-              <p className="text-xs opacity-70 mb-6">Login to auto-fill checkout details and view your order history.</p>
+            <div className={`max-w-md mx-auto rounded-3xl border p-8 shadow-sm ${cardBg}`}>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Patient Account</span>
+              <h1 className="text-2xl font-extrabold mt-1 mb-1">User Login</h1>
+              <p className="text-xs opacity-75 mb-6">Save your contact details for faster checkout and order history access.</p>
               <form onSubmit={handleUserLogin} className="space-y-4">
                 <div>
                   <label className="block text-xs font-bold uppercase mb-1">Full Name</label>
-                  <input type="text" required value={userForm.name} onChange={e => setUserForm({ ...userForm, name: e.target.value })} placeholder="Your Full Name" className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
+                  <input type="text" required value={userForm.name} onChange={e => setUserForm({ ...userForm, name: e.target.value })} placeholder="Full Name" className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase mb-1">Phone / WhatsApp</label>
+                  <label className="block text-xs font-bold uppercase mb-1">Phone Number</label>
                   <input type="text" required value={userForm.phone} onChange={e => setUserForm({ ...userForm, phone: e.target.value })} placeholder="03xxxxxxxxx" className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
                 </div>
                 <div>
                   <label className="block text-xs font-bold uppercase mb-1">Delivery Address</label>
-                  <textarea rows="2" required value={userForm.address} onChange={e => setUserForm({ ...userForm, address: e.target.value })} placeholder="House, street, city..." className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
+                  <textarea rows="2" required value={userForm.address} onChange={e => setUserForm({ ...userForm, address: e.target.value })} placeholder="Street, area, city" className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
                 </div>
-                <button type="submit" className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-lg cursor-pointer">
-                  Login & Save Profile
+                <button type="submit" className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">
+                  Continue to Account
                 </button>
               </form>
             </div>
           ) : (
             <div className="space-y-6">
-              <div className={`rounded-3xl border p-6 flex flex-wrap justify-between items-center gap-4 shadow-md ${cardBg}`}>
+              <div className={`rounded-3xl border p-6 flex flex-wrap justify-between items-center gap-4 shadow-sm ${cardBg}`}>
                 <div>
-                  <span className="text-xs font-bold uppercase text-emerald-600">Logged In Customer</span>
-                  <h2 className="text-2xl font-black">{customerUser.name}</h2>
+                  <span className="text-xs font-bold uppercase text-emerald-600">Active Profile</span>
+                  <h2 className="text-2xl font-extrabold">{customerUser.name}</h2>
                   <p className="text-xs opacity-75">{customerUser.phone} • {customerUser.address}</p>
                 </div>
-                <button onClick={handleUserLogout} className="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold cursor-pointer">
+                <button onClick={handleUserLogout} className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
                   Logout
                 </button>
               </div>
 
-              <div className={`rounded-3xl border p-6 shadow-md ${cardBg}`}>
-                <h3 className="text-lg font-black mb-4">My Orders ({userOrderHistory.length})</h3>
+              <div className={`rounded-3xl border p-6 shadow-sm ${cardBg}`}>
+                <h3 className="text-lg font-extrabold mb-4">Order History ({userOrderHistory.length})</h3>
                 {userOrderHistory.length === 0 ? (
-                  <p className="text-xs opacity-70">No orders found for this account yet.</p>
+                  <p className="text-xs opacity-70">No orders placed under this profile yet.</p>
                 ) : (
                   <div className="space-y-3">
                     {userOrderHistory.map(o => (
@@ -1214,7 +1145,14 @@ function App() {
                           <p className="font-mono opacity-65">#{String(o.orderId || o._id || '').slice(-6).toUpperCase()} • {o.status}</p>
                           <p className="font-bold text-sm mt-0.5">{(o.items || []).map(i => `${i.name} ×${i.cartQuantity}`).join(', ')}</p>
                         </div>
-                        <p className="font-black text-emerald-600 text-sm">Rs {o.totalBill}</p>
+                        <div className="flex items-center gap-3">
+                          {o.prescriptionUrl && (
+                            <a href={o.prescriptionUrl} target="_blank" rel="noreferrer" className="text-emerald-600 font-bold underline">
+                              View Prescription
+                            </a>
+                          )}
+                          <p className="font-extrabold text-emerald-600 text-sm">Rs {o.totalBill}</p>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -1225,33 +1163,33 @@ function App() {
         </div>
       )}
 
-      {/* ==================== ORDER SUCCESS CONFIRMATION PAGE ==================== */}
+      {/* ==================== ORDER CONFIRMATION VIEW ==================== */}
       {currentView === 'orderSuccess' && orderConfirmation && (
-        <div className="max-w-2xl mx-auto px-4 py-12 anim-pop">
-          <div className={`rounded-[2.5rem] shadow-2xl border overflow-hidden ${cardBg}`}>
-            <div className="bg-[#064e3b] text-white p-8 md:p-10 text-center">
-              <div className="w-20 h-20 mx-auto rounded-full bg-emerald-500 flex items-center justify-center text-4xl shadow-[0_0_40px_rgba(16,185,129,0.75)] mb-4">✓</div>
-              <span className="inline-block px-4 py-1 rounded-full bg-white/15 text-emerald-200 text-xs font-black uppercase tracking-widest mb-2">Order #{orderConfirmation.orderId}</span>
-              <h2 className="text-3xl md:text-4xl font-black">
-                {orderConfirmation.synced === false ? 'Order Saved Locally!' : 'Your Order Placed Successfully!'}
+        <div className="max-w-2xl mx-auto px-4 py-10 anim-pop">
+          <div className={`rounded-3xl shadow-lg border overflow-hidden ${cardBg}`}>
+            <div className="bg-emerald-900 text-white p-8 text-center">
+              <div className="w-16 h-16 mx-auto rounded-2xl bg-emerald-500 text-slate-950 flex items-center justify-center text-3xl font-black mb-3">✓</div>
+              <span className="inline-block px-3 py-1 rounded-full bg-white/15 text-emerald-200 text-xs font-bold mb-2">Order #{orderConfirmation.orderId}</span>
+              <h2 className="text-2xl md:text-3xl font-extrabold">
+                {orderConfirmation.synced === false ? 'Order Queued Locally' : 'Order Placed Successfully'}
               </h2>
-              <p className="text-emerald-100 text-sm md:text-base mt-2">
+              <p className="text-emerald-100 text-xs md:text-sm mt-1.5">
                 {orderConfirmation.synced === false
-                  ? 'Saved in offline queue and will sync automatically when network connects.'
-                  : `Thank you for choosing PharmaCare, ${orderConfirmation.customerName}! 💚`}
+                  ? 'Saved offline and will sync once network access is restored.'
+                  : `Thank you, ${orderConfirmation.customerName}. Your order has been recorded.`}
               </p>
             </div>
-            <div className="p-6 md:p-8 space-y-6">
+            <div className="p-6 md:p-8 space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div className="p-4 rounded-2xl bg-slate-500/5 border border-slate-500/15">
-                  <p className="text-[11px] font-bold uppercase opacity-60">Customer Details</p>
-                  <p className="font-black mt-1">{orderConfirmation.customerName}</p>
-                  <p className="text-xs opacity-75 mt-0.5">📞 {orderConfirmation.phone}</p>
-                  <p className="text-xs opacity-75 mt-0.5">📍 {orderConfirmation.address}</p>
+                  <p className="text-[11px] font-bold uppercase opacity-60">Recipient</p>
+                  <p className="font-bold mt-1">{orderConfirmation.customerName}</p>
+                  <p className="text-xs opacity-75 mt-0.5">{orderConfirmation.phone}</p>
+                  <p className="text-xs opacity-75 mt-0.5">{orderConfirmation.address}</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-500/5 border border-slate-500/15">
-                  <p className="text-[11px] font-bold uppercase opacity-60">Order Summary</p>
-                  <p className="font-black text-emerald-600 mt-1">Status: {orderConfirmation.synced === false ? 'Queued Offline' : 'Confirmed'}</p>
+                  <p className="text-[11px] font-bold uppercase opacity-60">Order Details</p>
+                  <p className="font-bold text-emerald-600 mt-1">{orderConfirmation.synced === false ? 'Pending Sync' : 'Confirmed'}</p>
                   <p className="text-xs opacity-75 mt-0.5">Payment: {orderConfirmation.paymentMethod}</p>
                   <p className="text-xs opacity-60 mt-0.5">{orderConfirmation.date}</p>
                 </div>
@@ -1263,7 +1201,7 @@ function App() {
                     <span className="font-bold">Rs {it.price * it.cartQuantity}</span>
                   </div>
                 ))}
-                <div className="flex justify-between text-lg font-black pt-3 border-t border-slate-500/15">
+                <div className="flex justify-between text-base font-extrabold pt-3 border-t border-slate-500/15">
                   <span>Total Payable</span>
                   <span className="text-emerald-600">Rs {orderConfirmation.totalBill}</span>
                 </div>
@@ -1275,12 +1213,12 @@ function App() {
                     setTrackSearched(true)
                     setCurrentView('track')
                   }}
-                  className="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-black py-4 rounded-2xl shadow-lg cursor-pointer"
+                  className="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl text-xs cursor-pointer"
                 >
-                  📦 Track This Order
+                  Track Order
                 </button>
-                <button onClick={() => setCurrentView('store')} className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 rounded-2xl shadow-lg cursor-pointer">
-                  ← Back to Pharmacy Store
+                <button onClick={() => setCurrentView('store')} className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl text-xs cursor-pointer">
+                  Back to Store
                 </button>
               </div>
             </div>
@@ -1290,44 +1228,48 @@ function App() {
 
       {/* ==================== STOREFRONT VIEW ==================== */}
       {currentView === 'store' && (
-        <main className="max-w-7xl mx-auto px-4 md:px-6 pb-16">
-          <section id="hero" style={{ background: activeTheme.bg }} className="rounded-[2.5rem] text-white p-8 md:p-14 mb-14 shadow-2xl relative overflow-hidden transition-all duration-700">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
-              <div className="lg:col-span-6 space-y-5">
-                <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold uppercase tracking-wider">
+        <main className="max-w-7xl mx-auto px-4 md:px-6 pb-16 space-y-12">
+          {/* Hero Banner */}
+          <section id="hero" style={{ background: activeTheme.bg }} className="rounded-3xl text-white p-7 md:p-12 shadow-lg transition-colors duration-500">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold">
                   {activeTheme.tag}
                 </span>
-                <h2 className="text-4xl md:text-6xl font-black leading-tight tracking-tight">
-                  Smart Pharmacy. <span style={{ color: activeTheme.accent }}>Instant Care.</span>
-                </h2>
-                <p className="text-white/85 text-sm md:text-base max-w-xl leading-relaxed">
-                  Genuine medicines, Health Guide symptom helper, live order tracking, and offline-resilient ordering.
+                <h1 className="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">
+                  Health Guidance Assistant <span style={{ color: activeTheme.accent }}>&amp; Online Pharmacy</span>
+                </h1>
+                <p className="text-white/85 text-sm md:text-base max-w-2xl leading-relaxed">
+                  Check general guidance for everyday symptoms, order verified medicines with prescription upload, and track deliveries in real time.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
-                  <a href="#catalog" className="bg-amber-500 hover:bg-amber-600 text-white font-black px-7 py-3.5 rounded-2xl shadow-xl text-sm transition-transform hover:-translate-y-0.5">
+                  <button
+                    onClick={() => { setActiveNav('healthGuide'); setCurrentView('healthGuide') }}
+                    className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-3 rounded-xl text-xs md:text-sm cursor-pointer"
+                  >
+                    Open Health Guidance Assistant
+                  </button>
+                  <a href="#catalog" className="bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold px-6 py-3 rounded-xl text-xs md:text-sm">
                     Browse Medicines
                   </a>
-                  <button onClick={() => setCurrentView('healthGuide')} className="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold px-6 py-3.5 rounded-2xl text-sm cursor-pointer transition-transform hover:-translate-y-0.5">
-                    🩺 Health Guide
-                  </button>
                 </div>
               </div>
 
-              <div className="lg:col-span-6 relative h-[320px] flex items-center justify-center" style={{ perspective: '1000px' }}>
+              <div className="lg:col-span-5 relative h-[280px] flex items-center justify-center">
                 {featuredMeds.map((med, idx) => (
                   <div
                     key={med._qKey || med._id || idx}
                     onClick={() => !String(med._id).startsWith('demo') && setSelectedMed(med)}
-                    style={{ ...getQueueCardStyle(idx), transition: 'all 0.65s cubic-bezier(0.22, 1, 0.36, 1)' }}
-                    className="absolute w-60 rounded-3xl bg-white text-slate-900 p-4 shadow-2xl border border-white/60 cursor-pointer"
+                    style={{ ...getQueueCardStyle(idx), transition: 'all 0.55s ease' }}
+                    className="absolute w-56 rounded-2xl bg-white text-slate-900 p-3.5 shadow-xl border border-slate-200 cursor-pointer"
                   >
-                    <div className="h-36 bg-slate-100 rounded-2xl p-3 flex items-center justify-center mb-3">
+                    <div className="h-32 bg-slate-100 rounded-xl p-2.5 flex items-center justify-center mb-2.5">
                       <img src={med.imageUrl || FALLBACK_IMG} onError={e => { e.currentTarget.src = FALLBACK_IMG }} alt={med.name} className="max-h-full object-contain" />
                     </div>
-                    <h3 className="font-black text-sm truncate">{med.name}</h3>
+                    <h3 className="font-bold text-sm truncate">{med.name}</h3>
                     <div className="flex justify-between items-center mt-1">
-                      <span className="text-xs opacity-65 truncate">{med.formula}</span>
-                      <span className="font-black text-emerald-700 text-sm">Rs {med.price}</span>
+                      <span className="text-xs text-slate-500 truncate">{med.formula}</span>
+                      <span className="font-extrabold text-emerald-700 text-sm">Rs {med.price}</span>
                     </div>
                   </div>
                 ))}
@@ -1335,45 +1277,30 @@ function App() {
             </div>
           </section>
 
-          {/* Animated Capsule Section */}
-          <section id="tech" className={`rounded-[2.5rem] border p-8 md:p-12 mb-14 ${cardBg}`}>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-5 h-56 flex items-center justify-center relative">
-                <div className="cap-glow w-24 h-24 rounded-full bg-emerald-400/30 blur-2xl absolute" />
-                {CAPSULE_GRANULES.map((g, i) => (
-                  <span
-                    key={i}
-                    className="cap-dot rounded-full absolute"
-                    style={{
-                      width: `${g.s}px`,
-                      height: `${g.s}px`,
-                      backgroundColor: g.c,
-                      '--tx': g.tx,
-                      '--ty': g.ty,
-                      animationDelay: g.d
-                    }}
-                  />
-                ))}
-                <div className="cap-stage flex flex-col items-center">
-                  <div className="cap-top w-14 h-9 rounded-t-full bg-rose-500 shadow-lg" />
-                  <div className="cap-bot w-14 h-9 rounded-b-full bg-teal-400 shadow-lg" />
-                </div>
-              </div>
-              <div className="lg:col-span-7 space-y-3">
-                <span className="text-xs font-black uppercase tracking-widest text-emerald-600">Precision Formulation & Resilience</span>
-                <h2 className="text-3xl font-black">Quality-Checked Stock & Always-On Mode</h2>
-                <p className="text-sm opacity-75 leading-relaxed">
-                  Every medicine entry tracks name, active formula, price, stock quantity, and expiry date, while local caching and offline queueing keep core actions working even on weak networks.
+          {/* Main Feature Banner for Health Guidance Assistant */}
+          <section className={`rounded-3xl border p-6 md:p-8 shadow-sm ${cardBg}`}>
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+              <div className="space-y-1.5 max-w-2xl">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Main Guidance Feature</span>
+                <h2 className="text-2xl md:text-3xl font-extrabold">Health Guidance &amp; Symptom Helper</h2>
+                <p className="text-xs md:text-sm opacity-75 leading-relaxed">
+                  Not sure what care steps fit mild symptoms or when to visit a clinic? Use the dedicated Health Guidance Assistant for structured care advice, doctor consultation notes, and matching medicines.
                 </p>
               </div>
+              <button
+                onClick={() => { setActiveNav('healthGuide'); setCurrentView('healthGuide') }}
+                className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shrink-0 cursor-pointer"
+              >
+                Start Symptom Check →
+              </button>
             </div>
           </section>
 
-          {/* Medicine Catalog with Hover Motion Effects */}
-          <section id="catalog" className="mb-14">
+          {/* Medicines Catalog */}
+          <section id="catalog">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
               <div>
-                <h2 className="text-3xl font-black">Medicines Catalog</h2>
+                <h2 className="text-2xl md:text-3xl font-extrabold">Medicines Catalog</h2>
                 <p className="text-xs opacity-70">{filteredStoreMeds.length} medicines available</p>
               </div>
               <div className="flex flex-wrap gap-2 w-full md:w-auto">
@@ -1396,34 +1323,34 @@ function App() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredStoreMeds.map(med => (
                 <div
                   key={med._id}
                   onClick={() => setSelectedMed(med)}
-                  className={`group med-card-hover rounded-3xl border p-5 flex gap-4 hover:border-emerald-500 cursor-pointer relative overflow-hidden ${cardBg}`}
+                  className={`group med-card-hover rounded-2xl border p-5 flex gap-4 hover:border-emerald-500 cursor-pointer ${cardBg}`}
                 >
-                  <div className="w-24 h-28 shrink-0 rounded-2xl bg-slate-100 p-2 flex items-center justify-center overflow-hidden">
+                  <div className="w-24 h-24 shrink-0 rounded-xl bg-slate-100 p-2 flex items-center justify-center overflow-hidden">
                     <img
                       src={med.imageUrl || FALLBACK_IMG}
                       onError={e => { e.currentTarget.src = FALLBACK_IMG }}
                       alt={med.name}
-                      className="max-h-full object-contain transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3"
+                      className="max-h-full object-contain transition-transform duration-200 group-hover:scale-105"
                     />
                   </div>
                   <div className="flex-1 min-w-0 flex flex-col justify-between">
                     <div>
-                      <span className={`inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1 transition-transform duration-300 group-hover:translate-x-1 ${med.stock > 0 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-600'}`}>
+                      <span className={`inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1 ${med.stock > 0 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-600'}`}>
                         {med.stock > 0 ? `${med.stock} In Stock` : 'Out of Stock'}
                       </span>
-                      <h3 className="font-black text-base truncate transition-colors group-hover:text-emerald-600">{med.name}</h3>
+                      <h3 className="font-bold text-base truncate">{med.name}</h3>
                       <p className="text-xs opacity-70 truncate">{med.formula}</p>
                     </div>
                     <div className="mt-3">
-                      <p className="text-lg font-black text-emerald-600 mb-2">Rs {med.price}</p>
+                      <p className="text-lg font-extrabold text-emerald-600 mb-2">Rs {med.price}</p>
                       <div className="flex gap-2" onClick={e => e.stopPropagation()}>
-                        <button onClick={() => addToCart(med)} disabled={med.stock <= 0} className="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-bold transition disabled:opacity-40 cursor-pointer">Add Cart</button>
-                        <button onClick={() => buyNow(med)} disabled={med.stock <= 0} className="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold transition disabled:opacity-40 cursor-pointer">Buy Now</button>
+                        <button onClick={() => addToCart(med)} disabled={med.stock <= 0} className="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold disabled:opacity-40 cursor-pointer">Add Cart</button>
+                        <button onClick={() => buyNow(med)} disabled={med.stock <= 0} className="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold disabled:opacity-40 cursor-pointer">Buy Now</button>
                       </div>
                     </div>
                   </div>
@@ -1433,27 +1360,27 @@ function App() {
           </section>
 
           {/* Reviews & FAQ */}
-          <section id="faq" className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className={`rounded-3xl border p-7 ${cardBg}`}>
-              <h3 className="text-xl font-black mb-4">Customer Reviews</h3>
-              <div className="space-y-4">
+          <section id="faq" className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className={`rounded-3xl border p-6 md:p-7 ${cardBg}`}>
+              <h3 className="text-lg font-extrabold mb-4">Feedback &amp; Reviews</h3>
+              <div className="space-y-3.5">
                 {REVIEWS.map((r, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-slate-500/5 border border-slate-500/15 transition-transform duration-300 hover:-translate-y-0.5">
+                  <div key={idx} className="p-4 rounded-2xl bg-slate-500/5 border border-slate-500/15">
                     <p className="text-xs leading-relaxed opacity-85">“{r.text}”</p>
-                    <p className="text-xs font-black mt-2 text-emerald-600">{r.name} • <span className="opacity-65 font-normal">{r.role}</span></p>
+                    <p className="text-xs font-bold mt-2 text-emerald-600">{r.name} • <span className="opacity-65 font-normal">{r.role}</span></p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className={`rounded-3xl border p-7 ${cardBg}`}>
-              <h3 className="text-xl font-black mb-4">Frequently Asked Questions</h3>
+            <div className={`rounded-3xl border p-6 md:p-7 ${cardBg}`}>
+              <h3 className="text-lg font-extrabold mb-4">Frequently Asked Questions</h3>
               <div className="divide-y divide-slate-500/15">
                 {FAQS.map((f, idx) => (
                   <div key={idx} className="py-3">
                     <button onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)} className="w-full text-left font-bold text-sm flex justify-between items-center cursor-pointer">
                       <span>{f.q}</span>
-                      <span className="text-emerald-600 font-black">{openFaq === idx ? '−' : '+'}</span>
+                      <span className="text-emerald-600 font-bold">{openFaq === idx ? '−' : '+'}</span>
                     </button>
                     {openFaq === idx && <p className="text-xs opacity-75 mt-2 leading-relaxed">{f.a}</p>}
                   </div>
@@ -1468,10 +1395,10 @@ function App() {
       {currentView === 'cart' && (
         <div className="max-w-6xl mx-auto px-4 md:px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className={`lg:col-span-7 rounded-3xl border p-6 h-fit ${cardBg}`}>
-            <h2 className="text-2xl font-black pb-4 mb-4 border-b border-slate-500/15">Shopping Cart</h2>
+            <h2 className="text-xl font-extrabold pb-4 mb-4 border-b border-slate-500/15">Shopping Cart</h2>
             {cart.length === 0 ? (
               <div className="text-center py-10">
-                <p className="opacity-70 mb-4">Your cart is empty.</p>
+                <p className="opacity-70 mb-4 text-sm">Your cart is empty.</p>
                 <button onClick={() => setCurrentView('store')} className="bg-emerald-600 text-white px-6 py-2.5 rounded-xl font-bold text-xs cursor-pointer">Browse Medicines</button>
               </div>
             ) : (
@@ -1486,7 +1413,7 @@ function App() {
                       <button onClick={() => updateCartQty(item._id, -1)} className="w-7 h-7 rounded-lg bg-slate-500/15 font-bold cursor-pointer">−</button>
                       <span className="text-xs font-bold">{item.cartQuantity}</span>
                       <button onClick={() => updateCartQty(item._id, 1)} className="w-7 h-7 rounded-lg bg-slate-500/15 font-bold cursor-pointer">+</button>
-                      <span className="font-black text-sm text-emerald-600 min-w-[65px] text-right">Rs {item.price * item.cartQuantity}</span>
+                      <span className="font-extrabold text-sm text-emerald-600 min-w-[65px] text-right">Rs {item.price * item.cartQuantity}</span>
                       <button onClick={() => removeFromCart(item._id)} className="text-rose-500 font-bold text-xs cursor-pointer">✕</button>
                     </div>
                   </div>
@@ -1494,7 +1421,7 @@ function App() {
                 <div className="pt-3 space-y-1.5 text-sm">
                   <div className="flex justify-between"><span>Subtotal</span><span>Rs {cartSubTotal}</span></div>
                   <div className="flex justify-between"><span>Delivery (Free &gt; Rs 1500)</span><span>Rs {deliveryCharges}</span></div>
-                  <div className="flex justify-between text-lg font-black pt-2 border-t border-slate-500/15">
+                  <div className="flex justify-between text-base font-extrabold pt-2 border-t border-slate-500/15">
                     <span>Total Payable</span><span className="text-emerald-600">Rs {cartTotal}</span>
                   </div>
                 </div>
@@ -1503,12 +1430,12 @@ function App() {
           </div>
 
           <div className={`lg:col-span-5 rounded-3xl border p-6 h-fit ${cardBg}`}>
-            <h2 className="text-xl font-black pb-4 mb-4 border-b border-slate-500/15">Checkout Details</h2>
+            <h2 className="text-xl font-extrabold pb-4 mb-4 border-b border-slate-500/15">Checkout Details</h2>
             <form onSubmit={handleCheckout} className="space-y-4">
               <div><label className="block text-xs font-bold uppercase mb-1">Full Name</label><input type="text" required value={checkoutData.customerName} onChange={e => setCheckoutData({ ...checkoutData, customerName: e.target.value })} className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} /></div>
-              <div><label className="block text-xs font-bold uppercase mb-1">Phone / WhatsApp</label><input type="text" required placeholder="03xxxxxxxxx" value={checkoutData.phone} onChange={e => setCheckoutData({ ...checkoutData, phone: e.target.value })} className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} /></div>
+              <div><label className="block text-xs font-bold uppercase mb-1">Phone Number</label><input type="text" required placeholder="03xxxxxxxxx" value={checkoutData.phone} onChange={e => setCheckoutData({ ...checkoutData, phone: e.target.value })} className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} /></div>
               <div><label className="block text-xs font-bold uppercase mb-1">Delivery Address</label><textarea rows="2" required value={checkoutData.address} onChange={e => setCheckoutData({ ...checkoutData, address: e.target.value })} className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} /></div>
-              <div><label className="block text-xs font-bold uppercase mb-1">Prescription Photo (Optional)</label><input type="file" accept="image/*" onChange={e => setCheckoutData({ ...checkoutData, prescriptionFile: e.target.files[0] })} className="w-full text-xs" /></div>
+              <div><label className="block text-xs font-bold uppercase mb-1">Prescription Image (Optional)</label><input type="file" accept="image/*,.pdf" onChange={e => setCheckoutData({ ...checkoutData, prescriptionFile: e.target.files[0] })} className="w-full text-xs" /></div>
               <div>
                 <label className="block text-xs font-bold uppercase mb-1">Payment Method</label>
                 <select value={checkoutData.paymentMethod} onChange={e => setCheckoutData({ ...checkoutData, paymentMethod: e.target.value, transactionId: '' })} className={`w-full p-3 rounded-xl border text-sm font-bold ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`}>
@@ -1518,11 +1445,11 @@ function App() {
                 {checkoutData.paymentMethod === 'JazzCash' && (
                   <div className="mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-slate-900">
                     <p className="text-xs font-bold text-rose-700 mb-1">JazzCash Number: 03095518882</p>
-                    <input type="text" required placeholder="Enter 11-12 Digit TID" value={checkoutData.transactionId} onChange={e => setCheckoutData({ ...checkoutData, transactionId: e.target.value })} className="w-full p-2 rounded-lg border border-rose-300 bg-white text-xs font-mono" />
+                    <input type="text" required placeholder="Enter 11-12 Digit Transaction ID" value={checkoutData.transactionId} onChange={e => setCheckoutData({ ...checkoutData, transactionId: e.target.value })} className="w-full p-2 rounded-lg border border-rose-300 bg-white text-xs font-mono" />
                   </div>
                 )}
               </div>
-              <button type="submit" disabled={!cart.length} className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3.5 rounded-2xl shadow-lg disabled:opacity-40 cursor-pointer">
+              <button type="submit" disabled={!cart.length} className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl disabled:opacity-40 cursor-pointer">
                 Place Order
               </button>
             </form>
@@ -1532,216 +1459,136 @@ function App() {
 
       {/* ==================== ADMIN LOGIN VIEW ==================== */}
       {currentView === 'adminLogin' && (
-        <div className="max-w-md mx-auto px-4 py-16 anim-pop">
-          <div className={`rounded-3xl border p-8 shadow-xl ${cardBg}`}>
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-2xl mb-4">🛡️</div>
-            <h2 className="text-2xl font-black mb-1">Admin Command Login</h2>
-            <p className="text-xs opacity-70 mb-6">Sign in to launch the 3D live PharmaCare dashboard.</p>
+        <div className="max-w-md mx-auto px-4 py-14 anim-pop">
+          <div className={`rounded-3xl border p-8 shadow-sm ${cardBg}`}>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Staff Access</span>
+            <h1 className="text-2xl font-extrabold mt-1 mb-1">Admin Sign In</h1>
+            <p className="text-xs opacity-75 mb-6">Manage orders, prescriptions, medicine inventory, and stock alerts.</p>
             <form onSubmit={handleLogin} className="space-y-4">
               <div><label className="block text-xs font-bold uppercase mb-1">Admin Email</label><input type="email" required value={loginData.email} onChange={e => setLoginData({ ...loginData, email: e.target.value })} className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} /></div>
               <div><label className="block text-xs font-bold uppercase mb-1">Password</label><input type="password" required value={loginData.password} onChange={e => setLoginData({ ...loginData, password: e.target.value })} className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} /></div>
-              <button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3.5 rounded-xl shadow-lg cursor-pointer">Launch 3D Dashboard</button>
+              <button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl cursor-pointer">Sign In</button>
             </form>
           </div>
         </div>
       )}
 
-      {/* ==================== 3D FULLY ANIMATED LIVE ADMIN DASHBOARD ==================== */}
+      {/* ==================== OPERATIONS DASHBOARD VIEW ==================== */}
       {currentView === 'adminDashboard' && isAdmin && (
-        <div className="min-h-screen bg-[#050914] text-slate-100 relative overflow-hidden">
-          <div
-            className="pointer-events-none fixed inset-0 opacity-25"
-            style={{
-              backgroundImage: 'linear-gradient(to right, rgba(16,185,129,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.14) 1px, transparent 1px)',
-              backgroundSize: '46px 46px',
-              maskImage: 'radial-gradient(circle at 50% 30%, black 40%, transparent 90%)'
-            }}
-          />
-          <div className="pointer-events-none fixed -top-32 -left-24 w-96 h-96 rounded-full bg-emerald-500/20 blur-[120px] anim-float" />
-          <div className="pointer-events-none fixed top-1/3 -right-28 w-96 h-96 rounded-full bg-cyan-500/15 blur-[130px] anim-float" />
-
-          <div className="max-w-7xl mx-auto px-4 md:px-6 py-6 relative z-10">
-            <div className="rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-white/10 p-5 md:p-6 mb-7 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative overflow-hidden">
-              <div className="dash-scan pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-emerald-400/10 to-transparent" />
-
-              <div className="flex flex-wrap justify-between items-center gap-4">
-                <div className="flex items-center gap-4">
-                  <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-2xl shadow-[0_0_30px_rgba(16,185,129,0.55)]">
-                    <span>🧬</span>
-                    <span className="absolute -inset-1.5 rounded-2xl border border-emerald-400/40 anim-orbit" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2.5">
-                      <h2 className="text-xl md:text-2xl font-black tracking-tight text-white">PharmaCare 3D Command Center</h2>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-black text-emerald-300 uppercase">
-                        <span className={`w-2 h-2 rounded-full bg-emerald-400 ${liveTicker % 2 === 0 ? 'scale-125 opacity-100' : 'scale-75 opacity-60'} transition-all`} />
-                        {isOnline ? 'LIVE SYNC' : 'OFFLINE CACHE'}
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-400 mt-0.5">Real-time pharmacy telemetry, live orders, 3D analytics & stock alerts</p>
-                  </div>
+        <div className="min-h-screen bg-slate-950 text-slate-100">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 py-6">
+            <div className="rounded-3xl bg-slate-900 border border-slate-800 p-5 md:p-6 mb-7 flex flex-wrap justify-between items-center gap-4">
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <h1 className="text-xl md:text-2xl font-extrabold text-white">MedCare Operations Dashboard</h1>
+                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-400">
+                    {isOnline ? 'Connected' : 'Offline Cache'}
+                  </span>
                 </div>
+                <p className="text-xs text-slate-400 mt-0.5">Order processing, prescription review, inventory control, and stock alerts</p>
+              </div>
 
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-slate-950/80 border border-emerald-500/25">
-                    <svg width="96" height="26" viewBox="0 0 120 30" fill="none">
-                      <path
-                        d="M0 15 H28 L35 5 L43 26 L51 3 L59 22 L66 15 H120"
-                        stroke="#34d399"
-                        strokeWidth="2.4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="ecg-line"
-                      />
-                    </svg>
-                    <span className="text-[10px] font-mono text-emerald-400">{isOnline ? 'API OK' : 'CACHED'}</span>
-                  </div>
-
-                  {[
-                    { id: 'overview', label: '3D Overview', icon: '📊' },
-                    { id: 'orders', label: `Orders (${orders.length})`, icon: '📦' },
-                    { id: 'inventory', label: `Inventory (${medicines.length})`, icon: '💊' },
-                    { id: 'alerts', label: `Alerts (${lowStockAlerts.length + expiryAlerts.length})`, icon: '🚨' }
-                  ].map(t => (
-                    <button
-                      key={t.id}
-                      onClick={() => setAdminTab(t.id)}
-                      className={`px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
-                        adminTab === t.id
-                          ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-[0_8px_24px_rgba(16,185,129,0.45)] scale-105'
-                          : 'bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10'
-                      }`}
-                    >
-                      <span>{t.icon}</span>
-                      <span>{t.label}</span>
-                    </button>
-                  ))}
-
-                  <button onClick={() => setCurrentView('store')} className="px-3.5 py-2.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-xs font-bold cursor-pointer">
-                    Store
+              <div className="flex flex-wrap items-center gap-2">
+                {[
+                  { id: 'overview', label: 'Overview', icon: '📊' },
+                  { id: 'orders', label: `Orders (${orders.length})`, icon: '📦' },
+                  { id: 'inventory', label: `Inventory (${medicines.length})`, icon: '💊' },
+                  { id: 'alerts', label: `Alerts (${lowStockAlerts.length + expiryAlerts.length})`, icon: '🚨' }
+                ].map(t => (
+                  <button
+                    key={t.id}
+                    onClick={() => setAdminTab(t.id)}
+                    className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+                      adminTab === t.id ? 'bg-emerald-600 text-white' : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+                    }`}
+                  >
+                    <span>{t.icon}</span>
+                    <span>{t.label}</span>
                   </button>
-                  <button onClick={() => { setIsAdmin(false); setCurrentView('store') }} className="px-3.5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
-                    Logout
-                  </button>
-                </div>
+                ))}
+                <button onClick={() => setCurrentView('store')} className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">Storefront</button>
+                <button onClick={() => { setIsAdmin(false); setCurrentView('store') }} className="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">Logout</button>
               </div>
             </div>
 
             {adminTab === 'overview' && (
-              <div className="space-y-7 anim-pop">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                  <Tilt3DCard className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/70 border border-emerald-500/30 p-6 shadow-2xl">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Total Revenue</p>
-                        <p className="text-3xl font-black text-white mt-2">Rs {analytics.totalRevenue.toLocaleString()}</p>
-                        <p className="text-[11px] text-slate-400 mt-1">COD: Rs {analytics.codRevenue} • JazzCash: Rs {analytics.jazzRevenue}</p>
-                      </div>
-                      <span className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-2xl anim-float">💰</span>
-                    </div>
-                  </Tilt3DCard>
+              <div className="space-y-6 anim-pop">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5">
+                    <p className="text-[11px] font-bold uppercase text-slate-400">Total Revenue</p>
+                    <p className="text-2xl md:text-3xl font-extrabold text-white mt-1.5">Rs {analytics.totalRevenue.toLocaleString()}</p>
+                    <p className="text-[11px] text-slate-400 mt-1">COD: Rs {analytics.codRevenue} • JazzCash: Rs {analytics.jazzRevenue}</p>
+                  </div>
 
-                  <Tilt3DCard className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/70 border border-sky-500/30 p-6 shadow-2xl">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-sky-300">Total Orders</p>
-                        <p className="text-3xl font-black text-white mt-2">{orders.length}</p>
-                        <p className="text-[11px] text-slate-400 mt-1">Pending: {analytics.pendingCount} • Delivered: {analytics.deliveredCount}</p>
-                      </div>
-                      <span className="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-2xl anim-float">📦</span>
-                    </div>
-                  </Tilt3DCard>
+                  <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5">
+                    <p className="text-[11px] font-bold uppercase text-slate-400">Total Orders</p>
+                    <p className="text-2xl md:text-3xl font-extrabold text-white mt-1.5">{orders.length}</p>
+                    <p className="text-[11px] text-slate-400 mt-1">Pending: {analytics.pendingCount} • Delivered: {analytics.deliveredCount}</p>
+                  </div>
 
-                  <Tilt3DCard className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/70 border border-amber-500/30 p-6 shadow-2xl">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300">Inventory Value</p>
-                        <p className="text-3xl font-black text-white mt-2">Rs {analytics.inventoryValue.toLocaleString()}</p>
-                        <p className="text-[11px] text-slate-400 mt-1">{analytics.totalStockUnits} Total Medicine Units</p>
-                      </div>
-                      <span className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl anim-float">💊</span>
-                    </div>
-                  </Tilt3DCard>
+                  <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5">
+                    <p className="text-[11px] font-bold uppercase text-slate-400">Inventory Value</p>
+                    <p className="text-2xl md:text-3xl font-extrabold text-white mt-1.5">Rs {analytics.inventoryValue.toLocaleString()}</p>
+                    <p className="text-[11px] text-slate-400 mt-1">{analytics.totalStockUnits} Total Units</p>
+                  </div>
 
-                  <Tilt3DCard className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-rose-950/70 border border-rose-500/30 p-6 shadow-2xl">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-rose-300">Critical Alerts</p>
-                        <p className="text-3xl font-black text-white mt-2">{lowStockAlerts.length + expiryAlerts.length}</p>
-                        <p className="text-[11px] text-slate-400 mt-1">Low Stock: {lowStockAlerts.length} • Expiring: {expiryAlerts.length}</p>
-                      </div>
-                      <span className="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/30 flex items-center justify-center text-2xl anim-float">⚡</span>
-                    </div>
-                  </Tilt3DCard>
+                  <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5">
+                    <p className="text-[11px] font-bold uppercase text-slate-400">Stock &amp; Expiry Alerts</p>
+                    <p className="text-2xl md:text-3xl font-extrabold text-white mt-1.5">{lowStockAlerts.length + expiryAlerts.length}</p>
+                    <p className="text-[11px] text-slate-400 mt-1">Low Stock: {lowStockAlerts.length} • Expiring: {expiryAlerts.length}</p>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                  <div className="lg:col-span-7 rounded-3xl bg-slate-900/80 border border-white/10 p-6 shadow-2xl">
-                    <div className="flex justify-between items-center mb-6">
+                  <div className="lg:col-span-7 rounded-2xl bg-slate-900 border border-slate-800 p-6">
+                    <div className="flex justify-between items-center mb-5">
                       <div>
-                        <h3 className="text-base font-black text-white">3D Top Medicine Stock Matrix</h3>
-                        <p className="text-xs text-slate-400">Live animated pillars from inventory</p>
+                        <h2 className="text-base font-extrabold text-white">Medicine Stock Levels</h2>
+                        <p className="text-xs text-slate-400">Current unit counts across key catalog items</p>
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">Active</span>
                     </div>
 
-                    <div className="h-56 flex items-end justify-around gap-3 px-2 pt-6 pb-2 rounded-2xl bg-slate-950/70 border border-white/5">
+                    <div className="h-52 flex items-end justify-around gap-3 px-2 pt-6 pb-2 rounded-2xl bg-slate-950 border border-slate-800/80">
                       {(medicines.slice(0, 6).length ? medicines.slice(0, 6) : SEED_MEDICINES).map((m, idx) => {
                         const pct = Math.min(100, Math.max(18, Math.round(((Number(m.stock) || 10) / 80) * 100)))
-                        const grads = [
-                          'from-emerald-400 to-teal-600',
-                          'from-sky-400 to-indigo-600',
-                          'from-amber-400 to-orange-600',
-                          'from-rose-400 to-pink-600',
-                          'from-violet-400 to-purple-600',
-                          'from-cyan-400 to-blue-600'
-                        ]
                         return (
-                          <div key={m._id || idx} className="flex-1 flex flex-col items-center h-full justify-end group">
-                            <span className="text-[10px] font-black text-slate-300 mb-1.5 group-hover:text-emerald-300 transition">
-                              {m.stock}u
-                            </span>
+                          <div key={m._id || idx} className="flex-1 flex flex-col items-center h-full justify-end">
+                            <span className="text-[10px] font-bold text-slate-300 mb-1">{m.stock}u</span>
                             <div
-                              style={{ height: `${pct}%`, animationDelay: `${idx * 0.08}s` }}
-                              className={`dash-bar w-full max-w-[44px] rounded-t-2xl bg-gradient-to-t ${grads[idx % grads.length]} shadow-[0_0_24px_rgba(16,185,129,0.3)] relative transition-transform duration-300 group-hover:scale-105`}
-                            >
-                              <div className="h-2.5 w-full rounded-full bg-white/35" />
-                            </div>
-                            <span className="text-[10px] text-slate-400 mt-2 truncate max-w-[68px] text-center font-semibold">
-                              {m.name}
-                            </span>
+                              style={{ height: `${pct}%`, animationDelay: `${idx * 0.07}s` }}
+                              className="dash-bar w-full max-w-[42px] rounded-t-xl bg-gradient-to-t from-emerald-600 to-emerald-400"
+                            />
+                            <span className="text-[10px] text-slate-400 mt-2 truncate max-w-[68px] text-center">{m.name}</span>
                           </div>
                         )
                       })}
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5 rounded-3xl bg-slate-900/80 border border-white/10 p-6 shadow-2xl flex flex-col justify-between">
+                  <div className="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-6 flex flex-col justify-between">
                     <div>
-                      <h3 className="text-base font-black text-white">3D Order Fulfillment Core</h3>
-                      <p className="text-xs text-slate-400">Live breakdown of customer order pipeline</p>
+                      <h2 className="text-base font-extrabold text-white">Order Fulfillment Summary</h2>
+                      <p className="text-xs text-slate-400">Distribution of customer orders by stage</p>
                     </div>
 
-                    <div className="my-4 flex items-center justify-center relative h-44">
-                      <div className="w-40 h-40 rounded-full border-2 border-dashed border-emerald-400/35 anim-orbit absolute" />
-                      <div className="w-32 h-32 rounded-full border border-cyan-400/30 anim-orbit-rev absolute" />
-                      <div className="w-24 h-24 rounded-full bg-gradient-to-br from-emerald-500/30 to-cyan-500/20 border border-white/20 backdrop-blur-md flex flex-col items-center justify-center shadow-[0_0_35px_rgba(16,185,129,0.4)]">
-                        <span className="text-2xl font-black text-white">{orders.length}</span>
-                        <span className="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">Orders</span>
+                    <div className="my-5 flex items-center justify-center">
+                      <div className="w-32 h-32 rounded-full border-4 border-emerald-500/30 flex flex-col items-center justify-center bg-slate-950">
+                        <span className="text-2xl font-extrabold text-white">{orders.length}</span>
+                        <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Total Orders</span>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                      <div className="p-2.5 rounded-2xl bg-amber-500/10 border border-amber-400/25">
-                        <p className="font-black text-amber-300 text-base">{analytics.pendingCount}</p>
+                      <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                        <p className="font-extrabold text-amber-400 text-base">{analytics.pendingCount}</p>
                         <p className="text-[10px] text-slate-400">Pending</p>
                       </div>
-                      <div className="p-2.5 rounded-2xl bg-sky-500/10 border border-sky-400/25">
-                        <p className="font-black text-sky-300 text-base">{analytics.shippedCount}</p>
+                      <div className="p-2.5 rounded-xl bg-sky-500/10 border border-sky-500/20">
+                        <p className="font-extrabold text-sky-400 text-base">{analytics.shippedCount}</p>
                         <p className="text-[10px] text-slate-400">Shipped</p>
                       </div>
-                      <div className="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/25">
-                        <p className="font-black text-emerald-300 text-base">{analytics.deliveredCount}</p>
+                      <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                        <p className="font-extrabold text-emerald-400 text-base">{analytics.deliveredCount}</p>
                         <p className="text-[10px] text-slate-400">Delivered</p>
                       </div>
                     </div>
@@ -1751,35 +1598,35 @@ function App() {
             )}
 
             {adminTab === 'orders' && (
-              <div className="rounded-3xl bg-slate-900/85 border border-white/10 overflow-x-auto shadow-2xl anim-pop">
-                <div className="p-5 flex flex-wrap justify-between items-center gap-3 border-b border-white/10">
+              <div className="rounded-2xl bg-slate-900 border border-slate-800 overflow-x-auto anim-pop">
+                <div className="p-4 flex flex-wrap justify-between items-center gap-3 border-b border-slate-800">
                   <div className="flex gap-2">
                     {['All', 'Pending', 'Shipped', 'Delivered'].map(st => (
-                      <button key={st} onClick={() => setOrderStatusFilter(st)} className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${orderStatusFilter === st ? 'bg-emerald-500 text-slate-950' : 'bg-white/5 text-slate-300'}`}>{st}</button>
+                      <button key={st} onClick={() => setOrderStatusFilter(st)} className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${orderStatusFilter === st ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300'}`}>{st}</button>
                     ))}
                   </div>
-                  <input type="text" value={orderSearch} onChange={e => setOrderSearch(e.target.value)} placeholder="Search customer or phone..." className="px-3.5 py-2 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
+                  <input type="text" value={orderSearch} onChange={e => setOrderSearch(e.target.value)} placeholder="Search customer or phone..." className="px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-950 text-white text-xs outline-none" />
                 </div>
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-white/10 uppercase text-slate-400">
+                    <tr className="border-b border-slate-800 uppercase text-slate-400">
                       <th className="p-4">Customer</th>
                       <th className="p-4">Items</th>
                       <th className="p-4">Payment</th>
-                      <th className="p-4">Rx</th>
+                      <th className="p-4">Prescription</th>
                       <th className="p-4">Status</th>
                       <th className="p-4">Notify</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/10">
+                  <tbody className="divide-y divide-slate-800">
                     {filteredOrders.map(o => (
-                      <tr key={o._id || o.orderId} className="hover:bg-white/[0.03]">
+                      <tr key={o._id || o.orderId} className="hover:bg-white/[0.02]">
                         <td className="p-4"><p className="font-bold text-white">{o.customerName}</p><p className="text-slate-400">{o.phone}</p><p className="text-slate-500">{o.address}</p></td>
-                        <td className="p-4">{(o.items || []).map((i, idx) => <div key={idx}>{i.name} × {i.cartQuantity}</div>)}<p className="font-black text-emerald-400 mt-1">Rs {o.totalBill}</p></td>
+                        <td className="p-4">{(o.items || []).map((i, idx) => <div key={idx}>{i.name} × {i.cartQuantity}</div>)}<p className="font-extrabold text-emerald-400 mt-1">Rs {o.totalBill}</p></td>
                         <td className="p-4"><p className="font-bold">{o.paymentMethod}</p>{o.transactionId && <p className="font-mono text-slate-400">TID: {o.transactionId}</p>}</td>
-                        <td className="p-4">{o.prescriptionUrl ? <a href={o.prescriptionUrl} target="_blank" rel="noreferrer" className="text-emerald-400 font-bold underline">View</a> : '—'}</td>
+                        <td className="p-4">{o.prescriptionUrl ? <a href={o.prescriptionUrl} target="_blank" rel="noreferrer" className="text-emerald-400 font-bold underline">View Prescription</a> : '—'}</td>
                         <td className="p-4">
-                          <select value={o.status || 'Pending'} onChange={e => updateOrderStatus(o._id, e.target.value)} className="p-2 rounded-xl border border-white/15 bg-slate-950 text-white font-bold">
+                          <select value={o.status || 'Pending'} onChange={e => updateOrderStatus(o._id, e.target.value)} className="p-2 rounded-xl border border-slate-700 bg-slate-950 text-white font-bold">
                             <option value="Pending">Pending</option>
                             <option value="Shipped">Shipped</option>
                             <option value="Delivered">Delivered</option>
@@ -1798,32 +1645,32 @@ function App() {
 
             {adminTab === 'inventory' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 anim-pop">
-                <div className="lg:col-span-4 rounded-3xl bg-slate-900/85 border border-white/10 p-6 h-fit shadow-2xl">
+                <div className="lg:col-span-4 rounded-2xl bg-slate-900 border border-slate-800 p-6 h-fit">
                   <div className="flex justify-between items-center mb-4">
-                    <h3 className="font-black text-sm text-white">➕ Add New Medicine</h3>
+                    <h2 className="font-extrabold text-sm text-white">Add Medicine</h2>
                     <button onClick={fixPictures} className="text-xs font-bold text-emerald-400 underline cursor-pointer">Seed Samples</button>
                   </div>
                   <form onSubmit={handleAddMedicine} className="space-y-3">
-                    <input type="text" required placeholder="Medicine Name" value={newMed.name} onChange={e => setNewMed({ ...newMed, name: e.target.value })} className="w-full p-2.5 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
-                    <input type="text" required placeholder="Formula" value={newMed.formula} onChange={e => setNewMed({ ...newMed, formula: e.target.value })} className="w-full p-2.5 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
+                    <input type="text" required placeholder="Medicine Name" value={newMed.name} onChange={e => setNewMed({ ...newMed, name: e.target.value })} className="w-full p-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-xs outline-none" />
+                    <input type="text" required placeholder="Formula" value={newMed.formula} onChange={e => setNewMed({ ...newMed, formula: e.target.value })} className="w-full p-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-xs outline-none" />
                     <div className="grid grid-cols-2 gap-2">
-                      <input type="number" required placeholder="Price" value={newMed.price} onChange={e => setNewMed({ ...newMed, price: e.target.value })} className="w-full p-2.5 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
-                      <input type="number" required placeholder="Stock" value={newMed.stock} onChange={e => setNewMed({ ...newMed, stock: e.target.value })} className="w-full p-2.5 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
+                      <input type="number" required placeholder="Price" value={newMed.price} onChange={e => setNewMed({ ...newMed, price: e.target.value })} className="w-full p-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-xs outline-none" />
+                      <input type="number" required placeholder="Stock" value={newMed.stock} onChange={e => setNewMed({ ...newMed, stock: e.target.value })} className="w-full p-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-xs outline-none" />
                     </div>
-                    <input type="date" required value={newMed.expiryDate} onChange={e => setNewMed({ ...newMed, expiryDate: e.target.value })} className="w-full p-2.5 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
-                    <input type="text" placeholder="Image URL (optional)" value={newMed.imageUrl} onChange={e => setNewMed({ ...newMed, imageUrl: e.target.value })} className="w-full p-2.5 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
+                    <input type="date" required value={newMed.expiryDate} onChange={e => setNewMed({ ...newMed, expiryDate: e.target.value })} className="w-full p-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-xs outline-none" />
+                    <input type="text" placeholder="Image URL (optional)" value={newMed.imageUrl} onChange={e => setNewMed({ ...newMed, imageUrl: e.target.value })} className="w-full p-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-xs outline-none" />
                     <input id="fileInput" type="file" accept="image/*" onChange={e => setNewMed({ ...newMed, imageFile: e.target.files[0] })} className="w-full text-xs text-slate-300" />
-                    <button type="submit" className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black cursor-pointer">Add Medicine</button>
+                    <button type="submit" className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Add Medicine</button>
                   </form>
                 </div>
 
-                <div className="lg:col-span-8 rounded-3xl bg-slate-900/85 border border-white/10 overflow-x-auto shadow-2xl">
-                  <div className="p-4 border-b border-white/10">
-                    <input type="text" value={invSearch} onChange={e => setInvSearch(e.target.value)} placeholder="Search inventory..." className="w-full md:w-64 px-3.5 py-2 rounded-xl border border-white/15 bg-slate-950 text-white text-xs outline-none" />
+                <div className="lg:col-span-8 rounded-2xl bg-slate-900 border border-slate-800 overflow-x-auto">
+                  <div className="p-4 border-b border-slate-800">
+                    <input type="text" value={invSearch} onChange={e => setInvSearch(e.target.value)} placeholder="Search inventory..." className="w-full md:w-64 px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-950 text-white text-xs outline-none" />
                   </div>
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-white/10 uppercase text-slate-400">
+                      <tr className="border-b border-slate-800 uppercase text-slate-400">
                         <th className="p-4">Medicine</th>
                         <th className="p-4">Price</th>
                         <th className="p-4">Stock</th>
@@ -1831,9 +1678,9 @@ function App() {
                         <th className="p-4">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/10">
+                    <tbody className="divide-y divide-slate-800">
                       {filteredInventory.map(m => (
-                        <tr key={m._id} className="hover:bg-white/[0.03]">
+                        <tr key={m._id} className="hover:bg-white/[0.02]">
                           <td className="p-4"><p className="font-bold text-white">{m.name}</p><p className="text-slate-400">{m.formula}</p></td>
                           <td className="p-4 font-bold text-emerald-400">Rs {m.price}</td>
                           <td className="p-4 font-bold">{m.stock}</td>
@@ -1852,38 +1699,38 @@ function App() {
 
             {adminTab === 'alerts' && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 anim-pop">
-                <div className="rounded-3xl bg-slate-900/85 border border-rose-500/30 p-6">
-                  <h3 className="font-black text-base text-rose-400 mb-4">⚠️ Low Stock Medicines (&lt; 10 Units): {lowStockAlerts.length}</h3>
+                <div className="rounded-2xl bg-slate-900 border border-rose-500/30 p-6">
+                  <h2 className="font-extrabold text-sm text-rose-400 mb-4">Low Stock (&lt; 10 Units): {lowStockAlerts.length}</h2>
                   <div className="space-y-2.5">
                     {lowStockAlerts.map(m => (
-                      <div key={m._id} className="p-3.5 rounded-2xl bg-slate-950/80 border border-rose-500/20 flex justify-between items-center text-xs">
+                      <div key={m._id} className="p-3.5 rounded-xl bg-slate-950 border border-rose-500/20 flex justify-between items-center text-xs">
                         <div>
                           <p className="font-bold text-white">{m.name}</p>
                           <p className="text-slate-400">{m.formula}</p>
                         </div>
                         <div className="flex items-center gap-3">
-                          <span className="font-black text-rose-400">{m.stock} left</span>
+                          <span className="font-bold text-rose-400">{m.stock} left</span>
                           <button onClick={() => setEditingMed(m)} className="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold cursor-pointer">Restock</button>
                         </div>
                       </div>
                     ))}
-                    {lowStockAlerts.length === 0 && <p className="text-xs text-slate-400">No low-stock medicines.</p>}
+                    {lowStockAlerts.length === 0 && <p className="text-xs text-slate-400">No low-stock items.</p>}
                   </div>
                 </div>
 
-                <div className="rounded-3xl bg-slate-900/85 border border-amber-500/30 p-6">
-                  <h3 className="font-black text-base text-amber-400 mb-4">⏳ Expiring Within 60 Days: {expiryAlerts.length}</h3>
+                <div className="rounded-2xl bg-slate-900 border border-amber-500/30 p-6">
+                  <h2 className="font-extrabold text-sm text-amber-400 mb-4">Expiring Within 60 Days: {expiryAlerts.length}</h2>
                   <div className="space-y-2.5">
                     {expiryAlerts.map(m => (
-                      <div key={m._id} className="p-3.5 rounded-2xl bg-slate-950/80 border border-amber-500/20 flex justify-between items-center text-xs">
+                      <div key={m._id} className="p-3.5 rounded-xl bg-slate-950 border border-amber-500/20 flex justify-between items-center text-xs">
                         <div>
                           <p className="font-bold text-white">{m.name}</p>
                           <p className="text-slate-400">{m.formula}</p>
                         </div>
-                        <span className="font-black text-amber-400">{m.expiryDate}</span>
+                        <span className="font-bold text-amber-400">{m.expiryDate}</span>
                       </div>
                     ))}
-                    {expiryAlerts.length === 0 && <p className="text-xs text-slate-400">No medicines expiring soon.</p>}
+                    {expiryAlerts.length === 0 && <p className="text-xs text-slate-400">No items expiring within 60 days.</p>}
                   </div>
                 </div>
               </div>
