@@ -14,36 +14,52 @@ const SEED_MEDICINES = [
 
 const SYMPTOM_GUIDES = [
   {
-    id: 'fever',
-    keys: ['fever', 'bukhar', 'temperature', 'chills', 'body ache', 'pain', 'dard', 'headache', 'sar dard', 'flu', 'nazla', 'zukam'],
-    condition: 'Fever, Flu or General Body/Head Ache',
-    advice: 'Plenty of fluids, rest, and lukewarm sponging if fever rises. Monitor temperature regularly.',
-    doctorNote: 'Consult a doctor if high fever lasts more than 2-3 days, or if accompanied by severe stiffness, rash, or confusion.',
+    id: 'fever_flu',
+    title: 'Fever, Flu & Body Ache',
+    keys: ['fever', 'bukhar', 'temperature', 'chills', 'body ache', 'flu', 'nazla', 'zukam', 'shivering', 'thakan'],
+    advice: 'Hydrate with water, ORS, or warm fluids; take rest and monitor temperature every 4-6 hours.',
+    doctorNote: 'Consult a doctor if temperature stays high (>102°F), lasts more than 3 days, or causes severe headache, neck stiffness, or rash.',
+    formulaHints: ['paracetamol', 'ibuprofen', 'pseudoephedrine']
+  },
+  {
+    id: 'head_pain',
+    title: 'Headache & Migraine Discomfort',
+    keys: ['headache', 'sar dard', 'head pain', 'migraine', 'temple', 'forehead', 'dizzy', 'chakkar'],
+    advice: 'Rest in a quiet, dimly lit room, stay hydrated, avoid screen strain, and note any visual or stress triggers.',
+    doctorNote: 'Seek prompt medical care if headache is sudden and severe, follows head injury, or comes with vision loss, weakness, or vomiting.',
     formulaHints: ['paracetamol', 'ibuprofen']
   },
   {
-    id: 'acidity',
-    keys: ['acidity', 'gas', 'heartburn', 'tezabiat', 'stomach', 'pet', 'ulcer', 'reflux', 'bloating', 'indigestion'],
-    condition: 'Acid Reflux, Gas or Indigestion',
-    advice: 'Avoid spicy, oily, and late-night heavy meals; eat smaller portions and stay upright after eating.',
-    doctorNote: 'See a doctor if you have severe upper abdominal pain, vomiting, difficulty swallowing, or black stools.',
+    id: 'stomach_acidity',
+    title: 'Acidity, Gas & Stomach Upset',
+    keys: ['acidity', 'gas', 'heartburn', 'tezabiat', 'stomach', 'pet', 'ulcer', 'reflux', 'bloating', 'indigestion', 'nausea', 'ulti'],
+    advice: 'Eat smaller, timely meals; avoid spicy, fried, carbonated, or late-night heavy foods and remain upright for 45 minutes after eating.',
+    doctorNote: 'See a doctor if pain is sharp/severe, persistent vomiting occurs, or you notice blood/black stools or difficulty swallowing.',
     formulaHints: ['omeprazole', 'esomeprazole', 'antacid']
   },
   {
-    id: 'allergy',
-    keys: ['allergy', 'sneeze', 'chheenk', 'rash', 'khujli', 'itch', 'hive', 'runny nose', 'sinus'],
-    condition: 'Allergic Rhinitis or Mild Skin Allergy',
-    advice: 'Identify and avoid triggers such as dust, pollen, or certain foods; keep skin clean and cool.',
-    doctorNote: 'Seek urgent medical care if there is any swelling of lips/face/throat or trouble breathing.',
+    id: 'allergy_skin',
+    title: 'Allergy, Sneezing & Skin Irritation',
+    keys: ['allergy', 'sneeze', 'chheenk', 'rash', 'khujli', 'itch', 'hive', 'runny nose', 'sinus', 'skin'],
+    advice: 'Minimize exposure to dust, pollen, or suspected allergens; wash exposed skin with cool water and avoid scratching.',
+    doctorNote: 'Get urgent medical attention if you notice swelling of lips, tongue, face, or throat, or any trouble breathing.',
     formulaHints: ['cetirizine', 'loratadine', 'fexofenadine']
   },
   {
-    id: 'infection',
-    keys: ['infection', 'throat', 'gala', 'cough', 'khansi', 'tooth', 'wound', 'pus', 'antibiotic'],
-    condition: 'Possible Bacterial/Viral Throat or Respiratory Symptoms',
-    advice: 'Warm saline gargles, warm liquids, and rest can soothe throat irritation.',
-    doctorNote: 'Antibiotics should only be taken on a doctor’s prescription with a complete prescribed course.',
+    id: 'throat_cough',
+    title: 'Throat Pain, Cough & Chest Congestion',
+    keys: ['throat', 'gala', 'cough', 'khansi', 'chest', 'sore throat', 'phlegm', 'balgham', 'voice'],
+    advice: 'Use warm salt-water gargles, sip warm fluids/honey-tea (for adults), and keep indoor air humidified.',
+    doctorNote: 'Consult a physician if breathing feels short or wheezing, chest pain occurs, or cough/throat pain lasts over a week.',
     formulaHints: ['amoxiclav', 'co-amoxiclav', 'azithromycin', 'paracetamol']
+  },
+  {
+    id: 'joint_dental',
+    title: 'Joint, Muscle or Tooth Pain',
+    keys: ['joint', 'jorr', 'muscle', 'patha', 'tooth', 'daant', 'back pain', 'kamar', 'sprain', 'swelling'],
+    advice: 'Rest the strained area, apply a cold pack initially or warm compress for stiffness, and avoid heavy lifting.',
+    doctorNote: 'Visit a doctor or dentist if there is visible swelling/pus, joint redness/warmth, or pain that does not ease.',
+    formulaHints: ['ibuprofen', 'diclofenac', 'paracetamol']
   }
 ]
 
@@ -65,27 +81,27 @@ const NAV_TABS = [
 ]
 
 const CAPSULE_GRANULES = [
-  { tx: '-56px', ty: '-48px', c: '#34d399', s: 10, d: '0s' },
-  { tx: '52px', ty: '-44px', c: '#38bdf8', s: 11, d: '0.08s' },
-  { tx: '-62px', ty: '16px', c: '#fbbf24', s: 9, d: '0.14s' },
-  { tx: '64px', ty: '14px', c: '#fb7185', s: 10, d: '0.05s' },
-  { tx: '-24px', ty: '-66px', c: '#a78bfa', s: 8, d: '0.12s' },
-  { tx: '26px', ty: '60px', c: '#2dd4bf', s: 11, d: '0.1s' },
-  { tx: '-38px', ty: '52px', c: '#f472b6', s: 9, d: '0.16s' },
-  { tx: '46px', ty: '-12px', c: '#fde047', s: 8, d: '0.04s' }
+  { tx: '-54px', ty: '-44px', c: '#f8fafc', s: 9, d: '0s' },
+  { tx: '50px', ty: '-40px', c: '#99f6e4', s: 10, d: '0.07s' },
+  { tx: '-58px', ty: '14px', c: '#fde68a', s: 8, d: '0.12s' },
+  { tx: '58px', ty: '12px', c: '#fecdd3', s: 9, d: '0.05s' },
+  { tx: '-22px', ty: '-60px', c: '#e2e8f0', s: 7, d: '0.1s' },
+  { tx: '24px', ty: '54px', c: '#5eead4', s: 10, d: '0.09s' },
+  { tx: '-34px', ty: '48px', c: '#fda4af', s: 8, d: '0.14s' },
+  { tx: '42px', ty: '-10px', c: '#fef08a', s: 7, d: '0.04s' }
 ]
 
 const FAQS = [
-  { q: 'Are all medicines on PharmaCare 100% original?', a: 'Yes! Every medicine is sourced from licensed distributors, batch-checked for expiry, and stored under safe pharmacy conditions.' },
-  { q: 'How does the Health Guide work?', a: 'Enter your symptoms and severity to get general health guidance, red-flag warning signs to see a doctor, and matching items from our store.' },
+  { q: 'Are all medicines on PharmaCare 100% original?', a: 'Yes! Every medicine is sourced from licensed distributors, checked for batch expiry, and kept under safe storage conditions.' },
+  { q: 'How does the Health Guide assistant analyze different symptoms?', a: 'It matches specific terms and body areas from your input—such as fever, headache, acidity, allergy, throat/cough, or joint/tooth pain—to provide tailored care notes and matching medicines.' },
   { q: 'What happens if my internet is weak or disconnects?', a: 'Your cached medicines, orders, and profile stay accessible, and offline orders queue up to sync automatically once reconnected.' },
   { q: 'What payment methods are supported?', a: 'You can pay via Cash on Delivery (COD) or instant online payment through our verified JazzCash gateway.' }
 ]
 
 const REVIEWS = [
-  { name: 'Ayesha Khan', role: 'Verified Patient', text: 'Ordered urgent medicines at night with a prescription upload. Super smooth interface and delivered right on time!' },
-  { name: 'Usman Tariq', role: 'Regular Customer', text: 'Stock and formulas are crystal clear. The 3D showcase and instant WhatsApp updates feel world-class.' },
-  { name: 'Dr. Bilal Ahmed', role: 'Healthcare Advisor', text: 'Digital prescription handling and live expiry tracking make PharmaCare far better than manual medical stores.' }
+  { name: 'Ayesha Khan', role: 'Verified Patient', text: 'Ordered urgent medicines at night with a prescription upload. Clear status updates and timely delivery.' },
+  { name: 'Usman Tariq', role: 'Regular Customer', text: 'Formula details, stock counts, and order tracking are clean, fast, and easy to use.' },
+  { name: 'Dr. Bilal Ahmed', role: 'Healthcare Advisor', text: 'Structured symptom guidance, doctor referral notes, and expiry tracking make digital pharmacy workflows much clearer.' }
 ]
 
 const readSaved = (key, fallback) => {
@@ -179,15 +195,12 @@ function App() {
   const [orders, setOrders] = useState(() => readSaved('pc_orders_cache', []))
   const [offlineQueue, setOfflineQueue] = useState(() => readSaved('pc_offline_orders_queue', []))
 
-  // Track Order state
   const [trackQuery, setTrackQuery] = useState('')
   const [trackSearched, setTrackSearched] = useState(false)
 
-  // User Login state
   const [customerUser, setCustomerUser] = useState(() => readSaved('pc_customer_user', null))
   const [userForm, setUserForm] = useState({ name: '', phone: '', address: '' })
 
-  // Health Guide state
   const [symptomInput, setSymptomInput] = useState('')
   const [symptomSeverity, setSymptomSeverity] = useState('Mild')
   const [guideResult, setGuideResult] = useState(null)
@@ -266,9 +279,7 @@ function App() {
       if (Array.isArray(data) && data.length > 0) {
         setMedicines(data)
       }
-    } catch {
-      // Keeps cached/seed medicines seamlessly on weak or offline network
-    }
+    } catch {}
   }
 
   const loadOrders = async () => {
@@ -279,13 +290,10 @@ function App() {
       if (Array.isArray(data)) {
         setOrders(prev => {
           const queuedOnly = prev.filter(o => o._queued)
-          const merged = [...queuedOnly, ...data]
-          return merged
+          return [...queuedOnly, ...data]
         })
       }
-    } catch {
-      // Keeps cached orders seamlessly on weak or offline network
-    }
+    } catch {}
   }
 
   const syncOfflineQueue = async () => {
@@ -303,11 +311,8 @@ function App() {
         fd.append('totalBill', item.totalBill)
         fd.append('items', JSON.stringify(item.items || []))
         const res = await fetchWithTimeout(`${API_BASE}/orders`, { method: 'POST', body: fd }, 7000)
-        if (res.ok) {
-          syncedCount += 1
-        } else {
-          remaining.push(item)
-        }
+        if (res.ok) syncedCount += 1
+        else remaining.push(item)
       } catch {
         remaining.push(item)
       }
@@ -389,30 +394,47 @@ function App() {
     }, 60)
   }
 
+  // Distinct, dynamic symptom analyzer based on user's written text and severity
   const buildLocalHealthAdvice = (rawSymptoms, severity) => {
-    const text = rawSymptoms.toLowerCase()
-    const matched = SYMPTOM_GUIDES.find(g => g.keys.some(k => text.includes(k))) || {
-      condition: 'General Health & Symptom Check',
-      advice: 'Stay hydrated, take rest, track your symptoms carefully, and avoid self-medicating with strong drugs without guidance.',
-      doctorNote: 'If symptoms worsen, persist for more than 48 hours, or cause high fever, chest pain, or breathing difficulty, consult a qualified doctor immediately.',
-      formulaHints: ['paracetamol', 'omeprazole', 'cetirizine']
-    }
+    const cleanText = rawSymptoms.trim()
+    const lower = cleanText.toLowerCase()
+
+    const scored = SYMPTOM_GUIDES.map(guide => {
+      const matchedKeys = guide.keys.filter(k => lower.includes(k))
+      return { guide, matchedKeys, score: matchedKeys.length }
+    }).sort((a, b) => b.score - a.score)
+
+    const top = scored[0]
+    const secondary = scored.slice(1).filter(s => s.score > 0).map(s => s.guide.title)
 
     const pool = medicines.length ? medicines : SEED_MEDICINES
+    const activeHints = top && top.score > 0
+      ? [...top.guide.formulaHints, ...scored.slice(1).filter(s => s.score > 0).flatMap(s => s.guide.formulaHints)]
+      : lower.split(/\W+/).filter(w => w.length >= 4)
+
     const suggestedMeds = pool.filter(m => {
       const hay = `${m.name || ''} ${m.formula || ''}`.toLowerCase()
-      return matched.formulaHints.some(h => hay.includes(h))
+      return activeHints.some(h => hay.includes(h))
     })
 
+    const isSevere = severity === 'Severe'
+    const isModerate = severity === 'Moderate'
+
     return {
-      source: 'Smart Local Health Engine (Works Offline & Weak Net)',
-      condition: matched.condition,
+      queryText: cleanText,
+      matchedTerms: top && top.score > 0 ? top.matchedKeys : cleanText.split(/\s+/).slice(0, 4),
+      secondaryTopics: secondary,
+      source: 'Dynamic Symptom Guidance Engine',
+      condition: top && top.score > 0 ? top.guide.title : `Custom Symptom Check: "${cleanText.slice(0, 42)}"`,
       severity,
-      advice: matched.advice,
-      doctorNote:
-        severity === 'Severe'
-          ? `Severe symptom selected: Please prioritize seeing a doctor or visiting a clinic promptly. ${matched.doctorNote}`
-          : matched.doctorNote,
+      advice: top && top.score > 0
+        ? `${top.guide.advice}${isModerate ? ' Because symptoms are moderate, keep a symptom log and avoid skipping hydration or rest.' : ''}`
+        : `For "${cleanText}", stay hydrated, get adequate rest, and observe whether the discomfort changes over the next 24 hours.`,
+      doctorNote: isSevere
+        ? `High/Severe severity noted: Please consult a doctor or visit a clinic promptly rather than waiting. ${top && top.score > 0 ? top.guide.doctorNote : ''}`
+        : top && top.score > 0
+          ? top.guide.doctorNote
+          : 'If symptoms persist, worsen, or involve high fever, chest discomfort, or trouble breathing, consult a qualified doctor.',
       suggestedMeds: suggestedMeds.length ? suggestedMeds.slice(0, 4) : pool.slice(0, 3)
     }
   }
@@ -421,7 +443,7 @@ function App() {
     e.preventDefault()
     if (!symptomInput.trim()) return
     setGuideLoading(true)
-    const fallbackAdvice = buildLocalHealthAdvice(symptomInput, symptomSeverity)
+    const computed = buildLocalHealthAdvice(symptomInput, symptomSeverity)
     try {
       const res = await fetchWithTimeout(
         `${API_BASE}/health-advice`,
@@ -435,20 +457,20 @@ function App() {
       if (res.ok) {
         const data = await res.json()
         setGuideResult({
-          source: data.source || 'Backend Health Guide',
-          condition: data.condition || fallbackAdvice.condition,
-          severity: symptomSeverity,
-          advice: data.advice || fallbackAdvice.advice,
-          doctorNote: data.doctorNote || fallbackAdvice.doctorNote,
+          ...computed,
+          source: data.source || 'Backend + Smart Symptom Matcher',
+          condition: data.condition || computed.condition,
+          advice: data.advice || computed.advice,
+          doctorNote: data.doctorNote || computed.doctorNote,
           suggestedMeds: Array.isArray(data.suggestedMeds) && data.suggestedMeds.length
             ? data.suggestedMeds
-            : fallbackAdvice.suggestedMeds
+            : computed.suggestedMeds
         })
       } else {
-        setGuideResult(fallbackAdvice)
+        setGuideResult(computed)
       }
     } catch {
-      setGuideResult(fallbackAdvice)
+      setGuideResult(computed)
     } finally {
       setGuideLoading(false)
     }
@@ -589,9 +611,7 @@ function App() {
         loadOrders()
         return
       }
-    } catch {
-      // Fallback to local queue when offline or backend unreachable
-    }
+    } catch {}
 
     const queuedOrder = {
       _id: `local-${Date.now()}`,
@@ -675,7 +695,7 @@ function App() {
     const msg = `🔔 *PHARMACARE ORDER NOTIFICATION*\n\nAssalam o Alaikum *${order.customerName}*!\nAapka order confirm aur update ho gaya hai.\n\n📦 *Status:* ${order.status}\n💊 *Medicines:*\n${items}\n💰 *Total Bill:* Rs ${order.totalBill}\n\nThank you for choosing PharmaCare! 💚`
     let phone = (order.phone || '').replace(/\D/g, '')
     if (phone.startsWith('0')) phone = '92' + phone.substring(1)
-    window.location.href = `whatsapp://send?phone=${phone}&text=${encodeURIComponent(msg)}`
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank')
   }
 
   const sendSMS = (order) => {
@@ -806,17 +826,25 @@ function App() {
         @keyframes orbitReverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
         @keyframes popIn { 0% { opacity: 0; transform: scale(0.88) translateY(18px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
         @keyframes slideDownNotif { 0% { opacity: 0; transform: translate(-50%, -120%); } 100% { opacity: 1; transform: translate(-50%, 0); } }
-        @keyframes capDrift { 0%, 100% { transform: translateY(0px) rotate(-32deg); } 50% { transform: translateY(-10px) rotate(-25deg); } }
-        @keyframes capTopOpen { 0%, 16% { transform: translateY(0) rotate(0deg); } 36%, 64% { transform: translateY(-32px) rotate(-8deg); } 82%, 100% { transform: translateY(0) rotate(0deg); } }
-        @keyframes capBotOpen { 0%, 16% { transform: translateY(0) rotate(0deg); } 36%, 64% { transform: translateY(32px) rotate(8deg); } 82%, 100% { transform: translateY(0) rotate(0deg); } }
-        @keyframes granulePop {
-          0%, 22% { transform: translate(0, 0) scale(0); opacity: 0; }
-          40% { opacity: 1; }
-          56% { transform: translate(var(--tx), var(--ty)) scale(1.15); opacity: 1; }
-          72% { transform: translate(calc(var(--tx) * 1.18), calc(var(--ty) * 1.18)) scale(0.75); opacity: 0.65; }
-          84%, 100% { transform: translate(0, 0) scale(0); opacity: 0; }
+        @keyframes capDrift { 0%, 100% { transform: translateY(0px) rotate(-28deg); } 50% { transform: translateY(-9px) rotate(-24deg); } }
+        @keyframes capTopOpen {
+          0%, 18% { transform: translate3d(0, 0, 0) rotate(0deg); }
+          36%, 64% { transform: translate3d(-12px, -28px, 12px) rotate(-14deg); }
+          84%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
         }
-        @keyframes coreGlow { 0%, 18%, 84%, 100% { opacity: 0.2; transform: scale(0.75); } 48%, 60% { opacity: 0.95; transform: scale(1.35); } }
+        @keyframes capBotOpen {
+          0%, 18% { transform: translate3d(0, 0, 0) rotate(0deg); }
+          36%, 64% { transform: translate3d(12px, 28px, 12px) rotate(14deg); }
+          84%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+        }
+        @keyframes granulePop {
+          0%, 24% { transform: translate(0, 0) scale(0); opacity: 0; }
+          40% { opacity: 0.95; }
+          58% { transform: translate(var(--tx), var(--ty)) scale(1.1); opacity: 0.9; }
+          74% { transform: translate(calc(var(--tx) * 1.15), calc(var(--ty) * 1.15)) scale(0.7); opacity: 0.45; }
+          86%, 100% { transform: translate(0, 0) scale(0); opacity: 0; }
+        }
+        @keyframes coreGlow { 0%, 20%, 84%, 100% { opacity: 0.15; transform: scale(0.8); } 50% { opacity: 0.85; transform: scale(1.25); } }
         @keyframes dashScan { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
         @keyframes barRise { 0% { transform: scaleY(0.15); opacity: 0.3; } 100% { transform: scaleY(1); opacity: 1; } }
         @keyframes ecgPulse { 0% { stroke-dashoffset: 320; } 100% { stroke-dashoffset: 0; } }
@@ -825,7 +853,7 @@ function App() {
         .anim-orbit-rev { animation: orbitReverse 24s linear infinite; }
         .anim-pop { animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         .anim-notif { animation: slideDownNotif 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .cap-stage { animation: capDrift 5.4s ease-in-out infinite; }
+        .cap-stage { animation: capDrift 5.4s ease-in-out infinite; transform-style: preserve-3d; }
         .cap-top { animation: capTopOpen 5.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
         .cap-bot { animation: capBotOpen 5.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
         .cap-dot { animation: granulePop 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
@@ -969,10 +997,19 @@ function App() {
                   key={tab.id}
                   ref={el => { navTabRefs.current[tab.id] = el }}
                   onClick={() => handleNavClick(tab)}
-                  className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition-colors cursor-pointer ${activeNav === tab.id ? 'text-white' : 'text-slate-300 hover:text-white'}`}
+                  className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    activeNav === tab.id
+                      ? 'text-white'
+                      : tab.id === 'healthGuide'
+                        ? 'text-emerald-300 hover:text-white'
+                        : 'text-slate-300 hover:text-white'
+                  }`}
                 >
                   <span>{tab.icon}</span>
                   <span>{tab.id === 'userLogin' && customerUser ? customerUser.name.split(' ')[0] : tab.label}</span>
+                  {tab.id === 'healthGuide' && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  )}
                 </button>
               ))}
             </div>
@@ -993,15 +1030,42 @@ function App() {
         </header>
       )}
 
-      {/* ==================== HEALTH GUIDE & SYMPTOM HELPER SECTION ==================== */}
+      {/* ==================== HIGHLIGHTED HEALTH GUIDE & SYMPTOM HELPER SECTION ==================== */}
       {currentView === 'healthGuide' && (
         <div className="max-w-5xl mx-auto px-4 md:px-6 py-10 space-y-6 anim-pop">
-          <div className={`rounded-[2rem] border p-6 md:p-8 shadow-xl ${cardBg}`}>
-            <span className="text-xs font-black uppercase tracking-widest text-emerald-600">🩺 Smart Health Helper & Guide</span>
-            <h2 className="text-2xl md:text-3xl font-black mt-1">Symptom Checker & Medicine Suggestions</h2>
-            <p className="text-xs opacity-75 mt-1">
-              Describe your symptoms below for general care guidance, warning signs, and matching medicines from our catalog. Works even when internet is weak or offline.
+          <div className={`rounded-[2rem] border-2 border-emerald-500/40 p-6 md:p-8 shadow-2xl relative overflow-hidden ${cardBg}`}>
+            <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-black uppercase tracking-widest text-emerald-600">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                Active Guidance Assistant
+              </span>
+              <span className="text-[11px] font-bold opacity-70">Tailored to your entered symptoms</span>
+            </div>
+
+            <h2 className="text-2xl md:text-3xl font-black mt-1">🩺 Smart Health Helper &amp; Symptom Assistant</h2>
+            <p className="text-xs md:text-sm opacity-75 mt-1">
+              Type specific symptoms or select a quick tag below so the assistant adapts to your exact problem and suggests matching medicines.
             </p>
+
+            <div className="flex flex-wrap gap-2 mt-4">
+              {[
+                { label: 'Fever & Chills', val: 'fever and chills with body ache' },
+                { label: 'Headache', val: 'severe headache and dizziness' },
+                { label: 'Acidity / Gas', val: 'acidity, gas and bloating after meal' },
+                { label: 'Allergy / Sneezing', val: 'sneezing, runny nose and skin itch' },
+                { label: 'Throat & Cough', val: 'sore throat and dry cough' },
+                { label: 'Joint / Tooth Pain', val: 'tooth pain and joint stiffness' }
+              ].map(chip => (
+                <button
+                  type="button"
+                  key={chip.label}
+                  onClick={() => setSymptomInput(chip.val)}
+                  className="px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-xs font-bold text-emerald-700 dark:text-emerald-300 transition cursor-pointer"
+                >
+                  + {chip.label}
+                </button>
+              ))}
+            </div>
 
             <form onSubmit={handleAnalyzeSymptoms} className="mt-5 space-y-4">
               <div>
@@ -1011,7 +1075,7 @@ function App() {
                   required
                   value={symptomInput}
                   onChange={e => setSymptomInput(e.target.value)}
-                  placeholder="Example: fever, body ache, acidity after meals, sneezing, throat pain..."
+                  placeholder="Example: fever and body ache, acidity after meals, sneezing, throat pain, toothache..."
                   className={`w-full p-3.5 rounded-2xl border text-sm outline-none focus:ring-2 focus:ring-emerald-500 ${darkMode ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300'}`}
                 />
               </div>
@@ -1038,7 +1102,7 @@ function App() {
                   disabled={guideLoading}
                   className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-lg cursor-pointer"
                 >
-                  {guideLoading ? 'Analyzing...' : 'Get Guidance & Suggestions'}
+                  {guideLoading ? 'Analyzing Symptoms...' : 'Analyze with Guidance Assistant'}
                 </button>
               </div>
             </form>
@@ -1049,23 +1113,29 @@ function App() {
           </div>
 
           {guideResult && (
-            <div className={`rounded-[2rem] border p-6 md:p-8 shadow-xl space-y-5 ${cardBg}`}>
-              <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-500/15 pb-4">
+            <div className={`rounded-[2rem] border-2 border-emerald-500/30 p-6 md:p-8 shadow-2xl space-y-5 anim-pop ${cardBg}`}>
+              <div className="flex flex-wrap justify-between items-start gap-3 border-b border-slate-500/15 pb-4">
                 <div>
                   <span className="text-[11px] font-bold uppercase text-emerald-600">{guideResult.source}</span>
                   <h3 className="text-xl font-black mt-0.5">{guideResult.condition}</h3>
+                  <p className="text-xs opacity-70 mt-1">
+                    Input: <span className="font-semibold">“{guideResult.queryText}”</span>
+                    {guideResult.secondaryTopics?.length > 0 && (
+                      <span className="ml-2 text-emerald-600 font-bold">• Also relates to: {guideResult.secondaryTopics.join(', ')}</span>
+                    )}
+                  </p>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-slate-500/10 text-xs font-bold">Severity: {guideResult.severity}</span>
+                <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 text-xs font-extrabold">Severity: {guideResult.severity}</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
                   <p className="font-black text-emerald-600 uppercase mb-1">General Care Guidance</p>
-                  <p className="leading-relaxed opacity-85">{guideResult.advice}</p>
+                  <p className="leading-relaxed opacity-90">{guideResult.advice}</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20">
                   <p className="font-black text-rose-500 uppercase mb-1">When to See a Doctor</p>
-                  <p className="leading-relaxed opacity-85">{guideResult.doctorNote}</p>
+                  <p className="leading-relaxed opacity-90">{guideResult.doctorNote}</p>
                 </div>
               </div>
 
@@ -1096,13 +1166,16 @@ function App() {
         </div>
       )}
 
-      {/* ==================== TRACK ORDER SECTION ==================== */}
+      {/* ==================== PROFESSIONAL TRACK ORDER SECTION ==================== */}
       {currentView === 'track' && (
         <div className="max-w-4xl mx-auto px-4 md:px-6 py-12 anim-pop">
           <div className={`rounded-[2rem] border p-6 md:p-8 shadow-xl mb-6 ${cardBg}`}>
-            <span className="text-xs font-black uppercase tracking-widest text-emerald-600">📦 Live Order Tracking</span>
+            <div className="flex flex-wrap justify-between items-center gap-2">
+              <span className="text-xs font-black uppercase tracking-widest text-emerald-600">📦 Order Fulfillment Tracker</span>
+              <span className="text-[11px] font-semibold opacity-65">{orders.length} records indexed</span>
+            </div>
             <h2 className="text-2xl md:text-3xl font-black mt-1">Track Your Order Status</h2>
-            <p className="text-xs opacity-70 mt-1">Enter Order ID, customer phone number, or full name to check live status.</p>
+            <p className="text-xs opacity-70 mt-1">Search by Order ID, registered phone number, or customer name to view live dispatch progress.</p>
 
             <form
               onSubmit={(e) => {
@@ -1133,33 +1206,51 @@ function App() {
           )}
 
           <div className="space-y-4">
-            {trackedOrderResults.map(o => (
-              <div key={o._id || o.orderId} className={`rounded-2xl border p-6 shadow-md ${cardBg}`}>
-                <div className="flex flex-wrap justify-between items-start gap-4 pb-4 border-b border-slate-500/15">
-                  <div>
-                    <p className="text-xs font-mono opacity-65">Order ID: #{String(o.orderId || o._id || '').slice(-6).toUpperCase()}</p>
-                    <h3 className="text-lg font-black">{o.customerName}</h3>
-                    <p className="text-xs opacity-70">{o.phone} • {o.address}</p>
+            {trackedOrderResults.map(o => {
+              const st = String(o.status || 'Pending')
+              const step = st === 'Delivered' ? 3 : st === 'Shipped' ? 2 : 1
+              return (
+                <div key={o._id || o.orderId} className={`rounded-2xl border p-6 shadow-md space-y-4 ${cardBg}`}>
+                  <div className="flex flex-wrap justify-between items-start gap-4 pb-4 border-b border-slate-500/15">
+                    <div>
+                      <p className="text-xs font-mono opacity-65">Order ID: #{String(o.orderId || o._id || '').slice(-6).toUpperCase()}</p>
+                      <h3 className="text-lg font-black">{o.customerName}</h3>
+                      <p className="text-xs opacity-70">{o.phone} • {o.address}</p>
+                    </div>
+                    <div className="text-right">
+                      <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${
+                        step === 3 ? 'bg-emerald-500/15 text-emerald-600' : step === 2 ? 'bg-sky-500/15 text-sky-600' : 'bg-amber-500/15 text-amber-600'
+                      }`}>
+                        {st}
+                      </span>
+                      <p className="text-lg font-black text-emerald-600 mt-1">Rs {o.totalBill}</p>
+                    </div>
                   </div>
-                  <div className="text-right">
-                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${
-                      o.status === 'Delivered' ? 'bg-emerald-500/15 text-emerald-600' : o.status === 'Shipped' ? 'bg-sky-500/15 text-sky-600' : 'bg-amber-500/15 text-amber-600'
-                    }`}>
-                      {o.status || 'Pending'}
-                    </span>
-                    <p className="text-lg font-black text-emerald-600 mt-1">Rs {o.totalBill}</p>
+
+                  {/* Clean Fulfillment Progress Bar */}
+                  <div className="grid grid-cols-3 gap-2 text-[11px] font-bold">
+                    <div className={`p-2.5 rounded-xl border ${step >= 1 ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600' : 'opacity-45 border-slate-500/15'}`}>
+                      1. Order Confirmed
+                    </div>
+                    <div className={`p-2.5 rounded-xl border ${step >= 2 ? 'bg-sky-500/10 border-sky-500/30 text-sky-600' : 'opacity-45 border-slate-500/15'}`}>
+                      2. Dispatched / Shipped
+                    </div>
+                    <div className={`p-2.5 rounded-xl border ${step >= 3 ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-600' : 'opacity-45 border-slate-500/15'}`}>
+                      3. Delivered
+                    </div>
+                  </div>
+
+                  <div className="pt-2 flex flex-wrap justify-between items-center gap-2 text-xs">
+                    <div>
+                      {(o.items || []).map((it, idx) => (
+                        <span key={idx} className="mr-3 font-semibold">{it.name} × {it.cartQuantity}</span>
+                      ))}
+                    </div>
+                    <span className="opacity-70 font-semibold">Payment: {o.paymentMethod}</span>
                   </div>
                 </div>
-                <div className="pt-4 flex flex-wrap justify-between items-center gap-2 text-xs">
-                  <div>
-                    {(o.items || []).map((it, idx) => (
-                      <span key={idx} className="mr-3 font-semibold">{it.name} × {it.cartQuantity}</span>
-                    ))}
-                  </div>
-                  <span className="opacity-70">Payment: {o.paymentMethod}</span>
-                </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       )}
@@ -1185,7 +1276,7 @@ function App() {
                   <textarea rows="2" required value={userForm.address} onChange={e => setUserForm({ ...userForm, address: e.target.value })} placeholder="House, street, city..." className={`w-full p-3 rounded-xl border text-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`} />
                 </div>
                 <button type="submit" className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-lg cursor-pointer">
-                  Login & Save Profile
+                  Login &amp; Save Profile
                 </button>
               </form>
             </div>
@@ -1291,12 +1382,18 @@ function App() {
       {/* ==================== STOREFRONT VIEW ==================== */}
       {currentView === 'store' && (
         <main className="max-w-7xl mx-auto px-4 md:px-6 pb-16">
+          {/* HERO SECTION (Layout preserved; functions enhanced cleanly) */}
           <section id="hero" style={{ background: activeTheme.bg }} className="rounded-[2.5rem] text-white p-8 md:p-14 mb-14 shadow-2xl relative overflow-hidden transition-all duration-700">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
               <div className="lg:col-span-6 space-y-5">
-                <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold uppercase tracking-wider">
-                  {activeTheme.tag}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold uppercase tracking-wider">
+                    {activeTheme.tag}
+                  </span>
+                  <span className="inline-block px-3 py-1 rounded-full bg-black/25 border border-white/15 text-[11px] font-semibold text-white/90">
+                    {medicines.length} Verified Items
+                  </span>
+                </div>
                 <h2 className="text-4xl md:text-6xl font-black leading-tight tracking-tight">
                   Smart Pharmacy. <span style={{ color: activeTheme.accent }}>Instant Care.</span>
                 </h2>
@@ -1307,7 +1404,14 @@ function App() {
                   <a href="#catalog" className="bg-amber-500 hover:bg-amber-600 text-white font-black px-7 py-3.5 rounded-2xl shadow-xl text-sm transition-transform hover:-translate-y-0.5">
                     Browse Medicines
                   </a>
-                  <button onClick={() => setCurrentView('healthGuide')} className="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold px-6 py-3.5 rounded-2xl text-sm cursor-pointer transition-transform hover:-translate-y-0.5">
+                  <button
+                    onClick={() => {
+                      setActiveNav('healthGuide')
+                      setCurrentView('healthGuide')
+                      window.scrollTo({ top: 0, behavior: 'smooth' })
+                    }}
+                    className="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold px-6 py-3.5 rounded-2xl text-sm cursor-pointer transition-transform hover:-translate-y-0.5"
+                  >
                     🩺 Health Guide
                   </button>
                 </div>
@@ -1335,15 +1439,15 @@ function App() {
             </div>
           </section>
 
-          {/* Animated Capsule Section */}
+          {/* ORIGINAL-LOOKING 3D GEL CAPSULE SECTION */}
           <section id="tech" className={`rounded-[2.5rem] border p-8 md:p-12 mb-14 ${cardBg}`}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-5 h-56 flex items-center justify-center relative">
-                <div className="cap-glow w-24 h-24 rounded-full bg-emerald-400/30 blur-2xl absolute" />
+              <div className="lg:col-span-5 h-60 flex items-center justify-center relative" style={{ perspective: '900px' }}>
+                <div className="cap-glow w-24 h-24 rounded-full bg-teal-400/25 blur-2xl absolute" />
                 {CAPSULE_GRANULES.map((g, i) => (
                   <span
                     key={i}
-                    className="cap-dot rounded-full absolute"
+                    className="cap-dot rounded-full absolute shadow-sm"
                     style={{
                       width: `${g.s}px`,
                       height: `${g.s}px`,
@@ -1354,14 +1458,36 @@ function App() {
                     }}
                   />
                 ))}
-                <div className="cap-stage flex flex-col items-center">
-                  <div className="cap-top w-14 h-9 rounded-t-full bg-rose-500 shadow-lg" />
-                  <div className="cap-bot w-14 h-9 rounded-b-full bg-teal-400 shadow-lg" />
+
+                {/* Realistic Medical Capsule Shell (Crimson/Coral Cap + Ivory/Teal Base + Center Band) */}
+                <div className="cap-stage flex flex-col items-center select-none">
+                  {/* Top Hemispherical Cap */}
+                  <div
+                    className="cap-top w-16 h-11 rounded-t-full relative overflow-hidden shadow-xl border border-rose-300/40"
+                    style={{
+                      background: 'linear-gradient(105deg, #9f1239 0%, #e11d48 38%, #fb7185 68%, #be123c 100%)'
+                    }}
+                  >
+                    <div className="w-2.5 h-7 rounded-full bg-white/45 blur-[1px] absolute top-2 left-3" />
+                    <div className="w-full h-1.5 bg-rose-950/35 absolute bottom-0 inset-x-0" />
+                  </div>
+
+                  {/* Bottom Hemispherical Body */}
+                  <div
+                    className="cap-bot w-16 h-11 rounded-b-full relative overflow-hidden shadow-xl border border-teal-200/40"
+                    style={{
+                      background: 'linear-gradient(105deg, #0f766e 0%, #14b8a6 38%, #99f6e4 68%, #0d9488 100%)'
+                    }}
+                  >
+                    <div className="w-full h-1.5 bg-teal-950/30 absolute top-0 inset-x-0" />
+                    <div className="w-2.5 h-7 rounded-full bg-white/45 blur-[1px] absolute bottom-2 left-3" />
+                  </div>
                 </div>
               </div>
+
               <div className="lg:col-span-7 space-y-3">
-                <span className="text-xs font-black uppercase tracking-widest text-emerald-600">Precision Formulation & Resilience</span>
-                <h2 className="text-3xl font-black">Quality-Checked Stock & Always-On Mode</h2>
+                <span className="text-xs font-black uppercase tracking-widest text-emerald-600">Precision Formulation &amp; Resilience</span>
+                <h2 className="text-3xl font-black">Quality-Checked Stock &amp; Always-On Mode</h2>
                 <p className="text-sm opacity-75 leading-relaxed">
                   Every medicine entry tracks name, active formula, price, stock quantity, and expiry date, while local caching and offline queueing keep core actions working even on weak networks.
                 </p>
@@ -1432,13 +1558,17 @@ function App() {
             </div>
           </section>
 
-          {/* Reviews & FAQ */}
+          {/* Professional Reviews & FAQ */}
           <section id="faq" className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className={`rounded-3xl border p-7 ${cardBg}`}>
-              <h3 className="text-xl font-black mb-4">Customer Reviews</h3>
+            <div className={`rounded-3xl border p-7 shadow-sm ${cardBg}`}>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-xl font-black">Customer Reviews</h3>
+                <span className="text-xs font-bold text-emerald-600">4.9 / 5 Rating</span>
+              </div>
               <div className="space-y-4">
                 {REVIEWS.map((r, idx) => (
                   <div key={idx} className="p-4 rounded-2xl bg-slate-500/5 border border-slate-500/15 transition-transform duration-300 hover:-translate-y-0.5">
+                    <div className="text-amber-500 text-xs mb-1">★★★★★</div>
                     <p className="text-xs leading-relaxed opacity-85">“{r.text}”</p>
                     <p className="text-xs font-black mt-2 text-emerald-600">{r.name} • <span className="opacity-65 font-normal">{r.role}</span></p>
                   </div>
@@ -1446,18 +1576,24 @@ function App() {
               </div>
             </div>
 
-            <div className={`rounded-3xl border p-7 ${cardBg}`}>
-              <h3 className="text-xl font-black mb-4">Frequently Asked Questions</h3>
-              <div className="divide-y divide-slate-500/15">
-                {FAQS.map((f, idx) => (
-                  <div key={idx} className="py-3">
-                    <button onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)} className="w-full text-left font-bold text-sm flex justify-between items-center cursor-pointer">
-                      <span>{f.q}</span>
-                      <span className="text-emerald-600 font-black">{openFaq === idx ? '−' : '+'}</span>
-                    </button>
-                    {openFaq === idx && <p className="text-xs opacity-75 mt-2 leading-relaxed">{f.a}</p>}
-                  </div>
-                ))}
+            <div className={`rounded-3xl border p-7 shadow-sm ${cardBg}`}>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-xl font-black">Frequently Asked Questions</h3>
+                <span className="text-xs font-semibold opacity-60">{FAQS.length} topics</span>
+              </div>
+              <div className="space-y-2.5">
+                {FAQS.map((f, idx) => {
+                  const isOpen = openFaq === idx
+                  return (
+                    <div key={idx} className={`rounded-2xl border px-4 py-3 transition ${isOpen ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-slate-500/15'}`}>
+                      <button onClick={() => setOpenFaq(isOpen ? -1 : idx)} className="w-full text-left font-bold text-sm flex justify-between items-center gap-3 cursor-pointer">
+                        <span>{f.q}</span>
+                        <span className="w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 font-black flex items-center justify-center shrink-0 text-xs">{isOpen ? '−' : '+'}</span>
+                      </button>
+                      {isOpen && <p className="text-xs opacity-80 mt-2.5 pt-2.5 border-t border-slate-500/10 leading-relaxed">{f.a}</p>}
+                    </div>
+                  )
+                })}
               </div>
             </div>
           </section>
@@ -1578,7 +1714,7 @@ function App() {
                         {isOnline ? 'LIVE SYNC' : 'OFFLINE CACHE'}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-0.5">Real-time pharmacy telemetry, live orders, 3D analytics & stock alerts</p>
+                    <p className="text-xs text-slate-400 mt-0.5">Real-time pharmacy telemetry, live orders, 3D analytics &amp; stock alerts</p>
                   </div>
                 </div>
 
